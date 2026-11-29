@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requestTypeLabel } from "@/lib/report-link";
 import { redirect } from "next/navigation";
 import { ExamHeader } from "@/components/exams/exam-header";
 import { createClient } from "@/lib/supabase/server";
@@ -52,7 +53,7 @@ export default async function QnaPage({ searchParams }: { searchParams: Promise<
               <li key={post.id}>
                 <Link href={`/qna/${post.id}`}>
                   <span className="qna-cat">{post.categoryName}</span>
-                  <span className="qna-title">{post.title}</span>
+                  <span className="qna-title">{requestTypeLabel(post.requestType) && <span className="qna-type-badge">{requestTypeLabel(post.requestType)}</span>}{post.title}</span>
                   <span className="qna-comment-count">{post.commentCount}</span>
                 </Link>
                 <div className="qna-meta"><span>{post.authorName}</span><span>{new Date(post.createdAt).toLocaleDateString("ko-KR")}</span></div>

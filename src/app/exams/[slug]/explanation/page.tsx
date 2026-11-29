@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { questionReportHref } from "@/lib/report-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -102,7 +103,7 @@ export default async function RoundExplanationPage({ params }: Props) {
             <PromptText className="review-full-prompt" prompt={question.prompt} />
             {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 원본 이미지를 그대로 보여준다 */}
             {question.imageUrl && <img className="review-image" src={question.imageUrl} alt={`${question.number}번 문제 자료`} />}
-            <ExplanationView text={question.explanation} correctLabel={question.correctLabel} choices={question.choices} heading={false} />
+            <ExplanationView text={question.explanation} correctLabel={question.correctLabel} choices={question.choices} heading={false} reportHref={questionReportHref({ slug: round.slug, number: question.number })} />
             {question.tags.length > 0 && <div className="explain-tags">{question.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>}
           </article>)}
           {source && <p className="exam-source-note">{source.text}</p>}

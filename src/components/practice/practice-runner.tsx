@@ -1,5 +1,6 @@
 "use client";
 
+import { questionReportHref } from "@/lib/report-link";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, GraduationCap, RotateCcw, XCircle } from "lucide-react";
@@ -161,7 +162,7 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
         </div>
         {!feedback.isCorrect && <p><b>정답</b> {feedback.correctAnswer}</p>}
         {message && <p className="practice-review-note">{message}</p>}
-        <ExplanationView text={feedback.explanation} correctLabel={feedback.correctLabel} selectedLabel={selected} />
+        <ExplanationView text={feedback.explanation} correctLabel={feedback.correctLabel} selectedLabel={selected} reportHref={questionReportHref({ questionId: question.questionId })} />
       </div>}
 
       <div className="practice-actions">

@@ -267,3 +267,7 @@ footer { border-top: 1px solid var(--line); }
 
 /* 문제 출처(저작권) 안내 */
 .exam-source-note{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:#f7f6f3;color:#858a91;font-size:12px;line-height:1.6}
+.explanation-view .explanation-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.explanation-view .explanation-report{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:12px;font-weight:700;color:#2f5577;border:1px solid #d5dee7;background:#fff;border-radius:999px;padding:5px 11px;text-decoration:none;width:max-content}
+.explanation-view .explanation-report:hover{background:#eef2f6}
+.explanation-view .explanation-report svg{width:14px;height:14px}

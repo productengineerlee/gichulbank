@@ -52,3 +52,8 @@
   .qna-list .qna-title{white-space:normal}
   .qna-form,.qna-post{padding:20px}
 }
+.qna-target{display:grid;gap:4px;border:1px solid #d5dee7;background:#f7f9fb;border-radius:10px;padding:14px 16px}.qna-target>span{font-size:11px;font-weight:700;color:#2f5577}.qna-target b{font-size:15px;color:#1f2328}.qna-target p{margin:2px 0 4px;font-size:13px;color:#4b5058;line-height:1.55}.qna-target a{font-size:12px;font-weight:700;color:#2f5577;width:max-content}
+.qna-types{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.qna-types legend{font-size:13px;font-weight:700;color:#1f2328;margin-bottom:8px;padding:0}.qna-types label{display:flex!important;align-items:center;gap:6px;border:1px solid #e5e2dc;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600;color:#4b5058;cursor:pointer;flex-direction:row!important}.qna-types label:has(input:checked){border-color:#2f5577;background:#eef2f6;color:#2f5577}.qna-types input{margin:0;accent-color:#2f5577}
+.qna-form-actions button:disabled{opacity:.5;cursor:default}
+.qna-type-badge{display:inline-block;font-size:11px;font-weight:700;color:#a2522e;background:#f7ece6;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.qna-question-link{display:grid;gap:4px;border:1px solid #d5dee7;background:#f7f9fb;border-radius:10px;padding:12px 14px;margin:14px 0}.qna-question-link span{font-size:11px;font-weight:700;color:#2f5577}.qna-question-link b{font-size:14px;color:#1f2328}.qna-question-link p{margin:0;font-size:13px;color:#4b5058}.qna-question-link div{display:flex;gap:14px}.qna-question-link a{font-size:12px;font-weight:700;color:#2f5577}

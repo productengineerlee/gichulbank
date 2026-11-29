@@ -2,6 +2,8 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import { listCertifications } from "@/lib/certifications";
+import { promptPreview } from "@/lib/format-prompt";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export type QnaCategory = { id: string | null; code: string; name: string };
 
@@ -18,6 +20,7 @@ export type QnaPostSummary = {
   authorName: string;
   commentCount: number;
   categoryName: string;
+  requestType: string | null;
 };
 
 const PAGE_SIZE = 20;
@@ -30,7 +33,7 @@ export async function listQnaPosts(params: { categoryId?: string | null; hasCate
 
   let query = supabase
     .from("qna_posts")
-    .select("id,title,created_at,user_id,certification_id", { count: "exact" })
+    .select("id,title,created_at,user_id,certification_id,request_type", { count: "exact" })
     .eq("is_active", true)
     .order("created_at", { ascending: false })
     .range(from, to);
@@ -65,6 +68,7 @@ export async function listQnaPosts(params: { categoryId?: string | null; hasCate
       authorName: nameByUser.get(p.user_id) ?? "회원",
       commentCount: commentCountByPost.get(p.id) ?? 0,
       categoryName: p.certification_id ? (nameByCert.get(p.certification_id) ?? "자격증") : "일반",
+      requestType: p.request_type,
     })),
     total: count ?? 0,
     pageSize: PAGE_SIZE,
@@ -83,6 +87,8 @@ export type QnaPostDetail = {
   authorName: string;
   categoryCode: string;
   categoryName: string;
+  requestType: string | null;
+  target: ReportTarget | null;
   comments: QnaComment[];
 };
 
@@ -90,7 +96,7 @@ export async function getQnaPost(id: string): Promise<QnaPostDetail | null> {
   const supabase = await createClient();
   const { data: post, error } = await supabase
     .from("qna_posts")
-    .select("id,title,content,created_at,updated_at,user_id,certification_id")
+    .select("id,title,content,created_at,updated_at,user_id,certification_id,question_id,request_type")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("게시글을 불러오지 못했습니다.");
@@ -121,6 +127,8 @@ export async function getQnaPost(id: string): Promise<QnaPostDetail | null> {
     authorName: author?.display_name ?? "회원",
     categoryCode: cert?.code ?? "general",
     categoryName: cert?.name ?? "일반",
+    requestType: post.request_type,
+    target: post.question_id ? await resolveReportTarget({ questionId: post.question_id }) : null,
     comments: commentRows.map((c) => ({
       id: c.id,
       content: c.content,
@@ -128,5 +136,39 @@ export async function getQnaPost(id: string): Promise<QnaPostDetail | null> {
       authorId: c.user_id,
       authorName: nameByUser.get(c.user_id) ?? "회원",
     })),
+  };
+}
+
+export type ReportTarget = {
+  questionId: string;
+  number: number;
+  examSlug: string;
+  examTitle: string;
+  certCode: string | null;
+  promptPreview: string;
+  imageUrl: string | null;
+};
+
+/** 개선요청이 가리키는 문항(공개 회차만). questionId 또는 회차 slug + 번호로 찾는다. */
+export async function resolveReportTarget(params: { questionId?: string; slug?: string; number?: number }): Promise<ReportTarget | null> {
+  const admin = createAdminClient();
+  let question: { id: string; number: number; prompt: string; image_url: string | null; exam_id: string } | null = null;
+  if (params.questionId && /^[0-9a-f-]{36}$/i.test(params.questionId)) {
+    const { data } = await admin.from("questions").select("id,number,prompt,image_url,exam_id").eq("id", params.questionId).maybeSingle();
+    question = data;
+  } else if (params.slug && params.number && Number.isInteger(params.number)) {
+    const { data: exam } = await admin.from("exams").select("id").eq("slug", params.slug).maybeSingle();
+    if (exam) {
+      const { data } = await admin.from("questions").select("id,number,prompt,image_url,exam_id").eq("exam_id", exam.id).eq("number", params.number).eq("is_active", true).maybeSingle();
+      question = data;
+    }
+  }
+  if (!question) return null;
+  const { data: exam } = await admin.from("exams").select("slug,title,status,certification_id").eq("id", question.exam_id).maybeSingle();
+  if (!exam || exam.status !== "published") return null;
+  const { data: cert } = exam.certification_id ? await admin.from("certifications").select("code").eq("id", exam.certification_id).maybeSingle() : { data: null };
+  return {
+    questionId: question.id, number: question.number, examSlug: exam.slug, examTitle: exam.title,
+    certCode: cert?.code ?? null, promptPreview: promptPreview(question.prompt), imageUrl: question.image_url,
   };
 }

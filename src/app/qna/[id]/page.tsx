@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { ExamHeader } from "@/components/exams/exam-header";
 import { createClient } from "@/lib/supabase/server";
 import { getQnaPost } from "@/lib/qna";
+import { requestTypeLabel } from "@/lib/report-link";
 import { createQnaCommentAction, deleteQnaCommentAction, deleteQnaPostAction } from "../actions";
 import "../../exams/exams.css";
 import "../qna.css";
@@ -33,8 +34,17 @@ export default async function QnaDetailPage({ params, searchParams }: { params: 
         {error && <p className="qna-error">{error}</p>}
         <article className="qna-post">
           <span className="qna-cat">{post.categoryName}</span>
-          <h1>{post.title}</h1>
+          <h1>{requestTypeLabel(post.requestType) && <span className="qna-type-badge">{requestTypeLabel(post.requestType)}</span>}{post.title}</h1>
           <div className="qna-meta"><span>{post.authorName}</span><span>{new Date(post.createdAt).toLocaleString("ko-KR")}</span></div>
+          {post.target && <div className="qna-question-link">
+            <span>요청한 문항</span>
+            <b>{post.target.examTitle} {post.target.number}번</b>
+            <p>{post.target.promptPreview}</p>
+            <div>
+              <Link href={`/exams/${post.target.examSlug}/explanation#q${post.target.number}`} target="_blank">문제·해설 보기</Link>
+              {isAdmin && <Link href={`/admin/questions/${post.target.questionId}`} target="_blank">관리자: 문항 수정</Link>}
+            </div>
+          </div>}
           <p className="qna-content">{post.content}</p>
           {(isOwner || isAdmin) && (
             <div className="qna-post-actions">

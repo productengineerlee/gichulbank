@@ -1,4 +1,5 @@
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, MessageSquareWarning } from "lucide-react";
 import { AI_EXPLANATION_NOTE } from "@/lib/format-prompt";
 import { choiceKey, circled, parseExplanation } from "@/lib/explanation";
 
@@ -14,12 +15,14 @@ interface ExplanationViewProps {
   heading?: boolean;
   /** 응시자가 고른 보기(오답 표시용) */
   selectedLabel?: string | null;
+  /** "이 문제 개선요청" 링크(questionReportHref 로 만든 주소). 없으면 버튼을 그리지 않는다. */
+  reportHref?: string;
 }
 
 /** 해설을 총평 + 보기별 카드로 보여 준다. 정답 보기는 초록색으로 강조한다. */
-export function ExplanationView({ text, correctLabel, choices, heading = true, selectedLabel }: ExplanationViewProps) {
+export function ExplanationView({ text, correctLabel, choices, heading = true, selectedLabel, reportHref }: ExplanationViewProps) {
   const parsed = parseExplanation(text);
-  if (!parsed) return <div className="explanation-view">{heading && <b className="explanation-heading">해설</b>}<p className="explanation-empty">해설을 준비 중입니다.</p></div>;
+  if (!parsed) return <div className="explanation-view">{heading && <b className="explanation-heading">해설</b>}<p className="explanation-empty">해설을 준비 중입니다.</p>{reportHref && <Link className="explanation-report" href={reportHref}><MessageSquareWarning aria-hidden />이 문제 개선요청</Link>}</div>;
 
   const correct = correctLabel ? choiceKey(correctLabel) : parsed.answerKey;
   const selected = selectedLabel ? choiceKey(selectedLabel) : null;
@@ -45,6 +48,9 @@ export function ExplanationView({ text, correctLabel, choices, heading = true, s
         </li>;
       })}
     </ol>}
-    <small className="explanation-note">{AI_EXPLANATION_NOTE}</small>
+    <div className="explanation-foot">
+      <small className="explanation-note">{AI_EXPLANATION_NOTE}</small>
+      {reportHref && <Link className="explanation-report" href={reportHref}><MessageSquareWarning aria-hidden />이 문제 개선요청</Link>}
+    </div>
   </div>;
 }

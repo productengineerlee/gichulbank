@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { questionReportHref } from "@/lib/report-link";
 import { redirect } from "next/navigation";
 import { BookX, CheckCircle2, RotateCcw } from "lucide-react";
 import { ExamHeader } from "@/components/exams/exam-header";
@@ -109,7 +110,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
                   {item.choices.map((choice) => <li key={choice.label} className={choice.isCorrect ? "correct" : ""}><span>{choice.label}</span><p>{choice.content}</p>{choice.isCorrect && <CheckCircle2 />}</li>)}
                 </ol>}
                 <div className="review-answer"><b>정답</b><span>{item.correctAnswer}</span></div>
-                <ExplanationView text={item.explanation} />
+                <ExplanationView text={item.explanation} reportHref={questionReportHref({ questionId: item.questionId })} />
                 {item.tags.length > 0 && <div className="review-tags">{item.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>}
               </div>
             </details>)}
