@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { AlertTriangle, Bookmark, ChevronLeft, ChevronRight, ClipboardList, Clock3, FileQuestion, Files, Save, Send, SquareStack, X } from "lucide-react";
 import type { PublicExam } from "@/lib/exams";
 import { PromptText } from "@/components/prompt-text";
@@ -272,7 +271,7 @@ const finish = useCallback(async () => {
 
   return <main className={`runner ${sheetMode ? "sheet-mode" : ""}`}>
     <header className="runner-header">
-      <div className="runner-brand"><Link href="/" aria-label="랜딩 페이지"><Image src="/mascot.png" alt="기출뱅크" width={28} height={28} className="brand-mark"/><b>기출뱅크</b></Link><span>{exam.title}</span></div>
+      <div className="runner-brand"><Link href="/" aria-label="랜딩 페이지"><b>기출뱅크</b></Link><span>{exam.title}</span></div>
       <div className="runner-header-actions">
         {wide && <button type="button" className="layout-toggle" onClick={() => changeLayout(sheetMode ? "single" : "sheet")}>{sheetMode ? <><SquareStack/>한 문제씩 보기</> : <><Files/>문제지로 보기</>}</button>}
         <Link className="sample-link" href="/license"><FileQuestion/><span>기출문제</span></Link>

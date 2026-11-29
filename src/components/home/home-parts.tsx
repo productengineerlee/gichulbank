@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Star, Users } from "lucide-react";
 import { signOut } from "@/app/auth/actions";
@@ -12,7 +11,6 @@ export function HomeHeader({ loggedIn, isAdmin = false }: { loggedIn: boolean; i
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-ink">
-          <Image src="/mascot.png" alt="" width={28} height={28} priority />
           <span>기출뱅크</span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium sm:flex">
