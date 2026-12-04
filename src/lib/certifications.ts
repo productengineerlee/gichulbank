@@ -19,7 +19,7 @@ export type CertificationSchedule = {
   memo: string | null;
 };
 
-export type CertificationExam = { slug: string; title: string; durationMinutes: number; questionCount: number };
+export type CertificationExam = { slug: string; title: string; durationMinutes: number; questionCount: number; totalScore: number };
 
 export type CertificationDetail = {
   id: string;
@@ -71,7 +71,7 @@ async function loadCertification(code: string): Promise<CertificationDetail | nu
 
   const [{ data: schedules, error: scheduleError }, { data: exams, error: examError }] = await Promise.all([
     admin.from("certification_schedules").select("id,round_name,exam_date,apply_start,apply_end,notes,memo").eq("certification_id", cert.id).order("sort_order"),
-    admin.from("exams").select("id,slug,title,duration_minutes").eq("certification_id", cert.id).eq("status", "published").order("published_at", { ascending: false }),
+    admin.from("exams").select("id,slug,title,duration_minutes,total_score").eq("certification_id", cert.id).eq("status", "published").order("published_at", { ascending: false }),
   ]);
   if (scheduleError || examError || !exams) throw new Error("자격증 상세 정보를 불러오지 못했습니다.");
 
@@ -90,7 +90,7 @@ async function loadCertification(code: string): Promise<CertificationDetail | nu
       applyStart: schedule.apply_start, applyEnd: schedule.apply_end, notes: schedule.notes, memo: schedule.memo,
     })),
     exams: exams.map((exam) => ({
-      slug: exam.slug, title: exam.title, durationMinutes: exam.duration_minutes,
+      slug: exam.slug, title: exam.title, durationMinutes: exam.duration_minutes, totalScore: Number(exam.total_score),
       questionCount: questions.filter((question) => question.exam_id === exam.id).length,
     })),
   };
