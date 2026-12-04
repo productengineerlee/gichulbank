@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, ChevronRight, PlayCircle, Star, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, ChevronRight, PlayCircle, Star, Users } from "lucide-react";
 import { ExamHeader } from "@/components/exams/exam-header";
 import { CertSwitcher, type CertGroup } from "@/components/license/cert-switcher";
 import { LicenseTabs, type LicenseTab } from "@/components/license/license-tabs";
@@ -137,9 +137,13 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
                       </span>
                     </div>
                   )}
-                  <div className="relative z-10 mt-2 flex gap-4 text-[13px] font-medium">
-                    <Link href={`/exams/${exam.slug}/take`} className="-my-1 py-1 text-accent">시험모드</Link>
-                    <Link href={`/exams/${exam.slug}/explanation`} className="-my-1 py-1 text-accent">해설 보기</Link>
+                  {/* 회차를 누르면 연습모드로 시작한다는 걸 ✓ 로 보여 주고, 다른 방식도 바로 고를 수 있게 둔다 */}
+                  <div className="relative z-10 mt-2.5 flex flex-wrap gap-1.5 text-[13px] font-medium">
+                    <Link href={`/exams/${exam.slug}/practice`} aria-label="연습모드(기본)" className="flex h-8 items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-3 text-accent">
+                      <Check className="size-3.5" strokeWidth={3} aria-hidden />연습모드
+                    </Link>
+                    <Link href={`/exams/${exam.slug}/take`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft active:bg-paper">시험모드</Link>
+                    <Link href={`/exams/${exam.slug}/explanation`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft active:bg-paper">해설 보기</Link>
                   </div>
                 </div>
                 <ChevronRight className="size-5 shrink-0 text-mute/70" aria-hidden />
@@ -148,7 +152,7 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
           })}
         </ul>
       )}
-      <p className="mt-1 text-xs text-mute">회차를 누르면 한 문제씩 바로 정답·해설을 보는 연습모드로 시작해요.</p>
+      <p className="mt-1 text-xs text-mute">✓ 연습모드가 기본이에요. 회차 이름을 눌러도 한 문제씩 바로 정답·해설을 보는 연습모드로 시작해요. 시험모드는 제한시간 안에 다 풀고 한꺼번에 채점해요.</p>
     </div>
   );
 
