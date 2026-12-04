@@ -69,13 +69,12 @@ export function CertGrid({ certifications, loggedIn, proofs }: { certifications:
           </div>
           {/* 설명이 한 줄이든 두 줄이든 아래 구분선 높이가 카드끼리 맞도록 두 줄 높이를 확보한다 */}
           <p className="mt-1.5 line-clamp-2 min-h-[3.25em] text-sm leading-relaxed text-mute [word-break:keep-all]">{cert.description}</p>
-          <dl className="mt-5 flex gap-6 border-t border-rule pt-4 text-sm">
-            {cert.latestExamLabel
-              ? <div className="min-w-0"><dt className="text-xs text-mute">최신기출 <span className="text-mute/80">· 총 {cert.examCount}회차</span></dt><dd className="mt-0.5 truncate font-semibold text-ink">{cert.latestExamLabel}</dd></div>
-              : cert.mockCount === 0 && <div><dt className="text-xs text-mute">기출</dt><dd className="mt-0.5 font-semibold text-ink">준비 중</dd></div>}
-            {cert.mockCount > 0 && <div><dt className="text-xs text-mute">예상문제</dt><dd className="mt-0.5 font-semibold text-ink">{cert.mockCount}회</dd></div>}
-            {cert.questionCount > 0 && <div><dt className="text-xs text-mute">문항</dt><dd className="mt-0.5 font-semibold text-ink">{cert.questionCount.toLocaleString("ko-KR")}</dd></div>}
-            {cert.questionCount > 0 && <div><dt className="text-xs text-mute">해설</dt><dd className="mt-0.5 font-semibold text-ink">전 문항</dd></div>}
+          <dl className="mt-5 flex gap-5 border-t border-rule pt-4 text-sm">
+            {cert.latestExamLabel && <div className="min-w-0"><dt className="text-xs text-mute">최신기출</dt><dd className="mt-0.5 truncate font-semibold text-ink">{cert.latestExamLabel}</dd></div>}
+            {(cert.examCount > 0 || cert.mockCount === 0) && <div className="shrink-0"><dt className="text-xs text-mute">기출</dt><dd className="mt-0.5 font-semibold text-ink">{cert.examCount > 0 ? `${cert.examCount}회차` : "준비 중"}</dd></div>}
+            {cert.mockCount > 0 && <div className="shrink-0"><dt className="text-xs text-mute">예상문제</dt><dd className="mt-0.5 font-semibold text-ink">{cert.mockCount}회</dd></div>}
+            {cert.questionCount > 0 && <div className="shrink-0"><dt className="text-xs text-mute">문항</dt><dd className="mt-0.5 font-semibold text-ink">{cert.questionCount.toLocaleString("ko-KR")}</dd></div>}
+            {cert.questionCount > 0 && <div className="shrink-0"><dt className="text-xs text-mute">해설</dt><dd className="mt-0.5 font-semibold text-ink">전 문항</dd></div>}
           </dl>
           <div className="mt-auto flex gap-2 pt-6 text-sm font-medium">
             <Link className="flex-1 rounded-md border border-rule px-3 py-2.5 text-center text-ink hover:bg-paper" href={`/license/${cert.code}`}>회차 풀기</Link>
