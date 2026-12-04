@@ -80,7 +80,7 @@ export function ResultView({ slug }: { slug: string }) {
 
   const reviewSavedCount = result.certificationCode ? result.questions.filter((question) => !question.isCorrect && question.userAnswer.trim() !== "").length : 0;
   const listHref = result.certificationCode ? `/license/${result.certificationCode}` : "/license";
-  const scoreNote = result.certificationCode === "korean-history"
+  const scoreNote = result.certificationCode?.startsWith("korean-history")
     ? <p className="score-note">※ 배점은 100점만으로 문항별 1점~3점 차등배점을 기준으로 채점하였습니다.</p>
     : <p className="score-note">※ 표시되는 점수와 합격 여부는 학습 참고용이며, 실제 시험의 공식 결과와 다를 수 있습니다.</p>;
 

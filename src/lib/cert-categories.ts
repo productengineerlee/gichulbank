@@ -3,7 +3,7 @@
  * 새 자격증을 추가하면 아래 codes 에 자격증 code 를 넣는다. 어디에도 없으면 "기타"로 묶인다.
  */
 export const CERT_CATEGORIES = [
-  { key: "history", label: "한국사", codes: ["korean-history"] },
+  { key: "history", label: "한국사", codes: ["korean-history", "korean-history-basic"] },
   { key: "welfare", label: "사회복지·상담", codes: ["sabok1", "jiksang1", "jiksang2"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
   { key: "realty", label: "부동산", codes: ["gongin"] },
