@@ -1,0 +1,1257 @@
+{
+  "1": {
+    "section": "선사·초기국가",
+    "tag": "청동기 시대",
+    "score": 1,
+    "stem": "다음 축제에서 체험할 수 있는 활동으로 적절한 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "막집 지어 보기"
+      },
+      {
+        "label": 2,
+        "content": "민무늬 토기 만들기"
+      },
+      {
+        "label": 3,
+        "content": "철제 갑옷 입어 보기"
+      },
+      {
+        "label": 4,
+        "content": "주먹도끼로 나무 손질하기"
+      }
+    ],
+    "answer": 2
+  },
+  "2": {
+    "section": "고대",
+    "tag": "광개토 대왕",
+    "score": 2,
+    "stem": "(가)에 들어갈 내용으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "태학을 설립함"
+      },
+      {
+        "label": 2,
+        "content": "평양으로 천도함"
+      },
+      {
+        "label": 3,
+        "content": "천리장성을 축조함"
+      },
+      {
+        "label": 4,
+        "content": "신라에 침입한 왜를 격퇴함"
+      }
+    ],
+    "answer": 4
+  },
+  "3": {
+    "section": "선사·초기국가",
+    "tag": "부여",
+    "score": 2,
+    "stem": "다음 퀴즈의 정답으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "가야"
+      },
+      {
+        "label": 2,
+        "content": "동예"
+      },
+      {
+        "label": 3,
+        "content": "부여"
+      },
+      {
+        "label": 4,
+        "content": "옥저"
+      }
+    ],
+    "answer": 3
+  },
+  "4": {
+    "section": "고대",
+    "tag": "삼국 시대의 문화유산",
+    "score": 2,
+    "stem": "(가)에 들어갈 문화유산으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "금동 연가 7년명 여래 입상"
+      },
+      {
+        "label": 2,
+        "content": "논산 관촉사 석조 미륵보살 입상"
+      },
+      {
+        "label": 3,
+        "content": "천마총 장니 천마도"
+      },
+      {
+        "label": 4,
+        "content": "장군총"
+      }
+    ],
+    "answer": 2,
+    "imageOnly": true
+  },
+  "5": {
+    "section": "고대",
+    "tag": "백제",
+    "score": 2,
+    "stem": "(가) 국가에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "주몽이 건국하였다."
+      },
+      {
+        "label": 2,
+        "content": "지방에 22담로를 두었다."
+      },
+      {
+        "label": 3,
+        "content": "8조법으로 백성을 다스렸다."
+      },
+      {
+        "label": 4,
+        "content": "골품제라는 신분 제도가 있었다."
+      }
+    ],
+    "answer": 2
+  },
+  "6": {
+    "section": "고대",
+    "tag": "살수 대첩",
+    "score": 3,
+    "stem": "다음 가상 뉴스에서 보도하고 있는 사건이 일어난 시기를 연표에서 옳게 고른 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "(가)"
+      },
+      {
+        "label": 2,
+        "content": "(나)"
+      },
+      {
+        "label": 3,
+        "content": "(다)"
+      },
+      {
+        "label": 4,
+        "content": "(라)"
+      }
+    ],
+    "answer": 3
+  },
+  "7": {
+    "section": "고대",
+    "tag": "삼국 통일 과정",
+    "score": 3,
+    "stem": "(가)~(다)를 일어난 순서대로 옳게 나열한 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "(가) - (나) - (다)"
+      },
+      {
+        "label": 2,
+        "content": "(나) - (가) - (다)"
+      },
+      {
+        "label": 3,
+        "content": "(나) - (다) - (가)"
+      },
+      {
+        "label": 4,
+        "content": "(다) - (나) - (가)"
+      }
+    ],
+    "answer": 1
+  },
+  "8": {
+    "section": "고대",
+    "tag": "불국사",
+    "score": 1,
+    "stem": "다음 일기의 소재가 된 절에서 볼 수 있는 문화유산으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "불국사 삼층 석탑"
+      },
+      {
+        "label": 2,
+        "content": "쌍봉사 철감선사탑"
+      },
+      {
+        "label": 3,
+        "content": "이불병좌상"
+      },
+      {
+        "label": 4,
+        "content": "성덕 대왕 신종"
+      }
+    ],
+    "answer": 1,
+    "imageOnly": true
+  },
+  "9": {
+    "section": "고대",
+    "tag": "발해",
+    "score": 2,
+    "stem": "(가) 국가에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "한의 침략을 받아 멸망하였다."
+      },
+      {
+        "label": 2,
+        "content": "중앙 정치 조직을 3성 6부로 정비하였다."
+      },
+      {
+        "label": 3,
+        "content": "정사암에서 국가의 중대사를 결정하였다."
+      },
+      {
+        "label": 4,
+        "content": "화랑도를 국가적인 조직으로 운영하였다."
+      }
+    ],
+    "answer": 2
+  },
+  "10": {
+    "section": "고려",
+    "tag": "개경",
+    "score": 2,
+    "stem": "(가) 지역에서 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "묘청이 난을 일으켰다."
+      },
+      {
+        "label": 2,
+        "content": "원이 쌍성총관부를 설치하였다."
+      },
+      {
+        "label": 3,
+        "content": "만적이 신분 해방을 도모하였다."
+      },
+      {
+        "label": 4,
+        "content": "삼별초가 최후의 항쟁을 전개하였다."
+      }
+    ],
+    "answer": 3
+  },
+  "11": {
+    "section": "고려",
+    "tag": "고려 태조",
+    "score": 2,
+    "stem": "(가) 왕이 추진한 정책으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "노비안검법을 시행하였다."
+      },
+      {
+        "label": 2,
+        "content": "지방에 12목을 설치하였다."
+      },
+      {
+        "label": 3,
+        "content": "사심관 제도를 실시하였다."
+      },
+      {
+        "label": 4,
+        "content": "활구라고 불린 은병을 제작하였다."
+      }
+    ],
+    "answer": 3
+  },
+  "12": {
+    "section": "고려",
+    "tag": "최충",
+    "score": 3,
+    "stem": "다음 인물의 활동으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "9재 학당을 열었다."
+      },
+      {
+        "label": 2,
+        "content": "삼국유사를 집필하였다."
+      },
+      {
+        "label": 3,
+        "content": "제왕운기를 저술하였다."
+      },
+      {
+        "label": 4,
+        "content": "시무 28조를 작성하였다."
+      }
+    ],
+    "answer": 1
+  },
+  "13": {
+    "section": "고려",
+    "tag": "고려의 경제",
+    "score": 2,
+    "stem": "(가) 국가의 경제 상황으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "모내기법이 전국적으로 확산되었다."
+      },
+      {
+        "label": 2,
+        "content": "벽란도가 국제 무역항으로 번성하였다."
+      },
+      {
+        "label": 3,
+        "content": "낙랑군과 왜 사이에서 중계 무역을 하였다."
+      },
+      {
+        "label": 4,
+        "content": "청해진을 중심으로 해상 무역을 전개하였다."
+      }
+    ],
+    "answer": 2
+  },
+  "14": {
+    "section": "고려",
+    "tag": "고려의 대외 관계",
+    "score": 3,
+    "stem": "(가), (나) 사이의 시기에 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "서희가 강동 6주를 획득하였다."
+      },
+      {
+        "label": 2,
+        "content": "윤관이 동북 9성을 축조하였다."
+      },
+      {
+        "label": 3,
+        "content": "박위가 쓰시마섬을 토벌하였다."
+      },
+      {
+        "label": 4,
+        "content": "최무선이 진포에서 왜구를 물리쳤다."
+      }
+    ],
+    "answer": 2
+  },
+  "15": {
+    "section": "고려",
+    "tag": "팔만대장경",
+    "score": 2,
+    "stem": "밑줄 그은 ‘그 일’에 해당하는 내용으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "삼국사기 편찬"
+      },
+      {
+        "label": 2,
+        "content": "팔만대장경 제작"
+      },
+      {
+        "label": 3,
+        "content": "직지심체요절 간행"
+      },
+      {
+        "label": 4,
+        "content": "무구정광대다라니경 인쇄"
+      }
+    ],
+    "answer": 2
+  },
+  "16": {
+    "section": "고려",
+    "tag": "무신 정변 이후",
+    "score": 2,
+    "stem": "다음 상황 이후에 일어난 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "김헌창이 난을 일으켰다."
+      },
+      {
+        "label": 2,
+        "content": "장문휴가 등주를 공격하였다."
+      },
+      {
+        "label": 3,
+        "content": "최치원이 시무 10여 조를 건의하였다."
+      },
+      {
+        "label": 4,
+        "content": "망이·망소이가 공주 명학소에서 봉기하였다."
+      }
+    ],
+    "answer": 4
+  },
+  "17": {
+    "section": "고려",
+    "tag": "도병마사",
+    "score": 2,
+    "stem": "학생들이 공통으로 이야기하는 기구로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "도방"
+      },
+      {
+        "label": 2,
+        "content": "어사대"
+      },
+      {
+        "label": 3,
+        "content": "의금부"
+      },
+      {
+        "label": 4,
+        "content": "도병마사"
+      }
+    ],
+    "answer": 4
+  },
+  "18": {
+    "section": "고려",
+    "tag": "최영",
+    "score": 2,
+    "stem": "(가)에 들어갈 인물로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "양규"
+      },
+      {
+        "label": 2,
+        "content": "최영"
+      },
+      {
+        "label": 3,
+        "content": "이종무"
+      },
+      {
+        "label": 4,
+        "content": "정몽주"
+      }
+    ],
+    "answer": 2
+  },
+  "19": {
+    "section": "조선전기",
+    "tag": "경복궁",
+    "score": 1,
+    "stem": "(가)에 들어갈 문화유산으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "경복궁"
+      },
+      {
+        "label": 2,
+        "content": "경운궁"
+      },
+      {
+        "label": 3,
+        "content": "경희궁"
+      },
+      {
+        "label": 4,
+        "content": "창경궁"
+      }
+    ],
+    "answer": 1
+  },
+  "20": {
+    "section": "조선전기",
+    "tag": "조선 세조",
+    "score": 2,
+    "stem": "(가) 왕의 재위 기간에 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "계미자가 주조되었다."
+      },
+      {
+        "label": 2,
+        "content": "균역법이 실시되었다."
+      },
+      {
+        "label": 3,
+        "content": "기묘사화가 일어났다."
+      },
+      {
+        "label": 4,
+        "content": "6조 직계제가 시행되었다."
+      }
+    ],
+    "answer": 4
+  },
+  "21": {
+    "section": "조선전기",
+    "tag": "임진왜란",
+    "score": 3,
+    "stem": "밑줄 그은 ‘이 전쟁’ 중에 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "별기군 창설"
+      },
+      {
+        "label": 2,
+        "content": "2군 6위 편성"
+      },
+      {
+        "label": 3,
+        "content": "훈련도감 설치"
+      },
+      {
+        "label": 4,
+        "content": "나선 정벌 단행"
+      }
+    ],
+    "answer": 3
+  },
+  "22": {
+    "section": "조선전기",
+    "tag": "홍문관",
+    "score": 2,
+    "stem": "(가)에 들어갈 내용으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "수원 화성에 외영을 두었습니다."
+      },
+      {
+        "label": 2,
+        "content": "한양의 치안과 행정을 맡았습니다."
+      },
+      {
+        "label": 3,
+        "content": "재정의 출납과 회계를 관장하였습니다."
+      },
+      {
+        "label": 4,
+        "content": "왕의 정책 자문과 경연을 담당하였습니다."
+      }
+    ],
+    "answer": 4
+  },
+  "23": {
+    "section": "조선후기",
+    "tag": "인조반정",
+    "score": 1,
+    "stem": "다음 검색창에 들어갈 사건으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "경신환국"
+      },
+      {
+        "label": 2,
+        "content": "무오사화"
+      },
+      {
+        "label": 3,
+        "content": "신유박해"
+      },
+      {
+        "label": 4,
+        "content": "인조반정"
+      }
+    ],
+    "answer": 4
+  },
+  "24": {
+    "section": "조선후기",
+    "tag": "조선 후기의 사회",
+    "score": 2,
+    "stem": "다음 대화가 이루어진 시기에 볼 수 있는 모습으로 적절하지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "녹읍을 지급받는 귀족"
+      },
+      {
+        "label": 2,
+        "content": "고구마를 재배하는 농민"
+      },
+      {
+        "label": 3,
+        "content": "관청에 물품을 조달하는 공인"
+      },
+      {
+        "label": 4,
+        "content": "청과의 무역으로 부를 축적한 만상"
+      }
+    ],
+    "answer": 1
+  },
+  "25": {
+    "section": "조선후기",
+    "tag": "박지원",
+    "score": 1,
+    "stem": "(가)에 들어갈 인물로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "이이"
+      },
+      {
+        "label": 2,
+        "content": "김정희"
+      },
+      {
+        "label": 3,
+        "content": "박지원"
+      },
+      {
+        "label": 4,
+        "content": "송시열"
+      }
+    ],
+    "answer": 3,
+    "imageOnly": true
+  },
+  "26": {
+    "section": "조선후기",
+    "tag": "세도 정치",
+    "score": 2,
+    "stem": "다음 자료에 대한 탐구 활동으로 적절한 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "과전법 실시의 배경에 대해 살펴본다."
+      },
+      {
+        "label": 2,
+        "content": "조선 형평사의 활동 내용을 조사한다."
+      },
+      {
+        "label": 3,
+        "content": "전민변정도감이 설치되는 과정을 알아본다."
+      },
+      {
+        "label": 4,
+        "content": "세도 정치 시기 삼정의 문란에 대해 찾아본다."
+      }
+    ],
+    "answer": 4
+  },
+  "27": {
+    "section": "근대",
+    "tag": "이화 학당",
+    "score": 2,
+    "stem": "밑줄 그은 ‘학교’로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "배재 학당"
+      },
+      {
+        "label": 2,
+        "content": "오산 학교"
+      },
+      {
+        "label": 3,
+        "content": "육영 공원"
+      },
+      {
+        "label": 4,
+        "content": "이화 학당"
+      }
+    ],
+    "answer": 4
+  },
+  "28": {
+    "section": "근대",
+    "tag": "병인양요",
+    "score": 2,
+    "stem": "(가) 사건에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청군의 개입으로 진압되었다."
+      },
+      {
+        "label": 2,
+        "content": "제너럴 셔먼호 사건이 배경이 되었다."
+      },
+      {
+        "label": 3,
+        "content": "양헌수 부대가 정족산성에서 활약하였다."
+      },
+      {
+        "label": 4,
+        "content": "제물포 조약이 체결되는 결과를 가져왔다."
+      }
+    ],
+    "answer": 3
+  },
+  "29": {
+    "section": "근대",
+    "tag": "임오군란",
+    "score": 3,
+    "stem": "(가) 시기에 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "탕평비가 건립되었다."
+      },
+      {
+        "label": 2,
+        "content": "간도 협약이 체결되었다."
+      },
+      {
+        "label": 3,
+        "content": "구식 군인들이 임오군란을 일으켰다."
+      },
+      {
+        "label": 4,
+        "content": "어영청을 강화하며 북벌이 추진되었다."
+      }
+    ],
+    "answer": 3
+  },
+  "30": {
+    "section": "근대",
+    "tag": "수신사",
+    "score": 2,
+    "stem": "(가)에 들어갈 사절단으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "보빙사"
+      },
+      {
+        "label": 2,
+        "content": "성절사"
+      },
+      {
+        "label": 3,
+        "content": "수신사"
+      },
+      {
+        "label": 4,
+        "content": "영선사"
+      }
+    ],
+    "answer": 3
+  },
+  "31": {
+    "section": "근대",
+    "tag": "동학 농민 운동",
+    "score": 2,
+    "stem": "(가) 운동에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "박규수가 안핵사로 파견되었다."
+      },
+      {
+        "label": 2,
+        "content": "전개 과정에서 집강소가 설치되었다."
+      },
+      {
+        "label": 3,
+        "content": "한성 조약이 체결되는 결과를 가져왔다."
+      },
+      {
+        "label": 4,
+        "content": "평안도 지역 차별에 반발하여 일어났다."
+      }
+    ],
+    "answer": 2
+  },
+  "32": {
+    "section": "시대통합",
+    "tag": "관리 등용 제도",
+    "score": 3,
+    "stem": "(가)~(라) 제도에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "(가) - 문과, 무과, 잡과로 구분하여 선발하였다."
+      },
+      {
+        "label": 2,
+        "content": "(나) - 신라 원성왕 재위 시기에 시행되었다."
+      },
+      {
+        "label": 3,
+        "content": "(다) - 조광조 등 사림 세력이 실시를 주장하였다."
+      },
+      {
+        "label": 4,
+        "content": "(라) - 광무개혁의 일환으로 단행되었다."
+      }
+    ],
+    "answer": 3
+  },
+  "33": {
+    "section": "근대",
+    "tag": "독립 협회",
+    "score": 1,
+    "stem": "(가)에 들어갈 단체로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "신민회"
+      },
+      {
+        "label": 2,
+        "content": "독립 협회"
+      },
+      {
+        "label": 3,
+        "content": "대한 자강회"
+      },
+      {
+        "label": 4,
+        "content": "조선어 학회"
+      }
+    ],
+    "answer": 2
+  },
+  "34": {
+    "section": "근대",
+    "tag": "을사늑약",
+    "score": 2,
+    "stem": "밑줄 그은 ‘이 조약’에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청일 전쟁의 배경이 되었다."
+      },
+      {
+        "label": 2,
+        "content": "최혜국 대우의 조항이 들어 있다."
+      },
+      {
+        "label": 3,
+        "content": "운요호 사건을 계기로 체결되었다."
+      },
+      {
+        "label": 4,
+        "content": "통감부가 설치되는 결과를 가져왔다."
+      }
+    ],
+    "answer": 4
+  },
+  "35": {
+    "section": "근대",
+    "tag": "대한 제국",
+    "score": 2,
+    "stem": "(가) 시기에 시행된 정책으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "지계가 발급되었다."
+      },
+      {
+        "label": 2,
+        "content": "척화비가 건립되었다."
+      },
+      {
+        "label": 3,
+        "content": "홍범 14조가 반포되었다."
+      },
+      {
+        "label": 4,
+        "content": "치안 유지법이 제정되었다."
+      }
+    ],
+    "answer": 1
+  },
+  "36": {
+    "section": "근대",
+    "tag": "13도 창의군",
+    "score": 2,
+    "stem": "밑줄 그은 ‘이 부대’에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "서울 진공 작전을 전개하였다."
+      },
+      {
+        "label": 2,
+        "content": "일제의 탄압을 피해 자유시로 이동하였다."
+      },
+      {
+        "label": 3,
+        "content": "어재연의 지휘 아래 광성보에서 활약하였다."
+      },
+      {
+        "label": 4,
+        "content": "황푸 군관 학교에서 군사 훈련을 실시하였다."
+      }
+    ],
+    "answer": 1
+  },
+  "37": {
+    "section": "일제강점기",
+    "tag": "청산리 전투",
+    "score": 1,
+    "stem": "밑줄 그은 ‘전투’로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "백강 전투"
+      },
+      {
+        "label": 2,
+        "content": "진주성 전투"
+      },
+      {
+        "label": 3,
+        "content": "청산리 전투"
+      },
+      {
+        "label": 4,
+        "content": "대전자령 전투"
+      }
+    ],
+    "answer": 3
+  },
+  "38": {
+    "section": "일제강점기",
+    "tag": "이육사",
+    "score": 2,
+    "stem": "(가)에 해당하는 인물로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "심훈"
+      },
+      {
+        "label": 2,
+        "content": "윤동주"
+      },
+      {
+        "label": 3,
+        "content": "이육사"
+      },
+      {
+        "label": 4,
+        "content": "한용운"
+      }
+    ],
+    "answer": 3,
+    "imageOnly": true
+  },
+  "39": {
+    "section": "일제강점기",
+    "tag": "산미 증식 계획",
+    "score": 2,
+    "stem": "밑줄 그은 ‘이 정책’으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "방곡령"
+      },
+      {
+        "label": 2,
+        "content": "신해통공"
+      },
+      {
+        "label": 3,
+        "content": "산미 증식 계획"
+      },
+      {
+        "label": 4,
+        "content": "토지 조사 사업"
+      }
+    ],
+    "answer": 3
+  },
+  "40": {
+    "section": "일제강점기",
+    "tag": "전시 동원 체제",
+    "score": 3,
+    "stem": "다음 다큐멘터리에서 볼 수 있는 장면으로 적절하지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "태형을 집행하는 헌병 경찰"
+      },
+      {
+        "label": 2,
+        "content": "강제 징용으로 끌려가는 청년"
+      },
+      {
+        "label": 3,
+        "content": "공출로 가마솥을 빼앗기는 농민"
+      },
+      {
+        "label": 4,
+        "content": "황국 신민 서사를 암송하는 학생"
+      }
+    ],
+    "answer": 1
+  },
+  "41": {
+    "section": "시대통합",
+    "tag": "단오",
+    "score": 1,
+    "stem": "밑줄 그은 ‘이날’에 해당하는 세시 풍속으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "단오"
+      },
+      {
+        "label": 2,
+        "content": "동지"
+      },
+      {
+        "label": 3,
+        "content": "추석"
+      },
+      {
+        "label": 4,
+        "content": "한식"
+      }
+    ],
+    "answer": 1
+  },
+  "42": {
+    "section": "일제강점기",
+    "tag": "윤봉길",
+    "score": 1,
+    "stem": "(가)에 들어갈 인물로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "나석주"
+      },
+      {
+        "label": 2,
+        "content": "윤봉길"
+      },
+      {
+        "label": 3,
+        "content": "이봉창"
+      },
+      {
+        "label": 4,
+        "content": "이회영"
+      }
+    ],
+    "answer": 2
+  },
+  "43": {
+    "section": "일제강점기",
+    "tag": "한국광복군",
+    "score": 2,
+    "stem": "(가) 군대에 대한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "고종의 밀지를 받아 조직되었다."
+      },
+      {
+        "label": 2,
+        "content": "조선 혁명 선언을 활동 지침으로 삼았다."
+      },
+      {
+        "label": 3,
+        "content": "지청천을 총사령관으로 하여 창설되었다."
+      },
+      {
+        "label": 4,
+        "content": "영릉가 전투에서 한중 연합 작전을 전개하였다."
+      }
+    ],
+    "answer": 3
+  },
+  "44": {
+    "section": "현대",
+    "tag": "대한민국 정부 수립 과정",
+    "score": 2,
+    "stem": "다음 사진전에 전시될 사진으로 적절하지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "5·10 총선거 실시"
+      },
+      {
+        "label": 2,
+        "content": "6·10 만세 운동 전개"
+      },
+      {
+        "label": 3,
+        "content": "좌우 합작 위원회 활동"
+      },
+      {
+        "label": 4,
+        "content": "제1차 미소 공동 위원회 개최"
+      }
+    ],
+    "answer": 2,
+    "imageOnly": true
+  },
+  "45": {
+    "section": "현대",
+    "tag": "5·18 민주화 운동",
+    "score": 1,
+    "stem": "(가)에 들어갈 민주화 운동으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "4·19 혁명"
+      },
+      {
+        "label": 2,
+        "content": "6월 민주 항쟁"
+      },
+      {
+        "label": 3,
+        "content": "부마 민주 항쟁"
+      },
+      {
+        "label": 4,
+        "content": "5·18 민주화 운동"
+      }
+    ],
+    "answer": 4
+  },
+  "46": {
+    "section": "현대",
+    "tag": "노태우 정부",
+    "score": 3,
+    "stem": "다음 자료에 나타난 정부 시기의 통일 노력으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "남북한 유엔 동시 가입"
+      },
+      {
+        "label": 2,
+        "content": "남북 이산가족 최초 상봉"
+      },
+      {
+        "label": 3,
+        "content": "7·4 남북 공동 성명 발표"
+      },
+      {
+        "label": 4,
+        "content": "6·15 남북 공동 선언 채택"
+      }
+    ],
+    "answer": 1
+  },
+  "47": {
+    "section": "현대",
+    "tag": "김영삼 정부",
+    "score": 3,
+    "stem": "밑줄 그은 ‘정부’ 시기에 있었던 사실로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "삼청 교육대가 운영되었다."
+      },
+      {
+        "label": 2,
+        "content": "조선 총독부 건물이 철거되었다."
+      },
+      {
+        "label": 3,
+        "content": "반민족 행위 처벌법이 제정되었다."
+      },
+      {
+        "label": 4,
+        "content": "서울에서 G20 정상 회의가 개최되었다."
+      }
+    ],
+    "answer": 2
+  },
+  "48": {
+    "section": "현대",
+    "tag": "김대중 정부",
+    "score": 2,
+    "stem": "다음 뉴스가 보도된 정부 시기의 경제 상황으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "경부 고속 도로를 준공하였다."
+      },
+      {
+        "label": 2,
+        "content": "세계 무역 기구(WTO)에 가입하였다."
+      },
+      {
+        "label": 3,
+        "content": "제1차 경제 개발 5개년 계획이 추진되었다."
+      },
+      {
+        "label": 4,
+        "content": "국제 통화 기금(IMF)의 구제 금융을 조기 상환하였다."
+      }
+    ],
+    "answer": 4
+  },
+  "49": {
+    "section": "시대통합",
+    "tag": "구휼 제도",
+    "score": 2,
+    "stem": "(가)에 들어갈 내용으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "의창 설치"
+      },
+      {
+        "label": 2,
+        "content": "신문고 운영"
+      },
+      {
+        "label": 3,
+        "content": "제중원 설립"
+      },
+      {
+        "label": 4,
+        "content": "호포제 실시"
+      }
+    ],
+    "answer": 1
+  },
+  "50": {
+    "section": "시대통합",
+    "tag": "대구",
+    "score": 2,
+    "stem": "(가)에 들어갈 지역으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "대구"
+      },
+      {
+        "label": 2,
+        "content": "안동"
+      },
+      {
+        "label": 3,
+        "content": "울산"
+      },
+      {
+        "label": 4,
+        "content": "청주"
+      }
+    ],
+    "answer": 1
+  }
+}
