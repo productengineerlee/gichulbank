@@ -5,12 +5,16 @@
 export const CERT_CATEGORIES = [
   { key: "history", label: "한국사", menuLabel: "한국사능력검정시험", codes: ["korean-history", "korean-history-basic"] },
   { key: "welfare", label: "사회복지·상담", codes: ["sabok1", "jiksang1", "jiksang2"] },
+  { key: "yleader", label: "청소년지도사", codes: ["yleader1", "yleader2", "yleader3"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
   { key: "realty", label: "부동산", codes: ["gongin"] },
 ] as const;
 
 /** 자격증 목록 메뉴(왼쪽 목록·선택 시트)에서만 쓰는 짧은 이름. 분류 제목이 시험 이름을 대신한다. */
-const MENU_NAMES: Record<string, string> = { "korean-history": "심화", "korean-history-basic": "기본" };
+const MENU_NAMES: Record<string, string> = {
+  "korean-history": "심화", "korean-history-basic": "기본",
+  yleader1: "1급", yleader2: "2급", yleader3: "3급",
+};
 
 export function menuNameOf(code: string, name: string) {
   return MENU_NAMES[code] ?? name;

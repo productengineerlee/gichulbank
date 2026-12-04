@@ -1,0 +1,1862 @@
+{
+  "1": {
+    "gyosi": 2,
+    "gyosiNumber": 1,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "경험학습에서 논리적 분석과 이해를 통해 일반적인 원리나 명제를 만드는 단계는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "구체적 경험(concrete experience)"
+      },
+      {
+        "label": 2,
+        "content": "반성적 고찰(reflective observation)"
+      },
+      {
+        "label": 3,
+        "content": "추상적 개념화(abstract conceptualization)"
+      },
+      {
+        "label": 4,
+        "content": "적극적 실험(active experiment)"
+      },
+      {
+        "label": 5,
+        "content": "결과 평가(result evaluation)"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년활동"
+  },
+  "2": {
+    "gyosi": 2,
+    "gyosiNumber": 2,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "청소년수련활동 신고제와 인증제에 관한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "두 제도는 동일한 제도이다."
+      },
+      {
+        "label": 2,
+        "content": "신고제는 활동 종료 후 21일 내 등재한다."
+      },
+      {
+        "label": 3,
+        "content": "인증제는 안전과 관계가 없다."
+      },
+      {
+        "label": 4,
+        "content": "신고제는 일정한 활동계획을 사전 신고하고, 인증제는 프로그램 지도력, 안전관리 등의 기준 충족 여부를 심사한다."
+      },
+      {
+        "label": 5,
+        "content": "인증제는 인증을 받으면 모든 신고의무가 자동 면제된다."
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년활동"
+  },
+  "3": {
+    "gyosi": 2,
+    "gyosiNumber": 3,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "청소년수련활동 인증기준의 공통기준에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 프로그램 자원 운영\nㄴ. 지도자 역할 및 배치\nㄷ. 공간과 설비확보 및 관리\nㄹ. 참가자의 학교성적 관리\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년활동"
+  },
+  "4": {
+    "gyosi": 2,
+    "gyosiNumber": 4,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "청소년 기본법령상 청소년수련관의 청소년지도사 배치기준에 관한 설명으로 옳은 것은? (단, 수용인원은 400명임)",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1급 청소년지도사만 2명 이상이어야 한다."
+      },
+      {
+        "label": 2,
+        "content": "2급 청소년지도사만 3명 이상이어야 한다."
+      },
+      {
+        "label": 3,
+        "content": "3급 청소년지도사 4명 이상이면 된다."
+      },
+      {
+        "label": 4,
+        "content": "1급 또는 2급 중 한 등급만 있으면 된다."
+      },
+      {
+        "label": 5,
+        "content": "1급과 2급 청소년지도사를 각각 1명 이상 포함하여 총 4명 이상을 둔다."
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년활동"
+  },
+  "5": {
+    "gyosi": 2,
+    "gyosiNumber": 5,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "청소년활동 진흥법령상 위험도가 높은 청소년수련활동의 수상활동에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "래프팅"
+      },
+      {
+        "label": 2,
+        "content": "서프보드"
+      },
+      {
+        "label": 3,
+        "content": "동력요트"
+      },
+      {
+        "label": 4,
+        "content": "패러글라이딩"
+      },
+      {
+        "label": 5,
+        "content": "고무보트"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년활동"
+  },
+  "6": {
+    "gyosi": 2,
+    "gyosiNumber": 6,
+    "subject": "청소년활동",
+    "page": 1,
+    "stem": "청소년활동 프로그램 개발과정에서 “활동내용 선정, 활동매체 개발, 내용의 계열화”의 단계는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "요구 분석"
+      },
+      {
+        "label": 2,
+        "content": "설계"
+      },
+      {
+        "label": 3,
+        "content": "실행"
+      },
+      {
+        "label": 4,
+        "content": "결과평가"
+      },
+      {
+        "label": 5,
+        "content": "사후관리"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년활동"
+  },
+  "7": {
+    "gyosi": 2,
+    "gyosiNumber": 7,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년활동 진흥법령상 청소년수련활동 안전교육 내용으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 수련시설 이용 시 유의사항 및 비상시 행동요령에 관한 사항\nㄴ. 청소년수련활동 유형별 안전사고 예방에 관한 사항\nㄷ. 성폭력ㆍ성희롱 예방 및 대처요령에 관한 사항\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년활동"
+  },
+  "8": {
+    "gyosi": 2,
+    "gyosiNumber": 8,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년수련시설의 사업, 프로그램 운영과 관련된 의사결정 과정에 청소년이 참여할 수 있도록 설치하는 청소년참여기구는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년특별회의"
+      },
+      {
+        "label": 2,
+        "content": "청소년참여위원회"
+      },
+      {
+        "label": 3,
+        "content": "청소년운영위원회"
+      },
+      {
+        "label": 4,
+        "content": "청소년의회"
+      },
+      {
+        "label": 5,
+        "content": "청소년동아리"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년활동"
+  },
+  "9": {
+    "gyosi": 2,
+    "gyosiNumber": 9,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년 기본법상 다음에서 설명하는 용어는?\n:::box\n청소년의 균형 있는 성장을 위하여 필요한 활동과 이러한 활동을 소재로 하는 수련활동ㆍ교류활동ㆍ문화활동 등 다양한 형태의 활동\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년시설"
+      },
+      {
+        "label": 2,
+        "content": "청소년복지"
+      },
+      {
+        "label": 3,
+        "content": "청소년보호"
+      },
+      {
+        "label": 4,
+        "content": "청소년육성"
+      },
+      {
+        "label": 5,
+        "content": "청소년활동"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년활동"
+  },
+  "10": {
+    "gyosi": 2,
+    "gyosiNumber": 10,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년 기본법상 ( )에 들어갈 숫자로 옳은 것은?\n:::box\n청소년의 능동적이고 자주적인 주인의식을 드높이고, 모든 국민이 청소년육성에 참여하는 분위기를 조성하기 위하여 매년 ( )월을 청소년의 달로 한다.\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "3"
+      },
+      {
+        "label": 2,
+        "content": "5"
+      },
+      {
+        "label": 3,
+        "content": "7"
+      },
+      {
+        "label": 4,
+        "content": "9"
+      },
+      {
+        "label": 5,
+        "content": "10"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년활동"
+  },
+  "11": {
+    "gyosi": 2,
+    "gyosiNumber": 11,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년참여위원회 구성 및 운영의 근거가 되는 법은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "｢청소년 기본법｣"
+      },
+      {
+        "label": 2,
+        "content": "｢청소년활동 진흥법｣"
+      },
+      {
+        "label": 3,
+        "content": "｢청소년 보호법｣"
+      },
+      {
+        "label": 4,
+        "content": "｢청소년복지 지원법｣"
+      },
+      {
+        "label": 5,
+        "content": "｢소년법｣"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년활동"
+  },
+  "12": {
+    "gyosi": 2,
+    "gyosiNumber": 12,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년활동 진흥법에 근거하여 한국청소년활동진흥원에서 운영하는 국립청소년수련시설에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "국립중앙청소년수련원"
+      },
+      {
+        "label": 2,
+        "content": "국립청소년우주센터"
+      },
+      {
+        "label": 3,
+        "content": "국립청소년해양센터"
+      },
+      {
+        "label": 4,
+        "content": "국립청소년미래환경센터"
+      },
+      {
+        "label": 5,
+        "content": "국립중앙청소년디딤센터"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년활동"
+  },
+  "13": {
+    "gyosi": 2,
+    "gyosiNumber": 13,
+    "subject": "청소년활동",
+    "page": 2,
+    "stem": "청소년자기도전포상제의 활동영역에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 봉사\nㄴ. 신체단련\nㄷ. 탐험\nㄹ. 진로개발\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년활동"
+  },
+  "14": {
+    "gyosi": 2,
+    "gyosiNumber": 14,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "청소년 기본법령상 청소년수련관에 종사하는 청소년지도사의 보수교육 주기 및 시간은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "매년 5시간 이상"
+      },
+      {
+        "label": 2,
+        "content": "2년마다 15시간 이상"
+      },
+      {
+        "label": 3,
+        "content": "3년마다 15시간 이상"
+      },
+      {
+        "label": 4,
+        "content": "4년마다 25시간 이상"
+      },
+      {
+        "label": 5,
+        "content": "5년마다 25시간 이상"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년활동"
+  },
+  "15": {
+    "gyosi": 2,
+    "gyosiNumber": 15,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "국제청소년성취포상제의 기본 이념에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "경쟁성"
+      },
+      {
+        "label": 2,
+        "content": "지속성"
+      },
+      {
+        "label": 3,
+        "content": "균형성"
+      },
+      {
+        "label": 4,
+        "content": "성취지향성"
+      },
+      {
+        "label": 5,
+        "content": "자발성"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년활동"
+  },
+  "16": {
+    "gyosi": 2,
+    "gyosiNumber": 16,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "청소년활동 진흥법령상 청소년 수련시설 운영대표자가 될 수 없는 사람은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1급 청소년지도사 자격증 소지자"
+      },
+      {
+        "label": 2,
+        "content": "2급 청소년지도사 자격증 취득 후 청소년육성업무에 3년 종사한 사람"
+      },
+      {
+        "label": 3,
+        "content": "3급 청소년지도사 자격증 취득 후 청소년육성업무에 5년 종사한 사람"
+      },
+      {
+        "label": 4,
+        "content": "청소년육성업무에 5년 종사한 사람"
+      },
+      {
+        "label": 5,
+        "content": "｢초ㆍ중등교육법｣ 제21조에 따른 정교사 자격증 소지자 중 청소년육성업무에 5년 종사한 사람"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년활동"
+  },
+  "17": {
+    "gyosi": 2,
+    "gyosiNumber": 17,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "청소년활동 진흥법상 다음에서 설명하는 청소년수련시설은?\n:::box\n청소년의 직업체험, 문화예술, 과학정보, 환경 등 특정 목적의 청소년활동을 전문적으로 실시할 수 있는 시설과 설비를 갖춘 수련시설\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년문화의 집"
+      },
+      {
+        "label": 2,
+        "content": "청소년수련관"
+      },
+      {
+        "label": 3,
+        "content": "청소년특화시설"
+      },
+      {
+        "label": 4,
+        "content": "청소년수련원"
+      },
+      {
+        "label": 5,
+        "content": "청소년야영장"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년활동"
+  },
+  "18": {
+    "gyosi": 2,
+    "gyosiNumber": 18,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "청소년활동 진흥법령상 청소년문화의 집 전반에 대한 종합평가 주기는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "매년 1회 이상 실시"
+      },
+      {
+        "label": 2,
+        "content": "2년마다 1회 이상 실시"
+      },
+      {
+        "label": 3,
+        "content": "3년마다 1회 이상 실시"
+      },
+      {
+        "label": 4,
+        "content": "4년마다 1회 이상 실시"
+      },
+      {
+        "label": 5,
+        "content": "5년마다 1회 이상 실시"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년활동"
+  },
+  "19": {
+    "gyosi": 2,
+    "gyosiNumber": 19,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "청소년 자원봉사활동의 특성에 해당하는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "강제성"
+      },
+      {
+        "label": 2,
+        "content": "이타성"
+      },
+      {
+        "label": 3,
+        "content": "영리성"
+      },
+      {
+        "label": 4,
+        "content": "비자발성"
+      },
+      {
+        "label": 5,
+        "content": "비학습성"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년활동"
+  },
+  "20": {
+    "gyosi": 2,
+    "gyosiNumber": 20,
+    "subject": "청소년활동",
+    "page": 3,
+    "stem": "제7차 청소년정책 기본계획(2023∼2027)의 대과제 “플랫폼기반의 청소년활동 활성화”의 중과제에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년 자립 지원 강화"
+      },
+      {
+        "label": 2,
+        "content": "청소년 디지털 활동 역량 강화"
+      },
+      {
+        "label": 3,
+        "content": "청소년 미래역량 제고"
+      },
+      {
+        "label": 4,
+        "content": "다양한 체험활동 확대"
+      },
+      {
+        "label": 5,
+        "content": "학교안팎 청소년활동 지원 강화"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년활동"
+  },
+  "21": {
+    "gyosi": 2,
+    "gyosiNumber": 21,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 4,
+    "stem": "청소년프로그램의 활동 범위에 해당하는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "학원에서 개인의 음악 레슨"
+      },
+      {
+        "label": 2,
+        "content": "개인 자격으로 스포츠 대회 참여"
+      },
+      {
+        "label": 3,
+        "content": "학교가 주최하는 수학경시대회"
+      },
+      {
+        "label": 4,
+        "content": "청소년 기관에서의 레크레이션 활동"
+      },
+      {
+        "label": 5,
+        "content": "학교의 정규 교과 수업 활동"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "22": {
+    "gyosi": 2,
+    "gyosiNumber": 22,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 4,
+    "stem": "다음 내용에 해당하는 청소년프로그램의 영역은?\n:::box\n○ 타인에게 헌신하는 삶의 경험을 제공한다.\n○ 지역 문제를 이해하고 과제를 해결할 수 있는 능력을 기른다.\n○ 의미 있고 가치 있는 방식으로 지역 사회의 요구를 지원할 수 있는 기회를 제공한다.\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "또래 멘토링"
+      },
+      {
+        "label": 2,
+        "content": "지도력 개발"
+      },
+      {
+        "label": 3,
+        "content": "건강 증진"
+      },
+      {
+        "label": 4,
+        "content": "진로와 경력 개발"
+      },
+      {
+        "label": 5,
+        "content": "봉사학습"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "23": {
+    "gyosi": 2,
+    "gyosiNumber": 23,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 4,
+    "stem": "청소년프로그램에서 비판주의 패러다임에 관한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "교사와 학습자가 동반자적, 대화적 교육을 기반으로 하는 문제제기식 교육을 지향한다."
+      },
+      {
+        "label": 2,
+        "content": "청소년은 학습과정에서 스스로 구성한 주관적 지식을 창출한다."
+      },
+      {
+        "label": 3,
+        "content": "청소년프로그램은 청소년을 지도하는 교육적 도구이기에 공학적으로 설계되어야 한다."
+      },
+      {
+        "label": 4,
+        "content": "학습은 학습자가 문화 속에서 터득한 상징을 이용하는 개인의 의미화 과정이다."
+      },
+      {
+        "label": 5,
+        "content": "청소년의 외부에 존재하는 지식은 객관적이며 외현적 행동 변화를 위한 도구로 활용된다."
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "24": {
+    "gyosi": 2,
+    "gyosiNumber": 24,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 4,
+    "stem": "청소년프로그램의 구성주의 이론에 관한 내용으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 대표적으로 타일러(R. Tyler)의 개발 모형이 있다.\nㄴ. 프로그램에 참여하는 사람들이 숙의 과정과 경험의 공유를 통해 합의에 도달한다.\nㄷ. 프로그램 개발에서 지도자는 조력자 혹은 안내자의 역할을 한다.\nㄹ. 청소년기관은 다른 외부 환경과 마찬가지로 하나의 사회체제이다.\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "25": {
+    "gyosi": 2,
+    "gyosiNumber": 25,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 5,
+    "stem": "다음 내용에 해당하는 ADDIE 모형의 단계는?\n:::box\n○ 프로그램의 수행목표를 명확하고 자세히 설정한다.\n○ 평가를 위한 도구를 선정한다.\n○ 프로그램을 효율적으로 실행하기 위한 교수전략을 수립한다.\n○ 학습활동을 촉진시킬 수 있는 교수 매체를 선정한다.\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "분석"
+      },
+      {
+        "label": 2,
+        "content": "개발"
+      },
+      {
+        "label": 3,
+        "content": "설계"
+      },
+      {
+        "label": 4,
+        "content": "실행"
+      },
+      {
+        "label": 5,
+        "content": "평가"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "26": {
+    "gyosi": 2,
+    "gyosiNumber": 26,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 5,
+    "stem": "청소년프로그램 개발의 비선형적 접근 방법에 관한 설명으로 옳은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "이미 개발된 타 기관의 프로그램을 참조하거나 모방하여 개발하는 방법이다."
+      },
+      {
+        "label": 2,
+        "content": "지도자 단독으로 개발하기 때문에 시간을 절약할 수 있다."
+      },
+      {
+        "label": 3,
+        "content": "프로그램 개발에 영향을 미치는 요인들을 종합적으로 고려하는 방법이다."
+      },
+      {
+        "label": 4,
+        "content": "같은 시간에 몇 개의 절차가 동시에 진행될 수 있다."
+      },
+      {
+        "label": 5,
+        "content": "단계별 과업이 명확하고 단순하기 때문에 초심자에게 유리하다."
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "27": {
+    "gyosi": 2,
+    "gyosiNumber": 27,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 5,
+    "stem": "청소년프로그램 요구분석 시 구조화된 질문으로 설문지법과 면접법을 사용하는 기법은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "데이컴법"
+      },
+      {
+        "label": 2,
+        "content": "서베이기법"
+      },
+      {
+        "label": 3,
+        "content": "관찰법"
+      },
+      {
+        "label": 4,
+        "content": "핵심집단면담법(FGI)"
+      },
+      {
+        "label": 5,
+        "content": "결정적 사건분석법"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "28": {
+    "gyosi": 2,
+    "gyosiNumber": 28,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 5,
+    "stem": "청소년프로그램 기획의 특성으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "과거지향적이다."
+      },
+      {
+        "label": 2,
+        "content": "연속적인 과정이다."
+      },
+      {
+        "label": 3,
+        "content": "의사결정을 하는 일련의 과정이다."
+      },
+      {
+        "label": 4,
+        "content": "목표를 성취하기 위한 활동이다."
+      },
+      {
+        "label": 5,
+        "content": "효율적인 수단을 모색하는 과정이다."
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "29": {
+    "gyosi": 2,
+    "gyosiNumber": 29,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 5,
+    "stem": "청소년프로그램의 설계 과정에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "목표 설정"
+      },
+      {
+        "label": 2,
+        "content": "요구분석"
+      },
+      {
+        "label": 3,
+        "content": "내용선정 및 조직"
+      },
+      {
+        "label": 4,
+        "content": "운영방법 선정"
+      },
+      {
+        "label": 5,
+        "content": "평가계획 수립"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "30": {
+    "gyosi": 2,
+    "gyosiNumber": 30,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "청소년프로그램 설계 시 좋은 목표를 설정하기 위한 5가지 기준(SMART)에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 구체성(Specific)\nㄴ. 측정가능성(Measurable)\nㄷ. 목표달성 가능성(Attainable)\nㄹ. 타당성(Relevant)\nㅁ. 시간제한성(Time-bounded)\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄹ, ㅁ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "31": {
+    "gyosi": 2,
+    "gyosiNumber": 31,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "다음에서 설명하는 청소년프로그램의 실행 방법은?\n:::box\n○ 자신과 타인을 이해하는 데 도움을 주기 위한 극화된 놀이\n○ 상대방의 입장을 헤아리게 하는 방법\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "토의법"
+      },
+      {
+        "label": 2,
+        "content": "역할연기법"
+      },
+      {
+        "label": 3,
+        "content": "게임법"
+      },
+      {
+        "label": 4,
+        "content": "강의법"
+      },
+      {
+        "label": 5,
+        "content": "관찰법"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "32": {
+    "gyosi": 2,
+    "gyosiNumber": 32,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "청소년프로그램의 재원 확보를 위한 수단으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "수익자부담 우수프로그램 운영"
+      },
+      {
+        "label": 2,
+        "content": "사업비 지원 공모사업 참여"
+      },
+      {
+        "label": 3,
+        "content": "사전의결 원칙에 의한 예산집행"
+      },
+      {
+        "label": 4,
+        "content": "기관 자체의 일반재원 확보"
+      },
+      {
+        "label": 5,
+        "content": "기부금 및 후원금 확보"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "33": {
+    "gyosi": 2,
+    "gyosiNumber": 33,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "직접적인 접촉을 통해 프로그램의 우수성을 구두로 알려주는 홍보기법은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "일대일만남"
+      },
+      {
+        "label": 2,
+        "content": "SNS"
+      },
+      {
+        "label": 3,
+        "content": "이메일"
+      },
+      {
+        "label": 4,
+        "content": "우편물"
+      },
+      {
+        "label": 5,
+        "content": "현수막"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "34": {
+    "gyosi": 2,
+    "gyosiNumber": 34,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "마케팅 전략을 위한 SWOT 분석에서 기관의 외부환경 요소는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "강점"
+      },
+      {
+        "label": 2,
+        "content": "약점"
+      },
+      {
+        "label": 3,
+        "content": "투입"
+      },
+      {
+        "label": 4,
+        "content": "기회"
+      },
+      {
+        "label": 5,
+        "content": "설계"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "35": {
+    "gyosi": 2,
+    "gyosiNumber": 35,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 6,
+    "stem": "마케팅 구성요소(4P)에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "가격(Price)"
+      },
+      {
+        "label": 2,
+        "content": "사람(People)"
+      },
+      {
+        "label": 3,
+        "content": "장소(Place)"
+      },
+      {
+        "label": 4,
+        "content": "제품(Product)"
+      },
+      {
+        "label": 5,
+        "content": "촉진(Promotion)"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "36": {
+    "gyosi": 2,
+    "gyosiNumber": 36,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 7,
+    "stem": "청소년프로그램 실행에서 전개단계에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "모든 참여자에게 적절한 반응을 보임"
+      },
+      {
+        "label": 2,
+        "content": "참여자들에게 기억에 남을 만한 사례 제시를 통한 활동"
+      },
+      {
+        "label": 3,
+        "content": "프로그램에 대한 오리엔테이션 준비"
+      },
+      {
+        "label": 4,
+        "content": "참가자의 관심 및 흥미와 연결"
+      },
+      {
+        "label": 5,
+        "content": "참가자의 적극적 참여 확대"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "37": {
+    "gyosi": 2,
+    "gyosiNumber": 37,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 7,
+    "stem": "청소년프로그램 평가의 논리모형에서 투입 단계에 해당하는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "사회성 향상 프로그램 실시"
+      },
+      {
+        "label": 2,
+        "content": "프로그램 참가자 수"
+      },
+      {
+        "label": 3,
+        "content": "지도사와 학습자 접촉 건수"
+      },
+      {
+        "label": 4,
+        "content": "청소년지도사 배치 인원"
+      },
+      {
+        "label": 5,
+        "content": "참여자 취업률"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "38": {
+    "gyosi": 2,
+    "gyosiNumber": 38,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 7,
+    "stem": "프로그램 평가 유형으로서 형성평가의 기능에 관한 설명으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "프로그램의 실행과정에서 문제되는 부분을 찾아낸다."
+      },
+      {
+        "label": 2,
+        "content": "프로그램을 운영하는 주체가 계획한 대로 프로그램을 진행하고 있는지 확인한다."
+      },
+      {
+        "label": 3,
+        "content": "프로그램에 참여하고 있는 학습자의 학습 흥미를 자극한다."
+      },
+      {
+        "label": 4,
+        "content": "프로그램의 개발 과정에서 설정한 목적 및 목표 달성에 도움을 준다."
+      },
+      {
+        "label": 5,
+        "content": "프로그램 종료 후 의사결정권자에게 프로그램을 판단하는 데 필요한 정보를 제공한다."
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "39": {
+    "gyosi": 2,
+    "gyosiNumber": 39,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 7,
+    "stem": "다음 내용에 해당하는 평가모형은?\n:::box\n○ 스터플빔(D. Stufflebeam)\n○ CIPP(상황-투입-과정-산출) 모형\n○ 의도성-실제성 차원과 목적-수단 차원\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "의사결정중심 평가모형"
+      },
+      {
+        "label": 2,
+        "content": "목표지향 평가모형"
+      },
+      {
+        "label": 3,
+        "content": "프로그램 논리모형"
+      },
+      {
+        "label": 4,
+        "content": "반응적 평가모형"
+      },
+      {
+        "label": 5,
+        "content": "탈목적 평가모형"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "40": {
+    "gyosi": 2,
+    "gyosiNumber": 40,
+    "subject": "청소년프로그램 개발과 평가",
+    "page": 7,
+    "stem": "청소년프로그램 평가의 목적에 관한 설명으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "프로그램의 가치와 장점을 판단하기 위함이다."
+      },
+      {
+        "label": 2,
+        "content": "프로그램 평가 결과를 학습자의 소속 학교에 제공하기 위함이다."
+      },
+      {
+        "label": 3,
+        "content": "프로그램의 목적 달성 정도를 확인하기 위함이다."
+      },
+      {
+        "label": 4,
+        "content": "프로그램에 대한 의사결정을 위한 정보를 제공하기 위함이다."
+      },
+      {
+        "label": 5,
+        "content": "프로그램의 효과를 파악하고 판단하기 위함이다."
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년프로그램 개발과 평가"
+  },
+  "41": {
+    "gyosi": 2,
+    "gyosiNumber": 41,
+    "subject": "청소년문제와 보호",
+    "page": 8,
+    "stem": "청소년비행을 설명하는 사회학습이론의 개념을 모두 고른 것은?\n:::box\nㄱ. 차별적 접촉(differential association)\nㄴ. 참여(involvement)\nㄷ. 차별적 강화(differential reinforcement)\nㄹ. 모방(imitation)\nㅁ. 정의(definitions)\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ, ㅁ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄹ, ㅁ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년문제와 보호"
+  },
+  "42": {
+    "gyosi": 2,
+    "gyosiNumber": 42,
+    "subject": "청소년문제와 보호",
+    "page": 8,
+    "stem": "청소년기 문제행동을 유발하는 요인으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "가족갈등"
+      },
+      {
+        "label": 2,
+        "content": "또래집단의 배척"
+      },
+      {
+        "label": 3,
+        "content": "부모의 애착"
+      },
+      {
+        "label": 4,
+        "content": "지역사회의 유해환경"
+      },
+      {
+        "label": 5,
+        "content": "교사의 학업 압박"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년문제와 보호"
+  },
+  "43": {
+    "gyosi": 2,
+    "gyosiNumber": 43,
+    "subject": "청소년문제와 보호",
+    "page": 8,
+    "stem": "갓프레드슨(M. Gottfredson)과 허쉬(T. Hirschi)가 제시한 낮은 자기통제력(low self-control) 에 관한 설명으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자기중심적이며 피해자의 고통을 생각하지 않는다."
+      },
+      {
+        "label": 2,
+        "content": "위험한 일을 추구하지 않는다."
+      },
+      {
+        "label": 3,
+        "content": "즉각적인 쾌락을 추구하는 일을 즐긴다."
+      },
+      {
+        "label": 4,
+        "content": "육체적 활동을 선호한다."
+      },
+      {
+        "label": 5,
+        "content": "기술을 습득하거나 계획을 세우는 것을 쉽게 포기한다."
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년문제와 보호"
+  },
+  "44": {
+    "gyosi": 2,
+    "gyosiNumber": 44,
+    "subject": "청소년문제와 보호",
+    "page": 8,
+    "stem": "청소년의 지위비행에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "폭행"
+      },
+      {
+        "label": 2,
+        "content": "음주"
+      },
+      {
+        "label": 3,
+        "content": "무단결석"
+      },
+      {
+        "label": 4,
+        "content": "가출"
+      },
+      {
+        "label": 5,
+        "content": "흡연"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년문제와 보호"
+  },
+  "45": {
+    "gyosi": 2,
+    "gyosiNumber": 45,
+    "subject": "청소년문제와 보호",
+    "page": 8,
+    "stem": "청소년기 문제행동의 위험요인에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "높은 감각추구성향"
+      },
+      {
+        "label": 2,
+        "content": "학교환경에 대한 긍정적 지각"
+      },
+      {
+        "label": 3,
+        "content": "경제적 빈곤"
+      },
+      {
+        "label": 4,
+        "content": "비일관된 양육태도"
+      },
+      {
+        "label": 5,
+        "content": "부모의 감시와 통제 결여"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년문제와 보호"
+  },
+  "46": {
+    "gyosi": 2,
+    "gyosiNumber": 46,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "학교폭력 유형에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "강요"
+      },
+      {
+        "label": 2,
+        "content": "따돌림"
+      },
+      {
+        "label": 3,
+        "content": "금품갈취"
+      },
+      {
+        "label": 4,
+        "content": "사이버폭력"
+      },
+      {
+        "label": 5,
+        "content": "무단결석"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년문제와 보호"
+  },
+  "47": {
+    "gyosi": 2,
+    "gyosiNumber": 47,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "마약류 중 천연약물에 해당하는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "코카인"
+      },
+      {
+        "label": 2,
+        "content": "엑스터시"
+      },
+      {
+        "label": 3,
+        "content": "메스암페타민"
+      },
+      {
+        "label": 4,
+        "content": "본드"
+      },
+      {
+        "label": 5,
+        "content": "LSD"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년문제와 보호"
+  },
+  "48": {
+    "gyosi": 2,
+    "gyosiNumber": 48,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "청소년 가출의 개인적 요인이 아닌 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "낮은 자아존중감"
+      },
+      {
+        "label": 2,
+        "content": "우울감"
+      },
+      {
+        "label": 3,
+        "content": "부부갈등"
+      },
+      {
+        "label": 4,
+        "content": "충동성"
+      },
+      {
+        "label": 5,
+        "content": "불안감"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년문제와 보호"
+  },
+  "49": {
+    "gyosi": 2,
+    "gyosiNumber": 49,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "SNS를 통해 욕설, 거친 언어, 인신 공격성 발언 등을 하는 행위는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "해킹"
+      },
+      {
+        "label": 2,
+        "content": "게임아이템 절도"
+      },
+      {
+        "label": 3,
+        "content": "사이버 재산 비행"
+      },
+      {
+        "label": 4,
+        "content": "사이버 언어폭력"
+      },
+      {
+        "label": 5,
+        "content": "음란사이트 운영"
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년문제와 보호"
+  },
+  "50": {
+    "gyosi": 2,
+    "gyosiNumber": 50,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "청소년의 심리부적응 행동을 모두 고른 것은?\n:::box\nㄱ. 분노\nㄴ. 과잉행동\nㄷ. 자기통제\nㄹ. 충동\nㅁ. 불안\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ, ㅁ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년문제와 보호"
+  },
+  "51": {
+    "gyosi": 2,
+    "gyosiNumber": 51,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "학교폭력 발생 시 학교에서 취해야 할 입장으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "의심되는 사건을 무시하지 않는다."
+      },
+      {
+        "label": 2,
+        "content": "교사 교육을 통해 학교폭력에 관한 이해도를 높인다."
+      },
+      {
+        "label": 3,
+        "content": "모든 설명과 입장에 대해 충분히 귀 기울인다."
+      },
+      {
+        "label": 4,
+        "content": "한 번의 조사로 문제를 해결한다."
+      },
+      {
+        "label": 5,
+        "content": "괴롭힘 예방을 위한 자료를 개발ㆍ보급한다."
+      }
+    ],
+    "answer": 4,
+    "tag": "청소년문제와 보호"
+  },
+  "52": {
+    "gyosi": 2,
+    "gyosiNumber": 52,
+    "subject": "청소년문제와 보호",
+    "page": 9,
+    "stem": "사이버환경에서 발생하는 청소년 문제행동의 유형에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "스팸메일 유포"
+      },
+      {
+        "label": 2,
+        "content": "가정폭력"
+      },
+      {
+        "label": 3,
+        "content": "인터넷 도박"
+      },
+      {
+        "label": 4,
+        "content": "사이버 따돌림"
+      },
+      {
+        "label": 5,
+        "content": "사이버 스토킹"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년문제와 보호"
+  },
+  "53": {
+    "gyosi": 2,
+    "gyosiNumber": 53,
+    "subject": "청소년문제와 보호",
+    "page": 10,
+    "stem": "청소년 자살 징후에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 유서작성\nㄴ. 약물 오남용\nㄷ. 자기비하\nㄹ. 잦은 결석\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년문제와 보호"
+  },
+  "54": {
+    "gyosi": 2,
+    "gyosiNumber": 54,
+    "subject": "청소년문제와 보호",
+    "page": 10,
+    "stem": "다음 증상에 해당하는 장애유형은?\n:::box\n○ 체중증가에 대한 지나친 두려움\n○ 마른 몸매에 대한 강한 욕구\n○ 다이어트에 대한 과도한 집착\n○ 계속 굶거나 약을 먹는 부적절한 체중 조절 행위\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "주의력결핍 과잉행동장애"
+      },
+      {
+        "label": 2,
+        "content": "배설장애"
+      },
+      {
+        "label": 3,
+        "content": "섭식장애"
+      },
+      {
+        "label": 4,
+        "content": "성격장애"
+      },
+      {
+        "label": 5,
+        "content": "외상후 스트레스장애"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년문제와 보호"
+  },
+  "55": {
+    "gyosi": 2,
+    "gyosiNumber": 55,
+    "subject": "청소년문제와 보호",
+    "page": 10,
+    "stem": "아동ㆍ청소년의 성보호에 관한 법령상 성매매 피해아동ㆍ청소년 지원센터의 업무를 모두 고른 것은?\n:::box\nㄱ. 진로 상담 및 지원\nㄴ. 진학 상담 및 지원\nㄷ. 직업훈련 상담 및 지원\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년문제와 보호"
+  },
+  "56": {
+    "gyosi": 2,
+    "gyosiNumber": 56,
+    "subject": "청소년문제와 보호",
+    "page": 10,
+    "stem": "학교부적응 원인에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "낮은 자아존중감"
+      },
+      {
+        "label": 2,
+        "content": "부모의 긍정적 양육태도"
+      },
+      {
+        "label": 3,
+        "content": "또래관계에서의 소외감"
+      },
+      {
+        "label": 4,
+        "content": "부적절한 교육제도"
+      },
+      {
+        "label": 5,
+        "content": "지역사회의 유해환경"
+      }
+    ],
+    "answer": 2,
+    "tag": "청소년문제와 보호"
+  },
+  "57": {
+    "gyosi": 2,
+    "gyosiNumber": 57,
+    "subject": "청소년문제와 보호",
+    "page": 10,
+    "stem": "자살의 유형을 이기적 자살, 이타적 자살, 아노미적 자살, 숙명적 자살로 설명한 학자는?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "서덜랜드(E. Sutherland)"
+      },
+      {
+        "label": 2,
+        "content": "프로이트(S. Freud)"
+      },
+      {
+        "label": 3,
+        "content": "뒤르켐(E. Durkheim)"
+      },
+      {
+        "label": 4,
+        "content": "에이커스(R. Akers)"
+      },
+      {
+        "label": 5,
+        "content": "반두라(A. Bandura)"
+      }
+    ],
+    "answer": 3,
+    "tag": "청소년문제와 보호"
+  },
+  "58": {
+    "gyosi": 2,
+    "gyosiNumber": 58,
+    "subject": "청소년문제와 보호",
+    "page": 11,
+    "stem": "청소년 보호법령상 인터넷게임 중독ㆍ과몰입 예방 및 피해 청소년 지원에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 청소년의 인터넷게임 중독ㆍ과몰입 예방을 위한 교육ㆍ상담 및 프로그램 개발ㆍ운영\nㄴ. 인터넷게임 중독ㆍ과몰입 청소년과 그 가족의 치료ㆍ재활을 위하여 협력하는 병원의 지정\nㄷ. 인터넷게임 중독ㆍ과몰입 청소년과 그 가족의 치료ㆍ재활을 위한 프로그램의 개발ㆍ운영\nㄹ. 청소년의 인터넷게임 중독ㆍ과몰입 여부 진단\n:::",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5,
+    "tag": "청소년문제와 보호"
+  },
+  "59": {
+    "gyosi": 2,
+    "gyosiNumber": 59,
+    "subject": "청소년문제와 보호",
+    "page": 11,
+    "stem": "청소년 성문제 예방 대책으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년 유해매체 규제 완화"
+      },
+      {
+        "label": 2,
+        "content": "올바른 성가치관 형성을 위한 체계적인 교육"
+      },
+      {
+        "label": 3,
+        "content": "성평등 및 인권 교육 강화"
+      },
+      {
+        "label": 4,
+        "content": "성교육의 효과를 높이기 위한 콘텐츠의 활용"
+      },
+      {
+        "label": 5,
+        "content": "전문성을 갖춘 성교육 전문가 양성"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년문제와 보호"
+  },
+  "60": {
+    "gyosi": 2,
+    "gyosiNumber": 60,
+    "subject": "청소년문제와 보호",
+    "page": 11,
+    "stem": "청소년 보호법상 청소년유해약물에 해당하지 않는 것은?",
+    "choices": [
+      {
+        "label": 1,
+        "content": "｢국민건강증진법｣ 에 따른 불량식품"
+      },
+      {
+        "label": 2,
+        "content": "｢주세법｣ 에 따른 주류"
+      },
+      {
+        "label": 3,
+        "content": "｢담배사업법｣ 에 따른 담배"
+      },
+      {
+        "label": 4,
+        "content": "｢마약류 관리에 관한 법률｣ 에 따른 마약류"
+      },
+      {
+        "label": 5,
+        "content": "｢화학물질관리법｣ 에 따른 환각물질"
+      }
+    ],
+    "answer": 1,
+    "tag": "청소년문제와 보호"
+  }
+}
