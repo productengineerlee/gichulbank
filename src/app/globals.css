@@ -50,6 +50,8 @@
     background: var(--white);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    /* 모바일에서 화면 밖으로 삐져나온 요소 때문에 페이지 전체가 옆으로 밀리지 않게 한다(sticky 는 그대로 동작) */
+    overflow-x: clip;
   }
   button, a { font: inherit; }
   button { cursor: pointer; }

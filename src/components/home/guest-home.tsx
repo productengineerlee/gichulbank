@@ -72,22 +72,25 @@ export function GuestHome({ certifications, stats, proofs }: { certifications: C
       </section>
 
       <section className="border-b border-rule">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:grid-cols-4">
-          {[
-            { label: "제공 자격증", value: `${certifications.length}종` },
-            { label: "기출 회차", value: `${rounds}회차` },
-            { label: "누적 응시", value: `${stats.attemptCount.toLocaleString("ko-KR")}회` },
-            { label: "누적 문제 풀이", value: `${stats.answeredCount.toLocaleString("ko-KR")}문항` },
-          ].map((item) => (
-            <div key={item.label} className="py-8">
-              <dt className="text-sm text-mute">{item.label}</dt>
-              <dd className="mt-1 text-2xl font-bold tracking-tight text-ink">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mx-auto max-w-6xl px-5 py-6 sm:py-0">
+          {/* 모바일: 테두리 있는 2×2 타일 / 넓은 화면: 한 줄 4칸 */}
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-4 sm:rounded-none sm:border-0 sm:bg-transparent">
+            {[
+              { label: "제공 자격증", value: `${certifications.length}종` },
+              { label: "기출 회차", value: `${rounds}회차` },
+              { label: "누적 응시", value: `${stats.attemptCount.toLocaleString("ko-KR")}회` },
+              { label: "누적 문제 풀이", value: `${stats.answeredCount.toLocaleString("ko-KR")}문항` },
+            ].map((item) => (
+              <div key={item.label} className="bg-white px-4 py-4 sm:px-0 sm:py-8">
+                <dt className="text-xs text-mute sm:text-sm">{item.label}</dt>
+                <dd className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section id="certifications" className="mx-auto max-w-6xl px-5 py-20">
+      <section id="certifications" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <SectionTitle eyebrow="기출문제" title="어떤 시험을 준비하세요?" description="회차 전체를 실전처럼 풀거나, 오늘의 추천 10문제로 가볍게 시작하세요." action={{ href: "/license", label: "전체 자격증 보기" }} />
         <CertGrid certifications={certifications} loggedIn={false} proofs={proofs} />
         <p className="mt-6 text-sm text-mute">국가전문자격·공무원 시험 기출문제를 차례로 추가하고 있습니다.</p>

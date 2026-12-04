@@ -13,27 +13,26 @@ export function CertCategoryFilter({ categories, items }: { categories: { key: s
   return (
     <>
       {categories.length > 1 && (
-        <div className="-mx-5 mb-6 overflow-x-auto px-5 [scrollbar-width:none]">
-          <div className="flex w-max gap-2" role="tablist" aria-label="자격증 분야">
-            {chips.map((chip) => {
-              const active = chip.key === selected;
-              return (
-                <button
-                  key={chip.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelected(chip.key)}
-                  className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                    active ? "border-ink bg-ink text-white" : "border-rule bg-white text-ink-soft hover:border-ink/30 hover:text-ink"
-                  }`}
-                >
-                  {chip.label}
-                  <span className={`text-xs ${active ? "text-white/60" : "text-mute"}`}>{chip.count}</span>
-                </button>
-              );
-            })}
-          </div>
+        // 옆으로 스크롤하면 끝 칩이 잘려 보이므로, 좁은 화면에서는 줄을 바꿔 모두 보여 준다.
+        <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="자격증 분야">
+          {chips.map((chip) => {
+            const active = chip.key === selected;
+            return (
+              <button
+                key={chip.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelected(chip.key)}
+                className={`flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors ${
+                  active ? "border-ink bg-ink text-white" : "border-rule bg-white text-ink-soft hover:border-ink/30 hover:text-ink"
+                }`}
+              >
+                {chip.label}
+                <span className={`text-xs ${active ? "text-white/60" : "text-mute"}`}>{chip.count}</span>
+              </button>
+            );
+          })}
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
