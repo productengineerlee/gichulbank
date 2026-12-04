@@ -81,7 +81,7 @@ export function GuestHome({ certifications, stats, proofs }: { certifications: C
               { label: "누적 응시", value: `${stats.attemptCount.toLocaleString("ko-KR")}회` },
               { label: "누적 문제 풀이", value: `${stats.answeredCount.toLocaleString("ko-KR")}문항` },
             ].map((item) => (
-              <div key={item.label} className="bg-white px-4 py-4 sm:px-0 sm:py-8">
+              <div key={item.label} className="bg-white px-4 py-4 text-center sm:px-0 sm:py-8 sm:text-left">
                 <dt className="text-xs text-mute sm:text-sm">{item.label}</dt>
                 <dd className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">{item.value}</dd>
               </div>
