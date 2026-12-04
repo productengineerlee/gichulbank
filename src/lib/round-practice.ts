@@ -1,5 +1,6 @@
 import "server-only";
 
+import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchAll, fetchByIds } from "@/lib/supabase/paging";
 import type { PracticeQuestion } from "@/lib/review";
@@ -21,6 +22,25 @@ export type RoundPractice = {
   /** 이어 풀기일 때 이미 푼 문항의 정오 */
   priorOutcomes: { questionId: string; isCorrect: boolean }[];
 };
+
+export type PracticeAnswerRow = { question_id: string; is_correct: boolean; answered_at: string };
+
+/**
+ * 연습 한 판은 첫 문항을 풀 때 시작한다. 가장 최근에 첫 문항을 푼 뒤의 기록을 이번 판으로 보고,
+ * 문항 순서대로 끊김 없이 푼 곳까지를 진행으로 센다. 첫 문항을 푼 적이 없으면 null.
+ */
+export function currentRun(questionIds: string[], answers: PracticeAnswerRow[]) {
+  const first = questionIds[0];
+  const runStart = first ? answers.filter((answer) => answer.question_id === first).map((answer) => answer.answered_at).sort().at(-1) : undefined;
+  if (!runStart) return null;
+  const inRun = answers.filter((answer) => answer.answered_at >= runStart).sort((a, b) => a.answered_at.localeCompare(b.answered_at));
+  const latestByQuestion = new Map<string, boolean>();
+  for (const answer of inRun) latestByQuestion.set(answer.question_id, answer.is_correct);
+  let answered = 0;
+  while (answered < questionIds.length && latestByQuestion.has(questionIds[answered])) answered += 1;
+  const outcomes = questionIds.slice(0, answered).map((questionId) => ({ questionId, isCorrect: latestByQuestion.get(questionId) ?? false }));
+  return { answered, total: questionIds.length, correct: outcomes.filter((outcome) => outcome.isCorrect).length, outcomes, lastAnsweredAt: inRun.at(-1)!.answered_at };
+}
 
 /** 공개된 자격증 회차의 객관식 문항을 번호 순으로 불러오고, 진행 중인 연습이 있으면 이어 풀 위치를 계산한다. 정답·해설은 넣지 않는다. */
 export async function loadRoundPractice(userId: string, slug: string, restart: boolean): Promise<RoundPractice | null> {
@@ -59,22 +79,30 @@ export async function loadRoundPractice(userId: string, slug: string, restart: b
     };
   });
 
-  // 연습 한 판은 첫 문항을 풀 때 시작한다. 가장 최근에 첫 문항을 푼 뒤의 기록을 이번 판으로 보고 이어 푼다.
-  let startIndex = 0;
-  let priorOutcomes: RoundPractice["priorOutcomes"] = [];
-  const first = questions[0];
-  if (!restart && first) {
-    const runStart = answers.filter((answer) => answer.question_id === first.questionId).map((answer) => answer.answered_at).sort().at(-1);
-    if (runStart) {
-      const latestByQuestion = new Map<string, boolean>();
-      for (const answer of answers.filter((item) => item.answered_at >= runStart).sort((a, b) => a.answered_at.localeCompare(b.answered_at))) {
-        latestByQuestion.set(answer.question_id, answer.is_correct);
-      }
-      // 문항 순서대로 끊김 없이 푼 곳까지만 이어 푼다.
-      while (startIndex < questions.length && latestByQuestion.has(questions[startIndex].questionId)) startIndex += 1;
-      priorOutcomes = questions.slice(0, startIndex).map((question) => ({ questionId: question.questionId, isCorrect: latestByQuestion.get(question.questionId) ?? false }));
-    }
-  }
+  const run = restart ? null : currentRun(questions.map((question) => question.questionId), answers);
+  const startIndex = run?.answered ?? 0;
+  const priorOutcomes: RoundPractice["priorOutcomes"] = run?.outcomes ?? [];
 
   return { examTitle: exam.title, certCode: cert.code, certName: cert.name, questions, startIndex, priorOutcomes };
 }
+
+/** 자격증의 공개 회차별 연습모드 문항 순서(보기가 있는 문항만, 번호 순). 회원과 무관해 10분 재사용한다. */
+async function loadPracticeOrder(certificationId: string): Promise<Record<string, string[]>> {
+  const admin = createAdminClient();
+  const { data: exams } = await admin.from("exams").select("id,slug").eq("certification_id", certificationId).eq("status", "published");
+  if (!exams?.length) return {};
+  const examIds = exams.map((exam) => exam.id);
+  const rows = await fetchByIds(examIds, (chunk, from, to) => admin.from("questions").select("id,exam_id,number")
+    .in("exam_id", chunk).eq("is_active", true).order("id").range(from, to));
+  const choiceRows = await fetchByIds(rows.map((row) => row.id), (chunk, from, to) => admin.from("question_choices").select("question_id")
+    .in("question_id", chunk).order("question_id").range(from, to));
+  const withChoices = new Set(choiceRows.map((row) => row.question_id));
+  const order: Record<string, string[]> = {};
+  for (const exam of exams) {
+    order[exam.slug] = rows.filter((row) => row.exam_id === exam.id && withChoices.has(row.id))
+      .sort((a, b) => a.number - b.number || a.id.localeCompare(b.id)).map((row) => row.id);
+  }
+  return order;
+}
+
+export const getPracticeOrder = unstable_cache(loadPracticeOrder, ["practice-order"], { revalidate: 600, tags: ["certifications"] });

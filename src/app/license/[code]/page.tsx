@@ -9,7 +9,7 @@ import { CERT_CATEGORIES, categoryOf, OTHER_CATEGORY } from "@/lib/cert-categori
 import { getCertification, listCertifications, type CertificationSchedule } from "@/lib/certifications";
 import { shortExamTitle } from "@/lib/exam-label";
 import { getCertificationStats, getWrongAnswerNotebook, type RoundStat } from "@/lib/license-stats";
-import { getMyExamRecords } from "@/lib/my-exam-records";
+import { getMyExamRecords, practiceDone } from "@/lib/my-exam-records";
 import { promptPreview } from "@/lib/format-prompt";
 import { getCertificationProofs, getCertificationReviews, RESPONDENT_MIN } from "@/lib/reviews";
 import { createClient } from "@/lib/supabase/server";
@@ -59,7 +59,7 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
     user ? getWrongAnswerNotebook(user.id, cert.id) : Promise.resolve([]),
     getCertificationProofs([cert.id]),
     getCertificationReviews(cert.id),
-    user ? getMyExamRecords(cert.exams.map((exam) => exam.slug)) : Promise.resolve({} as Awaited<ReturnType<typeof getMyExamRecords>>),
+    user ? getMyExamRecords(cert.id, cert.exams.map((exam) => exam.slug)) : Promise.resolve({} as Awaited<ReturnType<typeof getMyExamRecords>>),
   ]);
 
   const respondents = stats.respondentCount >= RESPONDENT_MIN ? stats.respondentCount : null;
@@ -67,8 +67,18 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
   const roundStatsBySlug = new Map(stats.roundStats.map((round) => [round.examSlug, round]));
   const roundStats = cert.exams.map((exam) => roundStatsBySlug.get(exam.slug)).filter((round) => round !== undefined);
   const next = nextExam(cert.schedules);
-  const doneCount = cert.exams.filter((exam) => records[exam.slug]?.bestScore != null).length;
-  const resume = cert.exams.find((exam) => records[exam.slug]?.inProgress);
+  // 시험모드로 채점받았거나 연습모드로 끝까지 푼 회차를 "푼 회차"로 센다.
+  const doneCount = cert.exams.filter((exam) => records[exam.slug]?.bestScore != null || practiceDone(records[exam.slug]?.practice ?? null)).length;
+  // 이어 풀기: 시험모드 풀던 회차가 먼저, 없으면 가장 최근에 손댄 미완료 연습.
+  const examResume = cert.exams.find((exam) => records[exam.slug]?.inProgress);
+  const practiceResume = cert.exams
+    .filter((exam) => { const practice = records[exam.slug]?.practice ?? null; return practice !== null && !practiceDone(practice); })
+    .sort((a, b) => records[b.slug]!.practice!.lastAnsweredAt.localeCompare(records[a.slug]!.practice!.lastAnsweredAt))[0];
+  const resume = examResume
+    ? { exam: examResume, href: `/exams/${examResume.slug}/take`, label: "시험모드", answered: records[examResume.slug]!.inProgress!.answered, total: examResume.questionCount }
+    : practiceResume
+      ? { exam: practiceResume, href: `/exams/${practiceResume.slug}/practice`, label: "연습모드", answered: records[practiceResume.slug]!.practice!.answered, total: records[practiceResume.slug]!.practice!.total }
+      : null;
   const dailyHref = user ? `/practice?mode=daily&cert=${cert.code}` : "/auth/signup";
 
   // 자격증 선택 시트: 분야 순서대로 묶는다.
@@ -79,11 +89,11 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
   const roundsPanel = (
     <div>
       {resume && (
-        <Link href={`/exams/${resume.slug}/take`} className="mt-4 flex items-center gap-3 rounded-xl border border-accent/20 bg-accent-soft px-4 py-3.5 active:bg-accent-soft/70">
+        <Link href={resume.href} className="mt-4 flex items-center gap-3 rounded-xl border border-accent/20 bg-accent-soft px-4 py-3.5 active:bg-accent-soft/70">
           <PlayCircle className="size-6 shrink-0 text-accent" aria-hidden />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold text-ink">이어 풀기 · {shortExamTitle(resume.title, cert.name)}</span>
-            <span className="text-xs text-ink-soft">{records[resume.slug]!.inProgress!.answered} / {resume.questionCount}문항 답함</span>
+            <span className="block text-[15px] font-semibold text-ink">이어 풀기 · {shortExamTitle(resume.exam.title, cert.name)}</span>
+            <span className="text-xs text-ink-soft">{resume.label} · {resume.answered} / {resume.total}문항 풀었어요</span>
           </span>
           <ChevronRight className="size-5 shrink-0 text-accent" aria-hidden />
         </Link>
@@ -105,7 +115,11 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
                     {record?.bestScore != null ? (
                       <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">{Math.round(record.bestScore)}점</span>
                     ) : record?.inProgress ? (
-                      <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">푸는 중</span>
+                      <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">시험 푸는 중</span>
+                    ) : practiceDone(record?.practice ?? null) ? (
+                      <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">연습 완료</span>
+                    ) : record?.practice ? (
+                      <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">연습 중</span>
                     ) : (
                       user && <span className="shrink-0 text-xs text-mute">미응시</span>
                     )}
@@ -113,6 +127,16 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
                   <p className="mt-0.5 text-[13px] text-mute">
                     {exam.questionCount}문항 · {exam.durationMinutes}분{accuracy !== null && <> · 평균 정답률 {accuracy}%</>}
                   </p>
+                  {record?.practice && (
+                    <div className="mt-2 flex items-center gap-2">
+                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-paper" aria-hidden>
+                        <div className={`h-full rounded-full ${practiceDone(record.practice) ? "bg-[#3f6b4f]" : "bg-accent"}`} style={{ width: `${Math.round((record.practice.answered / Math.max(record.practice.total, 1)) * 100)}%` }} />
+                      </div>
+                      <span className="text-xs text-ink-soft">
+                        연습 {record.practice.answered}/{record.practice.total} · 정답 {record.practice.correct}개
+                      </span>
+                    </div>
+                  )}
                   <div className="relative z-10 mt-2 flex gap-4 text-[13px] font-medium">
                     <Link href={`/exams/${exam.slug}/take`} className="-my-1 py-1 text-accent">시험모드</Link>
                     <Link href={`/exams/${exam.slug}/explanation`} className="-my-1 py-1 text-accent">해설 보기</Link>
