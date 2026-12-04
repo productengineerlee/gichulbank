@@ -3,8 +3,13 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchByIds } from "@/lib/supabase/paging";
+import { shortExamTitle } from "@/lib/exam-label";
 
-export type CertificationSummary = { id: string; code: string; name: string; description: string | null; examCount: number; mockCount: number; questionCount: number };
+export type CertificationSummary = {
+  id: string; code: string; name: string; description: string | null; examCount: number; mockCount: number; questionCount: number;
+  /** 가장 최근 기출 회차를 짧게 줄인 이름(예: "80회 심화"). 기출이 없으면 null */
+  latestExamLabel: string | null;
+};
 
 /** 기출이 아닌 예상문제(모의고사) 세트는 slug 에 "-mock-" 을 넣어 구분한다. 예: sazor2-mock-01 */
 export const isMockExamSlug = (slug: string) => slug.includes("-mock-");
@@ -30,6 +35,12 @@ export type CertificationDetail = {
   exams: CertificationExam[];
 };
 
+/** 제목의 회차 번호(제80회)가 가장 큰 회차. 번호가 없으면 가장 늦게 공개된 회차. */
+function latestExam<T extends { title: string; published_at: string | null }>(exams: T[]): T | null {
+  const roundOf = (title: string) => Number(title.match(/제\s*(\d+)\s*회/)?.[1] ?? -1);
+  return [...exams].sort((a, b) => roundOf(b.title) - roundOf(a.title) || (b.published_at ?? "").localeCompare(a.published_at ?? ""))[0] ?? null;
+}
+
 async function loadCertifications(): Promise<CertificationSummary[]> {
   const admin = createAdminClient();
   const { data: certifications, error } = await admin
@@ -42,7 +53,7 @@ async function loadCertifications(): Promise<CertificationSummary[]> {
 
   const { data: exams, error: examError } = await admin
     .from("exams")
-    .select("certification_id,slug,questions(count)")
+    .select("certification_id,slug,title,published_at,questions(count)")
     .in("certification_id", certifications.map((cert) => cert.id))
     .eq("status", "published");
   if (examError) throw new Error("자격증 시험 수를 불러오지 못했습니다.");
@@ -54,7 +65,8 @@ async function loadCertifications(): Promise<CertificationSummary[]> {
     // questions(count) 는 PostgREST 집계 임베드라 [{ count }] 형태로 온다.
     const questionCount = certExams.reduce((sum, exam) => sum + ((exam.questions as unknown as { count: number }[])[0]?.count ?? 0), 0);
     const mockCount = certExams.filter((exam) => isMockExamSlug(exam.slug)).length;
-    return { ...cert, examCount: certExams.length - mockCount, mockCount, questionCount };
+    const latest = latestExam(certExams.filter((exam) => !isMockExamSlug(exam.slug)));
+    return { ...cert, examCount: certExams.length - mockCount, mockCount, questionCount, latestExamLabel: latest ? shortExamTitle(latest.title, cert.name) : null };
   });
 }
 
@@ -98,5 +110,5 @@ async function loadCertification(code: string): Promise<CertificationDetail | nu
 
 // 자격증 목록·상세(회차·문항 수·일정)는 자주 바뀌지 않으므로 10분 동안 재사용한다.
 // 관리자가 시험·문항·일정을 고치면 updateTag("certifications") 로 바로 비운다.
-export const listCertifications = unstable_cache(loadCertifications, ["certifications-list"], { revalidate: 600, tags: ["certifications"] });
+export const listCertifications = unstable_cache(loadCertifications, ["certifications-list-v2"], { revalidate: 600, tags: ["certifications"] });
 export const getCertification = unstable_cache(loadCertification, ["certification-detail"], { revalidate: 600, tags: ["certifications"] });

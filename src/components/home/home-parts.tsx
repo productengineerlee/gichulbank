@@ -62,14 +62,17 @@ export function CertGrid({ certifications, loggedIn, proofs }: { certifications:
       items={sorted.map((cert) => ({ key: cert.code, category: categoryOf(cert.code).key, node: (
         <article className="flex w-full flex-col rounded-xl border border-rule bg-white p-6 transition-colors hover:border-ink/25">
           <p className="text-xs font-medium text-mute">{categoryOf(cert.code).label}</p>
-          <div className="mt-1 flex items-start justify-between gap-3">
-            <h3 className="text-lg font-bold tracking-tight text-ink">{cert.name}</h3>
+          {/* 이름이 길면 배지가 다음 줄로 내려가 이름이 글자 중간에서 끊기지 않게 한다 */}
+          <div className="mt-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+            <h3 className="text-lg font-bold tracking-tight text-ink [word-break:keep-all]">{cert.name}</h3>
             <ProofBadges proof={proofs?.[cert.id]} className="mt-0.5" />
           </div>
           {/* 설명이 한 줄이든 두 줄이든 아래 구분선 높이가 카드끼리 맞도록 두 줄 높이를 확보한다 */}
           <p className="mt-1.5 line-clamp-2 min-h-[3.25em] text-sm leading-relaxed text-mute [word-break:keep-all]">{cert.description}</p>
           <dl className="mt-5 flex gap-6 border-t border-rule pt-4 text-sm">
-            {(cert.examCount > 0 || cert.mockCount === 0) && <div><dt className="text-xs text-mute">기출</dt><dd className="mt-0.5 font-semibold text-ink">{cert.examCount}회차</dd></div>}
+            {cert.latestExamLabel
+              ? <div className="min-w-0"><dt className="text-xs text-mute">최신기출 <span className="text-mute/80">· 총 {cert.examCount}회차</span></dt><dd className="mt-0.5 truncate font-semibold text-ink">{cert.latestExamLabel}</dd></div>
+              : cert.mockCount === 0 && <div><dt className="text-xs text-mute">기출</dt><dd className="mt-0.5 font-semibold text-ink">준비 중</dd></div>}
             {cert.mockCount > 0 && <div><dt className="text-xs text-mute">예상문제</dt><dd className="mt-0.5 font-semibold text-ink">{cert.mockCount}회</dd></div>}
             {cert.questionCount > 0 && <div><dt className="text-xs text-mute">문항</dt><dd className="mt-0.5 font-semibold text-ink">{cert.questionCount.toLocaleString("ko-KR")}</dd></div>}
             {cert.questionCount > 0 && <div><dt className="text-xs text-mute">해설</dt><dd className="mt-0.5 font-semibold text-ink">전 문항</dd></div>}
