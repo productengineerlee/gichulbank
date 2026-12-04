@@ -3,6 +3,8 @@ import { ArrowRight, Star, Users } from "lucide-react";
 import { signOut } from "@/app/auth/actions";
 import type { CertificationSummary } from "@/lib/certifications";
 import type { CertificationProof } from "@/lib/reviews";
+import { categoriesIn, categoryOf } from "@/lib/cert-categories";
+import { CertCategoryFilter } from "./cert-category-filter";
 
 const NAV_LINK = "rounded-md px-3 py-2 text-ink-soft hover:bg-black/[0.04] hover:text-ink";
 
@@ -50,11 +52,17 @@ export function ProofBadges({ proof, className = "" }: { proof?: CertificationPr
 }
 
 export function CertGrid({ certifications, loggedIn, proofs }: { certifications: CertificationSummary[]; loggedIn: boolean; proofs?: Record<string, CertificationProof> }) {
+  const categories = categoriesIn(certifications.map((cert) => cert.code));
+  const order = new Map(categories.map((category, index) => [category.key, index]));
+  // 분야 순서대로 묶고, 같은 분야 안에서는 원래(가나다) 순서를 유지한다.
+  const sorted = [...certifications].sort((a, b) => (order.get(categoryOf(a.code).key) ?? 0) - (order.get(categoryOf(b.code).key) ?? 0));
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {certifications.map((cert) => (
-        <article key={cert.code} className="flex flex-col rounded-xl border border-rule bg-white p-6 transition-colors hover:border-ink/25">
-          <div className="flex items-start justify-between gap-3">
+    <CertCategoryFilter
+      categories={categories}
+      items={sorted.map((cert) => ({ key: cert.code, category: categoryOf(cert.code).key, node: (
+        <article className="flex w-full flex-col rounded-xl border border-rule bg-white p-6 transition-colors hover:border-ink/25">
+          <p className="text-xs font-medium text-mute">{categoryOf(cert.code).label}</p>
+          <div className="mt-1 flex items-start justify-between gap-3">
             <h3 className="text-lg font-bold tracking-tight text-ink">{cert.name}</h3>
             <ProofBadges proof={proofs?.[cert.id]} className="mt-0.5" />
           </div>
@@ -71,8 +79,8 @@ export function CertGrid({ certifications, loggedIn, proofs }: { certifications:
             <Link className="flex-1 rounded-md bg-ink px-3 py-2.5 text-center text-white hover:bg-ink-soft" href={loggedIn ? `/practice?mode=daily&cert=${cert.code}` : "/auth/signup"}>오늘의 10문제</Link>
           </div>
         </article>
-      ))}
-    </div>
+      ) }))}
+    />
   );
 }
 
