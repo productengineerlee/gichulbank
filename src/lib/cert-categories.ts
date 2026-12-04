@@ -3,11 +3,18 @@
  * 새 자격증을 추가하면 아래 codes 에 자격증 code 를 넣는다. 어디에도 없으면 "기타"로 묶인다.
  */
 export const CERT_CATEGORIES = [
-  { key: "history", label: "한국사", codes: ["korean-history", "korean-history-basic"] },
+  { key: "history", label: "한국사", menuLabel: "한국사능력검정시험", codes: ["korean-history", "korean-history-basic"] },
   { key: "welfare", label: "사회복지·상담", codes: ["sabok1", "jiksang1", "jiksang2"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
   { key: "realty", label: "부동산", codes: ["gongin"] },
 ] as const;
+
+/** 자격증 목록 메뉴(왼쪽 목록·선택 시트)에서만 쓰는 짧은 이름. 분류 제목이 시험 이름을 대신한다. */
+const MENU_NAMES: Record<string, string> = { "korean-history": "심화", "korean-history-basic": "기본" };
+
+export function menuNameOf(code: string, name: string) {
+  return MENU_NAMES[code] ?? name;
+}
 
 export const OTHER_CATEGORY = { key: "etc", label: "기타" } as const;
 

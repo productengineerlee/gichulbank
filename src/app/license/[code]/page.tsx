@@ -5,7 +5,7 @@ import { ExamHeader } from "@/components/exams/exam-header";
 import { CertSwitcher, type CertGroup } from "@/components/license/cert-switcher";
 import { LicenseTabs, type LicenseTab } from "@/components/license/license-tabs";
 import { RoundQuestionStats } from "@/components/license/round-question-stats";
-import { CERT_CATEGORIES, categoryOf, OTHER_CATEGORY } from "@/lib/cert-categories";
+import { CERT_CATEGORIES, categoryOf, menuNameOf, OTHER_CATEGORY } from "@/lib/cert-categories";
 import { getCertification, listCertifications, type CertificationSchedule } from "@/lib/certifications";
 import { shortExamTitle } from "@/lib/exam-label";
 import { getCertificationStats, getWrongAnswerNotebook, type RoundStat } from "@/lib/license-stats";
@@ -83,7 +83,7 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
 
   // 자격증 선택 시트: 분야 순서대로 묶는다.
   const groups: CertGroup[] = [...CERT_CATEGORIES, OTHER_CATEGORY]
-    .map((category) => ({ label: category.label, certs: allCerts.filter((item) => categoryOf(item.code).key === category.key).map(({ code, name }) => ({ code, name })) }))
+    .map((category) => ({ label: "menuLabel" in category ? category.menuLabel : category.label, certs: allCerts.filter((item) => categoryOf(item.code).key === category.key).map(({ code, name }) => ({ code, name: menuNameOf(code, name) })) }))
     .filter((group) => group.certs.length > 0);
 
   const roundsPanel = (
