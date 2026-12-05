@@ -62,7 +62,7 @@ export async function loadDailySet(userId: string, certCode: string): Promise<Da
   const todayStartIso = new Date(Math.floor((now + KST_OFFSET_MS) / DAY_MS) * DAY_MS - KST_OFFSET_MS).toISOString();
 
   const [questions, sections, attempts, practice] = await Promise.all([
-    fetchByIds(examIds, (chunk, from, to) => admin.from("questions").select("id,exam_id,section_id,number,prompt,image_url,competency_tags").in("exam_id", chunk).eq("is_active", true).order("id").range(from, to)),
+    fetchByIds(examIds, (chunk, from, to) => admin.from("questions").select("id,exam_id,section_id,number,prompt,image_url,competency_tags,answer_format_hint").in("exam_id", chunk).eq("is_active", true).order("id").range(from, to)),
     fetchByIds(examIds, (chunk, from, to) => admin.from("exam_sections").select("id,code,title,sort_order").in("exam_id", chunk).order("id").range(from, to)),
     fetchAll((from, to) => admin.from("attempts").select("id").eq("user_id", userId).eq("status", "graded").in("exam_id", examIds).order("id").range(from, to)),
     fetchAll((from, to) => admin.from("practice_answers").select("id,question_id,is_correct,mode,answered_at").eq("user_id", userId).order("id").range(from, to)),
@@ -176,6 +176,7 @@ export async function loadDailySet(userId: string, certCode: string): Promise<Da
         wrongCount: review?.wrong_count ?? 0,
         correctStreak: review?.correct_streak ?? 0,
         choices: (choicesByQuestion.get(id) ?? []).map((choice) => ({ label: choice.label, content: choice.content })),
+        answerFormatHint: question.answer_format_hint,
         reason,
         reasonLabel,
       };

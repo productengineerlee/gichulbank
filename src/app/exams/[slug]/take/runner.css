@@ -56,3 +56,4 @@
   .runner-layout{padding-bottom:90px}
 }
 @media(min-width:1024px) and (max-width:1200px){.sheet-layout{grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:20px 16px 50px}.omr-bubbles{gap:4px}}
+.text-answer.blanks{gap:10px}.text-answer>span small{font-weight:400;color:#858a91;margin-left:6px}.blank-row{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px}.blank-row b{font-size:14px;color:#2f5577;text-align:center;background:#f7f6f3;border-radius:7px;padding:9px 0}@media(max-width:580px){.blank-row{grid-template-columns:58px minmax(0,1fr)}}

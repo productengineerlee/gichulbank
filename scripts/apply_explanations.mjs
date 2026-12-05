@@ -68,15 +68,18 @@ for (const file of files) {
     const text = String(item.explanation ?? "").replace(/\r\n/g, "\n").trim();
     const qChoices = choices.filter((c) => c.question_id === item.question_id);
     const correctIndex = qChoices.findIndex((c) => c.id === keyById.get(item.question_id)?.correct_choice_id);
+    // 주관식은 "정답 ①" 줄 없이 설명만 쓴다(정답은 화면이 correct_value 로 보여 준다)
+    const isText = qChoices.length === 0;
     const expectedHead = `정답 ${CIRCLED[correctIndex]}`;
-    const head = text.split("\n")[0].trim();
-    if (head !== expectedHead) errors.push(`${label}: 첫 줄 "${head}" ≠ "${expectedHead}"`);
+    const head = isText ? "" : text.split("\n")[0].trim();
+    if (!isText && head !== expectedHead) errors.push(`${label}: 첫 줄 "${head}" ≠ "${expectedHead}"`);
+    if (isText && /^정답\s*[①-⑤]/.test(text)) errors.push(`${label}: 주관식인데 보기 번호 정답 줄이 있음`);
     if (/\*\*|^#|^- /m.test(text)) errors.push(`${label}: 마크다운 기호 포함`);
     if (text.length > MAX_LENGTH) warnings.push(`${label}: ${text.length}자로 김`);
     if (text.length < 40) errors.push(`${label}: 너무 짧음`);
     const missingMarks = qChoices.map((_, i) => CIRCLED[i]).filter((mark) => !text.slice(head.length).includes(mark));
     const groupedChoices = /^ㄱ/m.test(text) || /[①②③④⑤]\s*~\s*[①②③④⑤]/.test(text); // 〈보기〉 조합형·순서형은 보기를 묶어 설명한다
-    if (missingMarks.length && !groupedChoices) warnings.push(`${label}: 보기 ${missingMarks.join("")} 설명 없음`);
+    if (missingMarks.length && !groupedChoices && !isText) warnings.push(`${label}: 보기 ${missingMarks.join("")} 설명 없음`);
     updates.push({ question_id: item.question_id, text, existing: keyById.get(item.question_id)?.explanation?.trim() ?? "" });
   }
   const missing = questions.filter((q) => !seen.has(q.id)).map((q) => q.number).sort((a, b) => a - b);

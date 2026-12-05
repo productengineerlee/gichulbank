@@ -3,7 +3,7 @@
 //       node scripts/seed_yleader.mjs --split     → 교시별로 나눠 등록(yleader2-34-1, yleader2-34-2)
 //       node scripts/seed_yleader.mjs --dry-run   → DB에 쓰지 않고 데이터만 검사
 //       node scripts/seed_yleader.mjs --activate  → 해설까지 채운 뒤 자격증 공개(그 전에는 숨김 is_active=false)
-// 1급(객관식+주관식)은 주관식 채점(빈칸별 입력) 기능을 붙인 뒤 따로 등록한다.
+// 1급은 객관식 70 + 주관식 30(71~100번). 주관식은 type "text", 빈칸이 여러 개면 빈칸별로 채점한다(src/lib/text-answer.ts).
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -36,10 +36,16 @@ const SUBJECT_CODES = {
   "청소년복지": "welfare",
   "청소년프로그램 개발과 평가": "program-development",
   "청소년문제와 보호": "problems-protection",
+  "청소년연구방법론": "research-methods",
+  "청소년 인권과 참여": "rights-participation",
+  "청소년정책론": "youth-policy",
+  "청소년기관 운영": "agency-management",
+  "청소년지도자론": "leader-theory",
 };
 
 // 교시별 시험시간(분)은 시행 공고 기준
 const LEVELS = [
+  { level: 1, cert: { code: "yleader1", name: "청소년지도사 1급", description: "청소년지도사 1급 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 10 }, gyosi: { 1: 100 } },
   { level: 2, cert: { code: "yleader2", name: "청소년지도사 2급", description: "청소년지도사 2급 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 11 }, gyosi: { 1: 80, 2: 80 } },
   { level: 3, cert: { code: "yleader3", name: "청소년지도사 3급", description: "청소년지도사 3급 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 12 }, gyosi: { 1: 80, 2: 60 } },
 ];
@@ -55,8 +61,14 @@ function loadGyosi(level, round, gyosi) {
     const where = `${level}급 ${round}회 ${gyosi}교시 ${i + 1}번`;
     if (q.gyosiNumber !== i + 1) throw new Error(`${where}: 문항 번호가 이어지지 않습니다`);
     if (!SUBJECT_CODES[q.subject]) throw new Error(`${where}: 모르는 과목 ${q.subject}`);
-    if (q.choices.length !== 5) throw new Error(`${where}: 보기 ${q.choices.length}개`);
-    if (!q.choices.some((c) => c.label === q.answer)) throw new Error(`${where}: 정답 ${q.answer}에 맞는 보기가 없습니다`);
+    if (q.type === "text") {
+      if (q.choices.length) throw new Error(`${where}: 주관식인데 보기가 있습니다`);
+      if (!q.correct) throw new Error(`${where}: 주관식 대표 정답이 없습니다`);
+      if (q.blanks && !q.blanks.every((label) => q.accepted.some((a) => a.startsWith(`${label}=`)))) throw new Error(`${where}: 빈칸별 정답이 빠졌습니다`);
+    } else {
+      if (q.choices.length !== 5) throw new Error(`${where}: 보기 ${q.choices.length}개`);
+      if (!q.choices.some((c) => c.label === q.answer)) throw new Error(`${where}: 정답 ${q.answer}에 맞는 보기가 없습니다`);
+    }
     if (!q.stem.trim()) throw new Error(`${where}: 지문이 비었습니다`);
   });
   return list;
@@ -104,11 +116,22 @@ async function seedExam(admin, certId, plan) {
 
   for (const [i, q] of plan.questions.entries()) {
     const number = i + 1;
+    const isText = q.type === "text";
     const { data: inserted, error: qErr } = await admin.from("questions").insert({
-      exam_id: exam.id, section_id: sectionId[q.subject], number, type: "single_choice",
+      exam_id: exam.id, section_id: sectionId[q.subject], number, type: isText ? "text" : "single_choice",
       prompt: q.stem, score: QUESTION_SCORE, difficulty: 2, competency_tags: [q.tag], is_active: true,
+      answer_format_hint: q.blanks ? `blanks:${q.blanks.join("|")}` : null,
     }).select("id").single();
     if (qErr) throw new Error(`${plan.slug} q${number} insert failed: ` + qErr.message);
+
+    if (isText) {
+      // 주관식: 대표 정답(correct_value)과 인정 답안(빈칸형은 "기호=답|답" 줄)
+      const { error: keyErr } = await admin.from("answer_keys").insert({
+        question_id: inserted.id, grading_type: "multiple_answers", correct_value: q.correct, accepted_values: q.accepted,
+      });
+      if (keyErr) throw new Error(`${plan.slug} q${number} answer_key insert failed: ` + keyErr.message);
+      continue;
+    }
 
     const { data: choices, error: choiceErr } = await admin.from("question_choices").insert(
       q.choices.map((c) => ({ question_id: inserted.id, label: String(c.label), content: c.content, sort_order: c.label })),

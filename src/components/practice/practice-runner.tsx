@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, GraduationCap, RotateCcw, XCircle 
 import { PromptText } from "@/components/prompt-text";
 import { ExplanationView } from "@/components/explanation-view";
 import type { PracticeQuestion } from "@/lib/review";
+import { TextAnswerInput } from "@/components/exams/text-answer-input";
+import { formatTextAnswer } from "@/lib/text-answer";
 
 type RunnerQuestion = PracticeQuestion & { reasonLabel?: string };
 
@@ -60,12 +62,14 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
 
   const question = questions[index];
   const finished = index >= questions.length;
+  // 보기가 없으면 주관식: selected 에 입력한 답(빈칸형은 JSON)을 담는다
+  const isText = Boolean(question) && question.choices.length === 0;
 
   // 문항이 화면에 나타난 시점부터 풀이 시간을 잰다.
   useEffect(() => { shownAt.current = performance.now(); }, [index]);
 
   async function submit() {
-    if (!selected || submitting || feedback) return;
+    if (!selected?.trim() || submitting || feedback) return;
     setSubmitting(true);
     setError(null);
     try {
@@ -140,7 +144,9 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
       {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 원본 이미지를 그대로 보여준다 */}
       {question.imageUrl && <img className="review-image" src={question.imageUrl} alt={`${question.number}번 문제 이미지`} />}
 
-      <div className="practice-choices" role="radiogroup" aria-label="보기 선택">
+      {isText ? <div className={feedback ? (feedback.isCorrect ? "text-answer-wrap correct" : "text-answer-wrap wrong") : "text-answer-wrap"}>
+        <TextAnswerInput formatHint={question.answerFormatHint} value={selected ?? ""} disabled={Boolean(feedback) || submitting} onChange={(value) => setSelected(value)} onEnter={() => void submit()} note="띄어쓰기와 영문 대소문자는 채점에 영향을 주지 않아요." />
+      </div> : <div className="practice-choices" role="radiogroup" aria-label="보기 선택">
         {question.choices.map((choice) => {
           const state = feedback
             ? choice.label === feedback.correctLabel ? "correct" : choice.label === selected ? "wrong" : ""
@@ -150,7 +156,7 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
             {state === "correct" && <CheckCircle2 />}{state === "wrong" && <XCircle />}
           </button>;
         })}
-      </div>
+      </div>}
 
       {error && <p className="practice-error">{error}</p>}
 
@@ -160,16 +166,17 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
           <b>{feedback.isCorrect ? "정답입니다!" : "틀렸어요"}</b>
           {feedback.review?.graduated && feedback.review.counted && feedback.isCorrect && <span className="review-badge done"><GraduationCap />졸업</span>}
         </div>
-        {!feedback.isCorrect && <p><b>정답</b> {feedback.correctAnswer}</p>}
+        {isText && <p><b>내 답</b> {formatTextAnswer(selected) || "미입력"}</p>}
+        {(!feedback.isCorrect || isText) && <p><b>정답</b> {feedback.correctAnswer}</p>}
         {message && <p className="practice-review-note">{message}</p>}
-        <ExplanationView text={feedback.explanation} correctLabel={feedback.correctLabel} selectedLabel={selected} reportHref={questionReportHref({ questionId: question.questionId })} />
+        <ExplanationView text={feedback.explanation} correctLabel={feedback.correctLabel || undefined} selectedLabel={isText ? undefined : selected} reportHref={questionReportHref({ questionId: question.questionId })} />
       </div>}
 
       <div className="practice-actions">
         {index > 0 && <button type="button" className="secondary" disabled={submitting} onClick={previous}><ArrowLeft />이전 문제</button>}
         {feedback
           ? <button type="button" className="primary" onClick={next}>{index + 1 < questions.length ? "다음 문제" : "결과 보기"}<ArrowRight /></button>
-          : <button type="button" className="primary" disabled={!selected || submitting} onClick={() => void submit()}>{submitting ? "채점 중..." : "정답 확인"}</button>}
+          : <button type="button" className="primary" disabled={!selected?.trim() || submitting} onClick={() => void submit()}>{submitting ? "채점 중..." : "정답 확인"}</button>}
       </div>
     </article>
   </div>;

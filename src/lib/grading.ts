@@ -3,6 +3,7 @@ import "server-only";
 import { generateDiagnostics, type DiagnosticSummary } from "@/lib/diagnostics";
 import type { Context } from "@/lib/attempts";
 import type { Database } from "@/types/database";
+import { formatTextAnswer, gradeBlankAnswer, gradeShortAnswer, parseBlankKey } from "@/lib/text-answer";
 
 type AnswerKey = Database["public"]["Tables"]["answer_keys"]["Row"];
 export type SubmittedAnswers = Record<string, string>;
@@ -26,11 +27,14 @@ function rounded(value: number, places: number) {
   const factor = 10 ** places;
   return Math.round((value + Number.EPSILON) * factor) / factor;
 }
-function checkValue(user: string, key: AnswerKey) {
+/** 보기 없는 문항(주관식·숫자형) 채점. 연습모드(lib/practice.ts)도 같은 규칙을 쓴다. */
+export function checkValue(user: string, key: AnswerKey) {
   const expected = key.correct_value ?? "";
   const accepted = [expected, ...key.accepted_values].filter(Boolean);
   if (key.grading_type === "multiple_answers") {
-    return accepted.some((value) => normalize(user, key.case_sensitive) === normalize(value, key.case_sensitive));
+    // 빈칸이 여러 개인 주관식은 빈칸마다 인정 답안을 따로 맞춘다(lib/text-answer.ts)
+    if (parseBlankKey(key.accepted_values)) return gradeBlankAnswer(user, key.accepted_values, key.case_sensitive);
+    return gradeShortAnswer(user, expected, key.accepted_values, key.case_sensitive) || accepted.some((value) => normalize(user, key.case_sensitive) === normalize(value, key.case_sensitive));
   }
   if (key.grading_type === "exact") {
     const userNumber = numeric(user);
@@ -79,7 +83,7 @@ export async function gradeExam(context: Context, submitted: SubmittedAnswers): 
       prompt: question.prompt,
       imageUrl: question.image_url,
       userAnswer,
-      userAnswerDisplay: userChoice ? `${userChoice.label}. ${userChoice.content}` : userAnswer || "미응답",
+      userAnswerDisplay: userChoice ? `${userChoice.label}. ${userChoice.content}` : formatTextAnswer(userAnswer) || "미응답",
       correctAnswer: correctChoice ? `${correctChoice.label}. ${correctChoice.content}` : key.correct_value ?? "",
       isCorrect,
       awardedScore: isCorrect ? Number(question.score) : 0,

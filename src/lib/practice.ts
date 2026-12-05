@@ -1,6 +1,8 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { checkValue } from "@/lib/grading";
+import { formatTextAnswer } from "@/lib/text-answer";
 
 /** 연속 정답 횟수별 다음 복습까지 간격(일). 오답이면 1일 뒤, 연속 3회 정답이면 졸업. */
 export const GRADUATION_STREAK = 3;
@@ -24,7 +26,8 @@ export class PracticeError extends Error {
   }
 }
 
-/** 문항 하나를 서버에서 채점하고 풀이 로그·복습 일정을 갱신한다. 자격증 시험의 공개된 객관식 문항만 허용. */
+/** 문항 하나를 서버에서 채점하고 풀이 로그·복습 일정을 갱신한다. 자격증 시험의 공개된 문항만 허용.
+ * 객관식은 selectedLabel 에 보기 번호, 주관식은 입력한 답(빈칸형은 JSON)이 온다. */
 export async function gradePracticeAnswer(userId: string, questionId: string, selectedLabel: string, timeSpentMs: number | null, mode: PracticeMode): Promise<PracticeFeedback> {
   const admin = createAdminClient();
 
@@ -36,9 +39,10 @@ export async function gradePracticeAnswer(userId: string, questionId: string, se
   const [{ data: exam }, { data: choices }, { data: key }] = await Promise.all([
     admin.from("exams").select("status,certification_id").eq("id", question.exam_id).maybeSingle(),
     admin.from("question_choices").select("id,label,content").eq("question_id", questionId),
-    admin.from("answer_keys").select("correct_choice_id,accepted_values,explanation").eq("question_id", questionId).maybeSingle(),
+    admin.from("answer_keys").select("*").eq("question_id", questionId).maybeSingle(),
   ]);
   if (exam?.status !== "published" || !exam.certification_id) throw new PracticeError("풀 수 없는 문항입니다.", 404);
+  if (!choices?.length) return gradeTextPractice(admin, userId, questionId, selectedLabel, timeSpentMs, mode, key);
   const correctChoice = choices?.find((choice) => choice.id === key?.correct_choice_id);
   if (!correctChoice) throw new PracticeError("정답 정보가 없는 문항입니다.", 422);
   if (!choices?.some((choice) => choice.label === selectedLabel)) throw new PracticeError("올바른 보기가 아닙니다.", 400);
@@ -62,6 +66,29 @@ export async function gradePracticeAnswer(userId: string, questionId: string, se
     correctLabel: correctChoice.label,
     correctAnswer: `${correctChoice.label}. ${correctChoice.content}`,
     explanation: key?.explanation?.trim() || null,
+    review: await updateReviewSchedule(admin, userId, questionId, isCorrect, answeredAt),
+  };
+}
+
+async function gradeTextPractice(admin: ReturnType<typeof createAdminClient>, userId: string, questionId: string, answer: string, timeSpentMs: number | null, mode: PracticeMode, key: Parameters<typeof checkValue>[1] | null): Promise<PracticeFeedback> {
+  if (!key) throw new PracticeError("정답 정보가 없는 문항입니다.", 422);
+  const isCorrect = checkValue(answer, key);
+  const answeredAt = new Date();
+  const { error: logError } = await admin.from("practice_answers").insert({
+    user_id: userId,
+    question_id: questionId,
+    selected_label: formatTextAnswer(answer).slice(0, 500),
+    is_correct: isCorrect,
+    time_spent_ms: timeSpentMs,
+    mode,
+    answered_at: answeredAt.toISOString(),
+  });
+  if (logError) throw new PracticeError("풀이 기록을 저장하지 못했습니다.", 500);
+  return {
+    isCorrect,
+    correctLabel: "",
+    correctAnswer: key.correct_value ?? "",
+    explanation: key.explanation?.trim() || null,
     review: await updateReviewSchedule(admin, userId, questionId, isCorrect, answeredAt),
   };
 }

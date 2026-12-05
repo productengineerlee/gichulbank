@@ -3,6 +3,7 @@
 import { Bookmark } from "lucide-react";
 import type { PublicQuestion } from "@/lib/exams";
 import { circled } from "@/lib/explanation";
+import { formatTextAnswer } from "@/lib/text-answer";
 
 interface OmrSheetProps {
   questions: PublicQuestion[];
@@ -36,7 +37,7 @@ export function OmrSheet({ questions, answers, flagged, current, disabled, onPic
               onClick={() => onPick(question.number, choice.id)}
             >{circled(choice.label)}</button>)}
           </div>
-          : <button type="button" className="omr-text" onClick={() => onJump(index)}>{value ? `입력: ${value}` : "주관식 입력"}</button>}
+          : <button type="button" className="omr-text" onClick={() => onJump(index)}>{value ? `입력: ${formatTextAnswer(value)}` : "주관식 입력"}</button>}
       </li>;
     })}
   </ol>;

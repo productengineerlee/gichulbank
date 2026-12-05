@@ -6,6 +6,7 @@ import type { PublicExam } from "@/lib/exams";
 import { PromptText } from "@/components/prompt-text";
 import { examSource } from "@/lib/exam-source";
 import { OmrSheet } from "@/components/exams/omr-sheet";
+import { TextAnswerInput } from "@/components/exams/text-answer-input";
 
 type Stored = {
   attemptId?: string;
@@ -264,7 +265,7 @@ const finish = useCallback(async () => {
       <input type="radio" name={`q-${item.number}`} value={choice.id} checked={answers[String(item.number)] === choice.id} disabled={locked} onChange={() => { answerFor(item.number, choice.id); setCurrent(exam.questions.indexOf(item)); }}/>
       <span className="choice-label">{choice.label}</span><span>{choice.content}</span>
     </label>)
-    : <label className="text-answer"><span>답안 입력</span><input inputMode={item.type === "text" ? "text" : "decimal"} value={answers[String(item.number)] ?? ""} disabled={locked} onChange={(event) => answerFor(item.number, event.target.value)} placeholder={item.type === "unit_value" ? "예: 12.9k" : "정답을 입력하세요"}/><small>문제에서 안내한 반올림 및 단위 형식을 지켜 입력하세요.</small></label>;
+    : <TextAnswerInput formatHint={item.answerFormatHint} value={answers[String(item.number)] ?? ""} disabled={locked} numeric={item.type !== "text"} onChange={(value) => answerFor(item.number, value)} placeholder={item.type === "unit_value" ? "예: 12.9k" : undefined} note={item.type === "text" ? "띄어쓰기와 영문 대소문자는 채점에 영향을 주지 않아요." : "문제에서 안내한 반올림 및 단위 형식을 지켜 입력하세요."}/>;
 
   const omr = <OmrSheet questions={exam.questions} answers={answers} flagged={flagged} current={sheetMode ? undefined : current} disabled={locked} onPick={answerFor} onJump={move} />;
   const autosave = <div className="autosave"><Save/><div><b>자동 저장</b><span>{saveCopy}</span></div></div>;

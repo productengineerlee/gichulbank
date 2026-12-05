@@ -45,7 +45,7 @@ const PAGE_SIZE = 20;
  * 정답·해설은 사용자가 이미 제출해서 틀린 문항에 대해서만 내려준다. */
 type AdminClient = ReturnType<typeof createAdminClient>;
 type ReviewRow = { question_id: string; wrong_count: number; correct_streak: number; last_wrong_at: string; next_review_at: string; graduated_at: string | null };
-type QuestionRow = { id: string; exam_id: string; number: number; prompt: string; image_url: string | null; competency_tags: string[] };
+type QuestionRow = { id: string; exam_id: string; number: number; prompt: string; image_url: string | null; competency_tags: string[]; answer_format_hint: string | null };
 type ExamRow = { id: string; slug: string; title: string; certification_id: string | null };
 type CertRow = { id: string; code: string; name: string; sort_order: number };
 type Joined = { review: ReviewRow; question: QuestionRow; exam: ExamRow; cert: CertRow };
@@ -60,7 +60,7 @@ async function loadJoinedReviews(admin: AdminClient, userId: string): Promise<{ 
     .range(from, to), "오답노트를 불러오지 못했습니다.");
 
   const questions: QuestionRow[] = await fetchByIds(reviews.map((row) => row.question_id), (chunk, from, to) =>
-    admin.from("questions").select("id,exam_id,number,prompt,image_url,competency_tags").in("id", chunk).eq("is_active", true).order("id").range(from, to));
+    admin.from("questions").select("id,exam_id,number,prompt,image_url,competency_tags,answer_format_hint").in("id", chunk).eq("is_active", true).order("id").range(from, to));
   const exams: ExamRow[] = await fetchByIds([...new Set(questions.map((question) => question.exam_id))], (chunk, from, to) =>
     admin.from("exams").select("id,slug,title,certification_id").in("id", chunk).eq("status", "published").order("id").range(from, to));
   const certIds = [...new Set(exams.map((exam) => exam.certification_id).filter((id): id is string => Boolean(id)))];
@@ -189,6 +189,8 @@ export type PracticeQuestion = {
   wrongCount: number;
   correctStreak: number;
   choices: { label: string; content: string }[];
+  /** 주관식 입력칸 정의(questions.answer_format_hint). 보기가 없으면 주관식으로 입력받는다. */
+  answerFormatHint: string | null;
 };
 
 export type PracticeQueue = { certName: string | null; scope: PracticeScope; questions: PracticeQuestion[]; dueCount: number; activeCount: number };
@@ -229,6 +231,7 @@ export async function loadPracticeQueue(userId: string, certCode: string, scope:
       wrongCount: review.wrong_count,
       correctStreak: review.correct_streak,
       choices: (choicesByQuestion.get(question.id) ?? []).map((choice) => ({ label: choice.label, content: choice.content })),
+      answerFormatHint: question.answer_format_hint,
     })),
   };
 }

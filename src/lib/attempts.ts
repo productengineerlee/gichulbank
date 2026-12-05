@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { generateDiagnostics } from "@/lib/diagnostics";
 import type { GradingResult, SubmittedAnswers } from "@/lib/grading";
 import type { AttemptStatus, Database } from "@/types/database";
+import { formatTextAnswer } from "@/lib/text-answer";
 
 type ExamRow = Database["public"]["Tables"]["exams"]["Row"];
 type SectionRow = Database["public"]["Tables"]["exam_sections"]["Row"];
@@ -422,7 +423,7 @@ export async function loadAttemptResult(context: Context, userId: string, attemp
       prompt: question.prompt,
       imageUrl: question.image_url,
       userAnswer,
-      userAnswerDisplay: userChoice ? `${userChoice.label}. ${userChoice.content}` : userAnswer || "미응답",
+      userAnswerDisplay: userChoice ? `${userChoice.label}. ${userChoice.content}` : formatTextAnswer(userAnswer) || "미응답",
       correctAnswer: correctChoice ? `${correctChoice.label}. ${correctChoice.content}` : key?.correct_value ?? "",
       isCorrect: Boolean(answer?.is_correct),
       awardedScore: Number(answer?.awarded_score ?? 0),

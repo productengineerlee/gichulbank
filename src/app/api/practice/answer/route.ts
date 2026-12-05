@@ -10,7 +10,8 @@ function parseBody(value: unknown) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const body = value as { questionId?: unknown; label?: unknown; timeSpentMs?: unknown; mode?: unknown };
   if (typeof body.questionId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.questionId)) return null;
-  if (typeof body.label !== "string" || body.label.length === 0 || body.label.length > 10) return null;
+  // 객관식은 보기 번호, 주관식은 입력한 답(빈칸형은 JSON 문자열)
+  if (typeof body.label !== "string" || body.label.trim().length === 0 || body.label.length > 1000) return null;
   // 회차 연습모드("round")는 DB에 "random" 으로 기록한다.
   const mode = body.mode === "round" ? ROUND_PRACTICE_MODE : MODES.find((item) => item === body.mode) ?? "review";
   // 풀이 시간은 참고용 데이터라 이상값은 버리고(null) 채점은 그대로 진행한다.

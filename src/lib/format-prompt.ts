@@ -23,7 +23,7 @@ export function formatPrompt(prompt: string) {
 
 /** 목록·미리보기용 한 줄 지문: 코드 블록(```)·박스(:::box) 마크업 기호를 걷어 낸다. */
 export function promptPreview(prompt: string) {
-  return prompt.replace(/```[a-zA-Z]*\n?/g, "").replace(/:::box\n?|\n?:::/g, " ").replace(/\s+/g, " ").trim();
+  return prompt.replace(/```[a-zA-Z]*\n?/g, "").replace(/\n?:::box\n?|\n?:::/g, " ").replace(/\s+/g, " ").trim();
 }
 
 /** 해설 데이터는 "정답 ④" 줄로 시작한다(검수용). 화면에는 정답이 따로 보이므로 그 줄은 빼고 보여준다. */

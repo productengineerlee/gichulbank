@@ -50,7 +50,7 @@ export async function loadRoundPractice(userId: string, slug: string, restart: b
   const { data: cert } = await admin.from("certifications").select("code,name").eq("id", exam.certification_id).eq("is_active", true).maybeSingle();
   if (!cert) return null;
 
-  const rows = await fetchAll((from, to) => admin.from("questions").select("id,number,prompt,image_url,competency_tags")
+  const rows = await fetchAll((from, to) => admin.from("questions").select("id,number,type,prompt,image_url,competency_tags,answer_format_hint")
     .eq("exam_id", exam.id).eq("is_active", true).order("number").order("id").range(from, to));
   const ids = rows.map((row) => row.id);
   const [choices, reviews, answers] = await Promise.all([
@@ -61,8 +61,8 @@ export async function loadRoundPractice(userId: string, slug: string, restart: b
   const choicesByQuestion = Map.groupBy(choices, (choice) => choice.question_id);
   const reviewByQuestion = new Map(reviews.map((review) => [review.question_id, review]));
 
-  // 보기가 없는 문항(주관식 등)은 한 문제씩 채점할 수 없어 연습모드에서 뺀다.
-  const questions: PracticeQuestion[] = rows.filter((row) => choicesByQuestion.has(row.id)).map((row) => {
+  // 객관식과 글자로 답하는 주관식(type "text")만 한 문제씩 채점한다. 숫자 계산형은 연습모드에서 뺀다.
+  const questions: PracticeQuestion[] = rows.filter((row) => choicesByQuestion.has(row.id) || row.type === "text").map((row) => {
     const review = reviewByQuestion.get(row.id);
     const active = review && !review.graduated_at;
     return {
@@ -76,6 +76,7 @@ export async function loadRoundPractice(userId: string, slug: string, restart: b
       wrongCount: active ? review.wrong_count : 0,
       correctStreak: active ? review.correct_streak : 0,
       choices: (choicesByQuestion.get(row.id) ?? []).map((choice) => ({ label: choice.label, content: choice.content })),
+      answerFormatHint: row.answer_format_hint,
     };
   });
 
@@ -86,20 +87,20 @@ export async function loadRoundPractice(userId: string, slug: string, restart: b
   return { examTitle: exam.title, certCode: cert.code, certName: cert.name, questions, startIndex, priorOutcomes };
 }
 
-/** 자격증의 공개 회차별 연습모드 문항 순서(보기가 있는 문항만, 번호 순). 회원과 무관해 10분 재사용한다. */
+/** 자격증의 공개 회차별 연습모드 문항 순서(객관식과 글자형 주관식, 번호 순). 회원과 무관해 10분 재사용한다. */
 async function loadPracticeOrder(certificationId: string): Promise<Record<string, string[]>> {
   const admin = createAdminClient();
   const { data: exams } = await admin.from("exams").select("id,slug").eq("certification_id", certificationId).eq("status", "published");
   if (!exams?.length) return {};
   const examIds = exams.map((exam) => exam.id);
-  const rows = await fetchByIds(examIds, (chunk, from, to) => admin.from("questions").select("id,exam_id,number")
+  const rows = await fetchByIds(examIds, (chunk, from, to) => admin.from("questions").select("id,exam_id,number,type")
     .in("exam_id", chunk).eq("is_active", true).order("id").range(from, to));
   const choiceRows = await fetchByIds(rows.map((row) => row.id), (chunk, from, to) => admin.from("question_choices").select("question_id")
     .in("question_id", chunk).order("question_id").range(from, to));
   const withChoices = new Set(choiceRows.map((row) => row.question_id));
   const order: Record<string, string[]> = {};
   for (const exam of exams) {
-    order[exam.slug] = rows.filter((row) => row.exam_id === exam.id && withChoices.has(row.id))
+    order[exam.slug] = rows.filter((row) => row.exam_id === exam.id && (withChoices.has(row.id) || row.type === "text"))
       .sort((a, b) => a.number - b.number || a.id.localeCompare(b.id)).map((row) => row.id);
   }
   return order;
