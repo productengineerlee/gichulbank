@@ -9,6 +9,7 @@ export const CERT_CATEGORIES = [
   { key: "ycounsel", label: "청소년상담사", codes: ["ycounsel1", "ycounsel2", "ycounsel3"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
   { key: "realty", label: "부동산", codes: ["gongin"] },
+  { key: "logistics", label: "물류", codes: ["logistics"] },
 ] as const;
 
 /** 자격증 목록 메뉴(왼쪽 목록·선택 시트)에서만 쓰는 짧은 이름. 분류 제목이 시험 이름을 대신한다. */
