@@ -106,47 +106,43 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
             const record = records[exam.slug];
             const accuracy = roundAccuracy(roundStatsBySlug.get(exam.slug));
             return (
-              <li key={exam.slug} className="relative flex items-center gap-3 py-4 has-[a.row-main:active]:bg-paper/60">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-3">
-                    <Link href={`/exams/${exam.slug}/practice`} className="row-main text-base font-semibold text-ink after:absolute after:inset-0 after:content-['']">
-                      {shortExamTitle(exam.title, cert.name)}
-                    </Link>
-                    {record?.bestScore != null ? (
-                      <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">{Math.round(record.bestScore)}점</span>
-                    ) : record?.inProgress ? (
-                      <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">시험 푸는 중</span>
-                    ) : practiceDone(record?.practice ?? null) ? (
-                      <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">연습 완료</span>
-                    ) : record?.practice ? (
-                      <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">연습 중</span>
-                    ) : (
-                      user && <span className="shrink-0 text-xs text-mute">미응시</span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-[13px] text-mute">
+              <li key={exam.slug} className="relative flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3.5 has-[a.row-main:active]:bg-paper/60">
+                {/* 넓은 화면에서는 회차 이름·정보·버튼이 한 줄, 좁은 화면에서는 버튼이 아랫줄로 내려간다 */}
+                <div className="flex min-w-0 basis-full flex-wrap items-center gap-x-2.5 gap-y-1 sm:flex-1 sm:basis-auto">
+                  <Link href={`/exams/${exam.slug}/practice`} className="row-main text-base font-semibold text-ink after:absolute after:inset-0 after:content-['']">
+                    {shortExamTitle(exam.title, cert.name)}
+                  </Link>
+                  <span className="text-[13px] text-mute">
                     {exam.questionCount}문항 · {exam.durationMinutes}분{accuracy !== null && <> · 평균 정답률 {accuracy}%</>}
-                  </p>
-                  {record?.practice && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-paper" aria-hidden>
-                        <div className={`h-full rounded-full ${practiceDone(record.practice) ? "bg-[#3f6b4f]" : "bg-accent"}`} style={{ width: `${Math.round((record.practice.answered / Math.max(record.practice.total, 1)) * 100)}%` }} />
-                      </div>
-                      <span className="text-xs text-ink-soft">
-                        연습 {record.practice.answered}/{record.practice.total} · 정답 {record.practice.correct}개
-                      </span>
-                    </div>
+                  </span>
+                  {record?.bestScore != null ? (
+                    <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">{Math.round(record.bestScore)}점</span>
+                  ) : record?.inProgress ? (
+                    <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">시험 푸는 중</span>
+                  ) : practiceDone(record?.practice ?? null) ? (
+                    <span className="shrink-0 rounded-full bg-[#eaf3ec] px-2 py-0.5 text-xs font-semibold text-[#3f6b4f]">연습 완료</span>
+                  ) : record?.practice ? (
+                    <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">연습 중</span>
+                  ) : (
+                    user && <span className="shrink-0 text-xs text-mute">미응시</span>
                   )}
-                  {/* 회차를 누르면 연습모드로 시작한다는 걸 ✓ 로 보여 주고, 다른 방식도 바로 고를 수 있게 둔다 */}
-                  <div className="relative z-10 mt-2.5 flex flex-wrap gap-1.5 text-[13px] font-medium">
-                    <Link href={`/exams/${exam.slug}/practice`} aria-label="연습모드(기본)" className="flex h-8 items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-3 text-accent">
-                      <Check className="size-3.5" strokeWidth={3} aria-hidden />연습모드
-                    </Link>
-                    <Link href={`/exams/${exam.slug}/take`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft active:bg-paper">시험모드</Link>
-                    <Link href={`/exams/${exam.slug}/explanation`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft active:bg-paper">해설 보기</Link>
-                  </div>
+                  {record?.practice && (
+                    <span className="flex items-center gap-1.5 text-xs text-ink-soft">
+                      <span className="h-1.5 w-12 overflow-hidden rounded-full bg-paper" aria-hidden>
+                        <span className={`block h-full rounded-full ${practiceDone(record.practice) ? "bg-[#3f6b4f]" : "bg-accent"}`} style={{ width: `${Math.round((record.practice.answered / Math.max(record.practice.total, 1)) * 100)}%` }} />
+                      </span>
+                      연습 {record.practice.answered}/{record.practice.total} · 정답 {record.practice.correct}개
+                    </span>
+                  )}
                 </div>
-                <ChevronRight className="size-5 shrink-0 text-mute/70" aria-hidden />
+                {/* 회차를 누르면 연습모드로 시작한다는 걸 ✓ 로 보여 주고, 다른 방식도 바로 고를 수 있게 둔다 */}
+                <div className="relative z-10 flex shrink-0 gap-1.5 text-[13px] font-medium">
+                  <Link href={`/exams/${exam.slug}/practice`} aria-label="연습모드(기본)" className="flex h-8 items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-3 text-accent">
+                    <Check className="size-3.5" strokeWidth={3} aria-hidden />연습모드
+                  </Link>
+                  <Link href={`/exams/${exam.slug}/take`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft hover:bg-paper active:bg-paper">시험모드</Link>
+                  <Link href={`/exams/${exam.slug}/explanation`} className="flex h-8 items-center rounded-full border border-rule px-3 text-ink-soft hover:bg-paper active:bg-paper">해설 보기</Link>
+                </div>
               </li>
             );
           })}
