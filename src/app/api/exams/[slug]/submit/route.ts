@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AttemptStoreError, getExamContext, loadAttemptResult, persistGradingResult, prepareSubmission, type DraftInput } from "@/lib/attempts";
+import { AttemptStoreError, getExamContext, loadAttemptResult, persistGradingResult, prepareSubmission, scopeContextForAttempt, type DraftInput } from "@/lib/attempts";
 import { gradeExam } from "@/lib/grading";
 import { createClient } from "@/lib/supabase/server";
 
@@ -46,9 +46,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     const existing = await loadAttemptResult(context, user.id, body.attemptId);
     if (existing) return response(existing, requestId, 200, true);
 
-    const prepared = await prepareSubmission(context, body.attemptId, user.id, body);
-    const graded = await gradeExam(context, prepared.answers);
-    const result = await persistGradingResult(context, body.attemptId, user.id, prepared, graded);
+    // 선택과목 시험은 필수과목 + 응시자가 고른 선택과목만 채점한다.
+    const scoped = await scopeContextForAttempt(context, body.attemptId, user.id);
+    const prepared = await prepareSubmission(scoped, body.attemptId, user.id, body);
+    const graded = await gradeExam(scoped, prepared.answers);
+    const result = await persistGradingResult(scoped, body.attemptId, user.id, prepared, graded);
     return response(result, requestId, 200, false);
   } catch (error) {
     if (error instanceof AttemptStoreError && error.status === 409 && retryContext) {

@@ -6,6 +6,7 @@ export const CERT_CATEGORIES = [
   { key: "history", label: "한국사", menuLabel: "한국사능력검정시험", codes: ["korean-history", "korean-history-basic"] },
   { key: "welfare", label: "사회복지·상담", codes: ["sabok1", "jiksang1", "jiksang2"] },
   { key: "yleader", label: "청소년지도사", codes: ["yleader1", "yleader2", "yleader3"] },
+  { key: "ycounsel", label: "청소년상담사", codes: ["ycounsel1", "ycounsel2", "ycounsel3"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
   { key: "realty", label: "부동산", codes: ["gongin"] },
 ] as const;
@@ -14,6 +15,7 @@ export const CERT_CATEGORIES = [
 const MENU_NAMES: Record<string, string> = {
   "korean-history": "심화", "korean-history-basic": "기본",
   yleader1: "1급", yleader2: "2급", yleader3: "3급",
+  ycounsel1: "1급", ycounsel2: "2급", ycounsel3: "3급",
 };
 
 export function menuNameOf(code: string, name: string) {

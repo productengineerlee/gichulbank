@@ -1,0 +1,3302 @@
+{
+  "1": {
+    "gyosi": 1,
+    "gyosiNumber": 1,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 1,
+    "stem": "예방적인 측면에서의 청소년상담 목표에 해당하지 않는 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "생활지도"
+      },
+      {
+        "label": 2,
+        "content": "정책참여"
+      },
+      {
+        "label": 3,
+        "content": "정신건강 증진"
+      },
+      {
+        "label": 4,
+        "content": "주호소 문제 해결"
+      },
+      {
+        "label": 5,
+        "content": "상담프로그램 개발"
+      }
+    ],
+    "answer": 4
+  },
+  "2": {
+    "gyosi": 1,
+    "gyosiNumber": 2,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 1,
+    "stem": "상담 초기단계에 이루어지는 상담구조화에 관한 내용으로 옳지 않은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "상담자와 내담자의 역할을 명료화한다."
+      },
+      {
+        "label": 2,
+        "content": "상담 진행과정에 대해 합의하는 과정이다."
+      },
+      {
+        "label": 3,
+        "content": "상담자는 비밀보장의 의미와 한계에 대한 정보를 안내한다."
+      },
+      {
+        "label": 4,
+        "content": "상담시간에 오지 못할 경우 연락하는 방법에 대해 상의한다."
+      },
+      {
+        "label": 5,
+        "content": "내담자가 상담으로부터 얻을 수 있는 이익과 성과에 대한 보장을 한다."
+      }
+    ],
+    "answer": 5
+  },
+  "3": {
+    "gyosi": 1,
+    "gyosiNumber": 3,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 1,
+    "stem": "상담 중기단계에 나타난 내담자의 저항에서 청소년상담자가 고려해야 할 내용이 아닌 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "내면의 갈등을 억압하기 위한 것인지 살펴본다."
+      },
+      {
+        "label": 2,
+        "content": "상담에 대한 수동적 거부 행동은 아닌지 점검한다."
+      },
+      {
+        "label": 3,
+        "content": "변화를 시도하는 과정에서 걱정이나 답답함이 있는지 탐색한다."
+      },
+      {
+        "label": 4,
+        "content": "자연스러운 현상으로 보고 지금-여기에서 다루기보다 종결단계로 미룬다."
+      },
+      {
+        "label": 5,
+        "content": "내담자의 작은 변화도 민감하게 지각하고, 상담에 대한 태도와 생각과 감정을 다룬다."
+      }
+    ],
+    "answer": 4
+  },
+  "4": {
+    "gyosi": 1,
+    "gyosiNumber": 4,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 1,
+    "stem": "현실치료의 WDEP 모델에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 희망(Want): 내담자가 원하는 것이 무엇인지 인식하도록 한다.\nㄴ. 행위(Doing): 과거의 행동에 초점을 맞추도록 한다.\nㄷ. 평가(Evaluation): 자신이 원하는 것을 충족하는데 현재 행동이 효과적인지를 평가하도록 한다.\nㄹ. 계획(Planning): 소망과 욕구를 충족시키는 새로운 행동의 계획을 돕는다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "5": {
+    "gyosi": 1,
+    "gyosiNumber": 5,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 1,
+    "stem": "실존주의 상담이론의 주요개념이 아닌 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "고독"
+      },
+      {
+        "label": 2,
+        "content": "자유"
+      },
+      {
+        "label": 3,
+        "content": "보상"
+      },
+      {
+        "label": 4,
+        "content": "무의미"
+      },
+      {
+        "label": 5,
+        "content": "죽음"
+      }
+    ],
+    "answer": 3
+  },
+  "6": {
+    "gyosi": 1,
+    "gyosiNumber": 6,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 2,
+    "stem": "인지치료의 상담기법과 적용의 연결로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 특별한 의미 이해하기: 우울한 내담자가 사용하는 ‘우울한’, ‘죽고 싶은’ 등의 모호한 단어의 의미를 질문한다.\nㄴ. 절대성에 도전하기: ‘친구들은 나보다 똑똑해요’와 같은 표현에 대해 질문하고 도전한다.\nㄷ. 장점과 단점 목록 만들기: 앞으로 다가올 사건에 대해 시연하도록 한다.\nㄹ. 재귀인하기: 일어날 가능성이 적은 경우, ‘가정(what-if) 기법’으로 두려움을 다룬다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄹ"
+      }
+    ],
+    "answer": 1
+  },
+  "7": {
+    "gyosi": 1,
+    "gyosiNumber": 7,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 2,
+    "stem": "지역사회를 기반으로 한 청소년상담에 관한 내용으로 옳지 않은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "위기 청소년을 돕기 위한 청소년동반자 프로그램이 있다."
+      },
+      {
+        "label": 2,
+        "content": "청소년폭력 예방을 위한 또래상담 프로그램이 있다."
+      },
+      {
+        "label": 3,
+        "content": "청소년상담 1388을 통해 모바일상담이 가능하다."
+      },
+      {
+        "label": 4,
+        "content": "시ㆍ도 청소년상담복지센터는 2025년 기준 25개의 시ㆍ도에 설치ㆍ운영하고 있다."
+      },
+      {
+        "label": 5,
+        "content": "청소년상담복지센터는「청소년복지 지원법」에 따라 설치ㆍ운영하고 있다."
+      }
+    ],
+    "answer": 4
+  },
+  "8": {
+    "gyosi": 1,
+    "gyosiNumber": 8,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 2,
+    "stem": "행동주의 상담에 관한 내용으로 옳지 않은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "내담자의 부적응 행동수정을 목표로 한다."
+      },
+      {
+        "label": 2,
+        "content": "강화와 소거 등의 원리를 사용하여 내담자의 행동을 수정한다."
+      },
+      {
+        "label": 3,
+        "content": "부적 강화는 어떤 행동의 빈도를 감소시키기 위한 것이다."
+      },
+      {
+        "label": 4,
+        "content": "부적응 행동이 습득되고 유지되는 과정을 학습이론에 근거하여 설명한다."
+      },
+      {
+        "label": 5,
+        "content": "내담자의 문제행동에 대한 분석이 이루어지면 내담자와 함께 구체적인 상담목표를 설정한다."
+      }
+    ],
+    "answer": 3
+  },
+  "9": {
+    "gyosi": 1,
+    "gyosiNumber": 9,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 2,
+    "stem": "다음 사례에서 상담자가 종결단계에 질문하고 있는 내용에 해당하는 것은?\n:::box\n○ 내담자: 처음에는 친구들과 불편해서 상담에 왔던 것 같아요.\n○ 상담자: 처음 상담에 온 어려움이 얼마나 개선되었는지 1점에서 10점까지 점수를 준다면, 몇 점을 줄 수 있나요?\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "상담성과 다루기"
+      },
+      {
+        "label": 2,
+        "content": "이별 감정 다루기"
+      },
+      {
+        "label": 3,
+        "content": "정보 제공하기"
+      },
+      {
+        "label": 4,
+        "content": "행동 계획하기"
+      },
+      {
+        "label": 5,
+        "content": "추수상담하기"
+      }
+    ],
+    "answer": 1
+  },
+  "10": {
+    "gyosi": 1,
+    "gyosiNumber": 10,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "청소년 내담자의 특성으로 옳지 않은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "호르몬의 변화로 급격한 신체적 성숙이 이루어진다."
+      },
+      {
+        "label": 2,
+        "content": "자신의 신체나 외모에 대해 사회문화적 기준을 고려한다."
+      },
+      {
+        "label": 3,
+        "content": "자아중심성이 두드러진다."
+      },
+      {
+        "label": 4,
+        "content": "친구관계에서 또래 동조성이 낮아진다."
+      },
+      {
+        "label": 5,
+        "content": "인지적 발달에 따라 형식적 조작능력이 형성된다."
+      }
+    ],
+    "answer": 4
+  },
+  "11": {
+    "gyosi": 1,
+    "gyosiNumber": 11,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "합리정서행동상담에서 ABCDE 모형을 순서대로 옳게 나열한 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "사건 - 신념체계 - 논박 - 결과 - 효과"
+      },
+      {
+        "label": 2,
+        "content": "신념체계 - 사건 - 결과 - 논박 - 효과"
+      },
+      {
+        "label": 3,
+        "content": "신념체계 - 사건 - 논박 - 효과 - 결과"
+      },
+      {
+        "label": 4,
+        "content": "사건 - 신념체계 - 결과 - 논박 - 효과"
+      },
+      {
+        "label": 5,
+        "content": "사건 - 신념체계 - 논박 - 효과 - 결과"
+      }
+    ],
+    "answer": 4
+  },
+  "12": {
+    "gyosi": 1,
+    "gyosiNumber": 12,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "아들러(A. Adler)가 제시한 생활양식에 관한 내용으로 옳은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "생활양식은 개인의 허구적 결정론을 이해하는 것을 말한다."
+      },
+      {
+        "label": 2,
+        "content": "획득형은 사회적 관심이 높아 타인과 협동할 수 있는 유형이다."
+      },
+      {
+        "label": 3,
+        "content": "생활양식은 대부분 9 ∼ 10세 정도에 형성된다."
+      },
+      {
+        "label": 4,
+        "content": "지배형은 자신의 욕구를 다른 사람에게 의존하여 충족하는 유형이다."
+      },
+      {
+        "label": 5,
+        "content": "회피형은 삶의 문제에 대해 자신감이 없어 매사에 소극적인 유형이다."
+      }
+    ],
+    "answer": 5
+  },
+  "13": {
+    "gyosi": 1,
+    "gyosiNumber": 13,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "인터넷 및 스마트폰 과의존 청소년의 개인심리적 특성이 아닌 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "높은 우울감"
+      },
+      {
+        "label": 2,
+        "content": "높은 자기통제력"
+      },
+      {
+        "label": 3,
+        "content": "높은 인정에 대한 욕구"
+      },
+      {
+        "label": 4,
+        "content": "낮은 자존감"
+      },
+      {
+        "label": 5,
+        "content": "높은 자극추구 성향"
+      }
+    ],
+    "answer": 2
+  },
+  "14": {
+    "gyosi": 1,
+    "gyosiNumber": 14,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "다음에서 설명하고 있는 정신분석 상담의 기법은?\n:::box\n○ 이 기법의 과정은 흔히 양파껍질에 비유된다.\n○ 내담자가 상담과정에서 느낀 통찰을 일상생활에 실제로 적용해서 내담자에게 변화가 일어나도록 하는 과정이다.\n○ 상담자는 변화를 위한 내담자의 노력에 대하여 적절한 강화를 해주어야 한다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "전이"
+      },
+      {
+        "label": 2,
+        "content": "저항"
+      },
+      {
+        "label": 3,
+        "content": "훈습"
+      },
+      {
+        "label": 4,
+        "content": "해석"
+      },
+      {
+        "label": 5,
+        "content": "자유연상"
+      }
+    ],
+    "answer": 3
+  },
+  "15": {
+    "gyosi": 1,
+    "gyosiNumber": 15,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 3,
+    "stem": "로저스(C. Rogers)의 ‘충분히 기능하는 사람’에 관한 특징이 아닌 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자신에 대한 신뢰"
+      },
+      {
+        "label": 2,
+        "content": "경험에 대한 개방성"
+      },
+      {
+        "label": 3,
+        "content": "창의성"
+      },
+      {
+        "label": 4,
+        "content": "사회적 가치나 규범에 따른 결정"
+      },
+      {
+        "label": 5,
+        "content": "실존적 삶에 대한 가치부여"
+      }
+    ],
+    "answer": 4
+  },
+  "16": {
+    "gyosi": 1,
+    "gyosiNumber": 16,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 4,
+    "stem": "상담이론과 기법의 연결로 옳은 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "게슈탈트 상담 - 빈 의자 기법, 과장하기"
+      },
+      {
+        "label": 2,
+        "content": "현실치료 - 직면, 뜨거운 의자"
+      },
+      {
+        "label": 3,
+        "content": "교류분석 - 과장하기, 체계적 둔감법"
+      },
+      {
+        "label": 4,
+        "content": "행동치료 - 스프에 침 뱉기, 마치 ∼인 것처럼 행동하기"
+      },
+      {
+        "label": 5,
+        "content": "개인심리학 - 타임아웃, 홍수법"
+      }
+    ],
+    "answer": 1
+  },
+  "17": {
+    "gyosi": 1,
+    "gyosiNumber": 17,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 4,
+    "stem": "다음에서 설명하고 있는 실존주의 상담 기법은?\n:::box\n○ 예기불안의 악순환에서 벗어나기 위해 사용된다.\n○ 내담자에게 문제가 되는 행동 또는 증상을 무시하도록 한다.\n○ 내담자의 자발성과 활동성을 회복시켜 주려는 의도로 사용된다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "역설적 의도"
+      },
+      {
+        "label": 2,
+        "content": "탈숙고"
+      },
+      {
+        "label": 3,
+        "content": "단추누르기"
+      },
+      {
+        "label": 4,
+        "content": "머물러 있기"
+      },
+      {
+        "label": 5,
+        "content": "각본분석"
+      }
+    ],
+    "answer": 2
+  },
+  "18": {
+    "gyosi": 1,
+    "gyosiNumber": 18,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 4,
+    "stem": "해결중심단기 상담에서 ‘메시지’ 전달의 기능이 아닌 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "교육적 기능"
+      },
+      {
+        "label": 2,
+        "content": "하향 화살표의 기능"
+      },
+      {
+        "label": 3,
+        "content": "정상화 기능"
+      },
+      {
+        "label": 4,
+        "content": "과제의 기능"
+      },
+      {
+        "label": 5,
+        "content": "새로운 의미의 기능"
+      }
+    ],
+    "answer": 2
+  },
+  "19": {
+    "gyosi": 1,
+    "gyosiNumber": 19,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 4,
+    "stem": "다음 사례에서 사용된 상담자의 상담기술은?\n:::box\n○ 내담자: 저는 엄마가 말끝마다 공부, 공부해라 해서 너무 싫어요.\n○ 상담자: 엄마가 너무 공부만 중요하다고 하시는 것 같아서 속상하구나.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자기개방"
+      },
+      {
+        "label": 2,
+        "content": "직면"
+      },
+      {
+        "label": 3,
+        "content": "반영"
+      },
+      {
+        "label": 4,
+        "content": "정보제공"
+      },
+      {
+        "label": 5,
+        "content": "긍정화"
+      }
+    ],
+    "answer": 3
+  },
+  "20": {
+    "gyosi": 1,
+    "gyosiNumber": 20,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 4,
+    "stem": "청소년상담사 윤리강령에 명시된 ‘다양성 존중’에 해당하는 것은?",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년상담사는 자신의 개인적 가치, 태도, 신념, 행위를 자각하고 내담자에게 자신의 가치를 강요하지 않는다."
+      },
+      {
+        "label": 2,
+        "content": "청소년상담사는 내담자에게 상담의 목표와 한계, 상담료 지불 방법 등을 명확히 알려야 한다."
+      },
+      {
+        "label": 3,
+        "content": "청소년상담사는 내담자의 복지를 증진하고 존엄성을 존중하는 것에 최우선 가치를 둔다."
+      },
+      {
+        "label": 4,
+        "content": "청소년상담사는 자기의 능력 및 기법의 한계를 인식하고, 전문적 기준에 위배되는 활동을 하지 않도록 한다."
+      },
+      {
+        "label": 5,
+        "content": "청소년상담사는 비밀보장의 의미와 한계에 대하여 청소년 내담자의 발달단계에 적합한 용어로 알기 쉽게 설명해 주어야 한다."
+      }
+    ],
+    "answer": 1
+  },
+  "21": {
+    "gyosi": 1,
+    "gyosiNumber": 21,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 5,
+    "stem": "다음 사례에서 청소년 내담자가 사용한 방어기제는?\n:::box\n아빠가 시험기간인데 게임만 너무 많이 한다고 혼내셨어요. 게임하고 공부하려고 했는데, 너무 속상했어요. 마침 거실에서 놀고 있는 동생이 보여서 머리를 한 대 때렸어요.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "전치(displacement)"
+      },
+      {
+        "label": 2,
+        "content": "퇴행(regression)"
+      },
+      {
+        "label": 3,
+        "content": "내사(introjection)"
+      },
+      {
+        "label": 4,
+        "content": "반동형성(reaction formation)"
+      },
+      {
+        "label": 5,
+        "content": "합리화(rationalization)"
+      }
+    ],
+    "answer": 1
+  },
+  "22": {
+    "gyosi": 1,
+    "gyosiNumber": 22,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 5,
+    "stem": "다음은 교류분석 상담의 주요개념에 관한 내용이다. ( )에 들어갈 용어로 옳은 것은?\n:::box\n( ㄱ )는 한 사람이 메시지를 보낼 때 상대방에게서 기대했던 자아상태나 기능에서 반응이 오는 것을 말한다. ( ㄴ )는 메시지를 보낸 사람이 기대했던 자아상태나 기능에서 반응이 오지 않고 다른 자아상태나 기능에서 반응할 때를 말한다. ( ㄷ )는 두 가지 종류의 메시지가 동시에 전달된다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ: 이면교류, ㄴ: 교차교류, ㄷ: 상보교류"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ: 이면교류, ㄴ: 교차교류, ㄷ: 잠재적 교류"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ: 상보교류, ㄴ: 교차교류, ㄷ: 이면교류"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ: 상보교류, ㄴ: 이면교류, ㄷ: 교차교류"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ: 상보교류, ㄴ: 잠재적 교류, ㄷ: 교차교류"
+      }
+    ],
+    "answer": 3
+  },
+  "23": {
+    "gyosi": 1,
+    "gyosiNumber": 23,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 5,
+    "stem": "청소년 매체상담에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 전화상담은 즉시성과 접근성의 이점이 있다.\nㄴ. 전화상담은 대면상담에 비해 상담지속성이 보장된다.\nㄷ. 사이버상담은 대면상담에 비해 비언어적 단서 전달의 제약을 받는다.\nㄹ. 사이버상담은 상담자가 상담프로그램 시스템 사용방법에 대한 정보제공능력을 갖추어야 한다.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 4
+  },
+  "24": {
+    "gyosi": 1,
+    "gyosiNumber": 24,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 6,
+    "stem": "다음 사례에서 상담자가 사용한 상담기술에 관한 설명으로 옳은 것은?\n:::box\n○ 내담자: 아빠가 어떤 때에는 정말 잘해 주시다가, 어떤 때에는 무섭게 대하세요. 아빠 비위를 도저히 맞출 수가 없어요.\n○ 상담자: 아빠 마음이 자주 바뀌어서 진짜 마음이 어떤 것인지 모르겠다는 것이구나.\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "특정한 주제에 관한 객관적 자료 또는 사실적 정보에 대해 설명해 주는 기술이다."
+      },
+      {
+        "label": 2,
+        "content": "내담자의 진술 중 핵심내용을 상담자의 언어로 바꾸어 되풀이해 주는 기술이다."
+      },
+      {
+        "label": 3,
+        "content": "내담자의 언어적 진술과 비언어적 행동의 상충되는 부분을 상담자의 말로 되돌려 주는 기술이다."
+      },
+      {
+        "label": 4,
+        "content": "비유나 동화 형태로 제시하여 내담자의 자기인식을 돕고 문제를 재구성하는 기술이다."
+      },
+      {
+        "label": 5,
+        "content": "내담자가 상담과정 중에 표현하는 어떤 경험이나 생각, 감정과 관련되는 상담자의 경험을 내담자에게 드러내는 기술이다."
+      }
+    ],
+    "answer": 2
+  },
+  "25": {
+    "gyosi": 1,
+    "gyosiNumber": 25,
+    "subject": "청소년 상담의 이론과 실제",
+    "elective": false,
+    "page": 6,
+    "stem": "지역사회 청소년통합지원체계(청소년안전망)의 필수연계기관으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 지방고용노동청\nㄴ. 경찰서\nㄷ. 학교밖청소년지원센터\nㄹ. 청소년복지시설\n:::",
+    "tag": "청소년 상담의 이론과 실제",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "26": {
+    "gyosi": 1,
+    "gyosiNumber": 26,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 7,
+    "stem": "상담연구방법 중 질적 연구의 특징에 해당하지 않는 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자연스러운 상황에서 인간의 행동특성을 탐구한다."
+      },
+      {
+        "label": 2,
+        "content": "참여자 관점에서 개인이 지각한 세계를 포착하려고 한다."
+      },
+      {
+        "label": 3,
+        "content": "자료의 계량화를 통한 실증 기반의 접근방식을 선호한다."
+      },
+      {
+        "label": 4,
+        "content": "상담대상과 관련된 모든 자료는 가치 있다고 간주한다."
+      },
+      {
+        "label": 5,
+        "content": "상담과정과 연구과정을 통합하여 접근하려는 경향이 있다."
+      }
+    ],
+    "answer": 3
+  },
+  "27": {
+    "gyosi": 1,
+    "gyosiNumber": 27,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 7,
+    "stem": "보편적인 법칙이나 일반적인 이론으로부터 도출된 가설을 경험적으로 검증하여 이론을 증명하고 현상을 설명ㆍ예측하는 연구방법은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "귀납법"
+      },
+      {
+        "label": 2,
+        "content": "연역법"
+      },
+      {
+        "label": 3,
+        "content": "관찰법"
+      },
+      {
+        "label": 4,
+        "content": "실험법"
+      },
+      {
+        "label": 5,
+        "content": "면접법"
+      }
+    ],
+    "answer": 2
+  },
+  "28": {
+    "gyosi": 1,
+    "gyosiNumber": 28,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 7,
+    "stem": "양적연구 논문 작성 시 ‘연구방법’ 부분에 포함해야 할 내용을 모두 고른 것은?\n:::box\nㄱ. 표본으로 추출될 표집집단에 관한 정보제시\nㄴ. 자료처리 과정 및 자료처리 활용도구 제시\nㄷ. 척도의 유형 또는 예시문항 제시\nㄹ. 연구의 의의 및 중요성 제시\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "29": {
+    "gyosi": 1,
+    "gyosiNumber": 29,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 7,
+    "stem": "통계적 가설검정 시 유의수준(α값)을 0.05에서 0.01로 설정하였을 때의 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1종 오류의 위험이 감소한다."
+      },
+      {
+        "label": 2,
+        "content": "2종 오류의 위험이 감소한다."
+      },
+      {
+        "label": 3,
+        "content": "1종 오류와 2종 오류 위험 모두 증가한다."
+      },
+      {
+        "label": 4,
+        "content": "2종 오류와 1종 오류 위험 모두 감소한다."
+      },
+      {
+        "label": 5,
+        "content": "1종 오류와 2종 오류 위험 모두 변화가 없다."
+      }
+    ],
+    "answer": 1
+  },
+  "30": {
+    "gyosi": 1,
+    "gyosiNumber": 30,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 7,
+    "stem": "양적연구에서 조작적 정의에 관한 설명으로 옳지 않은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "추상적 개념을 실증적으로 검증하기 위한 과정이다."
+      },
+      {
+        "label": 2,
+        "content": "특정 개념을 구성하는 하위요소 간 내적 일치정도를 구인하는 과정이다."
+      },
+      {
+        "label": 3,
+        "content": "동일한 개념이라도 연구자의 이론적 배경에 따라 다르게 정의될 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "개념의 어떤 속성을 조작할 것인가에 대하여 결정해야 한다."
+      },
+      {
+        "label": 5,
+        "content": "측정 가능한 형태로의 계량화가 가능하다."
+      }
+    ],
+    "answer": 2
+  },
+  "31": {
+    "gyosi": 1,
+    "gyosiNumber": 31,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 8,
+    "stem": "척도에 관한 설명으로 옳지 않은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "비율척도에는 절대 영점이 존재한다."
+      },
+      {
+        "label": 2,
+        "content": "등간척도로 측정된 점수를 토대로 표준편차 계산과 같은 통계분석이 가능하다."
+      },
+      {
+        "label": 3,
+        "content": "서열척도는 순위에 대한 정보를 포함하고 있다."
+      },
+      {
+        "label": 4,
+        "content": "하나의 특성은 하나의 척도로만 측정되어야 한다."
+      },
+      {
+        "label": 5,
+        "content": "명목척도는 상호배타적 특성을 갖는다."
+      }
+    ],
+    "answer": 4
+  },
+  "32": {
+    "gyosi": 1,
+    "gyosiNumber": 32,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 8,
+    "stem": "다음에 나타난 표본추출기법에 관한 설명으로 옳은 것은?\n:::box\n연구자 A는 OO시 거주 청소년들의 행복감을 조사하기 위하여 주민등록상 OO시에 거주하는 모든 청소년들을 표집틀로 가정하고 전원 일련번호를 부여한 후, 추출예정 표본 크기를 고려하여 표본추출간격을 정하였다. 첫 번째 구간에서 특정 순번 K를 무작위로 선택한 다음, 나머지 표본은 모든 구간에서 K번째 청소년을 추출하였다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "표집틀을 내적으로 동질적이고 외적으로 이질적인 두 개 이상의 범주로 구분한다."
+      },
+      {
+        "label": 2,
+        "content": "표집틀의 전체 요소에 고유번호를 붙인 후 난수표를 사용하여 무작위로 표본을 추출한다."
+      },
+      {
+        "label": 3,
+        "content": "표집틀의 요소들이 어떤 주기적 경향성을 띠지 않아야 한다."
+      },
+      {
+        "label": 4,
+        "content": "표집틀을 내적 및 외적으로 모두 동질적인 두 개 이상의 범주로 구분한다."
+      },
+      {
+        "label": 5,
+        "content": "표집틀을 확보하고 있지 못하고 있을 때에도 활용 가능하다."
+      }
+    ],
+    "answer": 3
+  },
+  "33": {
+    "gyosi": 1,
+    "gyosiNumber": 33,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 8,
+    "stem": "단순회귀 모형 Yᵢ = b₀ + b₁Xᵢ + εᵢ과 결정계수 R²에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "R²값은 Y에 의해 설명되는 X분산의 비율을 의미한다."
+      },
+      {
+        "label": 2,
+        "content": "εᵢ의 평균값은 1이다"
+      },
+      {
+        "label": 3,
+        "content": "최소제곱법을 통해 b₀, b₁ 값을 구한다."
+      },
+      {
+        "label": 4,
+        "content": "R²값은 0에서 양의 무한대 값을 갖는다."
+      },
+      {
+        "label": 5,
+        "content": "b₀는 X가 1일 때 Y의 값이다."
+      }
+    ],
+    "answer": 3
+  },
+  "34": {
+    "gyosi": 1,
+    "gyosiNumber": 34,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 8,
+    "stem": "다음의 연구방법과 자료분석 방법의 연결로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 담화분석 - 언어구조와 언어 사용 맥락간의 관계성 이해\nㄴ. 내용분석 - 텍스트에 대한 비계량적 분석과 주관적 해석\nㄷ. 내러티브 연구 - 개인이 경험한 시공간 맥락과의 상호작용 이해\nㄹ. 문화기술지 - 관찰 등을 통해 수집된 자료에 대한 종합적 분석\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "35": {
+    "gyosi": 1,
+    "gyosiNumber": 35,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 9,
+    "stem": "실험연구의 내적타당도에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 내적타당도를 높이기 위해 무선 할당한다.\nㄴ. 성숙효과는 내적타당도와 무관하다.\nㄷ. 일반적으로 유사실험설계는 진실험설계에 비해 내적타당도 확보가 어렵다.\nㄹ. 실험연구 중 동일 특성에 대한 측정도구의 변동은 내적타당도 저해요인이다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 4
+  },
+  "36": {
+    "gyosi": 1,
+    "gyosiNumber": 36,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 9,
+    "stem": "측정도구의 타당도에 관한 설명으로 옳지 않은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "측정과정에서 발생하는 체계적 오차와 관련이 있다."
+      },
+      {
+        "label": 2,
+        "content": "내용타당도는 준거관련타당도의 한 유형이다."
+      },
+      {
+        "label": 3,
+        "content": "측정하고자 하는 개념에 대한 명료한 정의가 필요하다."
+      },
+      {
+        "label": 4,
+        "content": "구성개념타당도에는 수렴타당도와 판별타당도가 있다."
+      },
+      {
+        "label": 5,
+        "content": "요인분석을 통해 타당도를 평가할 수 있다."
+      }
+    ],
+    "answer": 2
+  },
+  "37": {
+    "gyosi": 1,
+    "gyosiNumber": 37,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 9,
+    "stem": "크론바하 알파(Cronbach's alpha)값에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 문항수와 각 문항 측정치들 간의 상관계수들의 평균값만으로 구할 수 있다.\nㄴ. -1에서 1사이의 값을 갖는다.\nㄷ. 문항수의 증가는 크론바하 알파(Cronbach's alpha)값을 증가시키는 경향이 있다.\nㄹ. 동일 개념 측정 문항들 간의 내적일관성을 평가하는 통계적 방법이다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 4
+  },
+  "38": {
+    "gyosi": 1,
+    "gyosiNumber": 38,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 9,
+    "stem": "다음 연구에 관한 설명으로 옳은 것은?\n:::box\n연구자 A는 청소년 대상 우울감 예방교육 프로그램의 효과를 알아보기 위하여, 전국 청소년 모집단에서 무작위로 선발된 청소년 200명을 두 집단으로 다시 무작위 배치한 후 우울감 수준을 1차 측정하여 집단비교를 수행하였다. 이 후 여성가족부가 제작한 우울감 예방교육 프로그램을 한 집단에서만 수행 한 다음, 두 집단을 대상으로 동일 측정도구를 활용하여 우울감 수준을 2차 측정하고 집단 비교를 수행하였다. 처치 이외의 모든 조건은 두 집단에서 동일하였다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "단일집단 사전사후측정설계에 해당한다."
+      },
+      {
+        "label": 2,
+        "content": "사후측정통제집단설계에 해당한다."
+      },
+      {
+        "label": 3,
+        "content": "우울감 예방교육은 종속변수이다."
+      },
+      {
+        "label": 4,
+        "content": "두 집단 무작위배치를 통해 내적타당도를 향상시켰다."
+      },
+      {
+        "label": 5,
+        "content": "솔로몬 4집단 설계에 해당한다."
+      }
+    ],
+    "answer": 4
+  },
+  "39": {
+    "gyosi": 1,
+    "gyosiNumber": 39,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 10,
+    "stem": "다음은 청소년의 우울감 수준에 영향을 미치는 요인들에 대한 가상의 다중회귀분석 결과를 요약한 것이다. 이에 관한 설명으로 옳지 않은 것은?\n| 모형 | 제곱합 | 자유도 | 평균 제곱 | F | 유의확률 |\n|---|:---:|:---:|:---:|:---:|:---:|\n| 회귀 모형 | 300 | ( A ) | ( B ) | ( C ) | .000 |\n| 잔차 | 5000 | 500 | 10 | | |\n| 합계 | 5300 | 503 | | | |\n\n| 모형 | 비표준화계수 B | 비표준화계수 표준 오차 오류 | 표준화계수 베타 | t | 유의확률 |\n|---|:---:|:---:|:---:|:---:|:---:|\n| 학업성적 | 10 | 2 | .300 | 5 | .000 |\n| 교우관계 | 20 | 4 | .172 | 5 | .000 |\n| 부모와의 관계 | 10 | 20 | .297 | .5 | .12 |",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "‘모든 독립변수의 회귀계수는 0이다.’가 귀무가설이다."
+      },
+      {
+        "label": 2,
+        "content": "( A )값은 독립변수의 개수이다."
+      },
+      {
+        "label": 3,
+        "content": "( B )값은 100이다."
+      },
+      {
+        "label": 4,
+        "content": "( C )값은 10이다."
+      },
+      {
+        "label": 5,
+        "content": "유의수준 .05에서 모든 독립변수들이 종속변수에 유의미한 영향을 미치고 있다."
+      }
+    ],
+    "answer": 5
+  },
+  "40": {
+    "gyosi": 1,
+    "gyosiNumber": 40,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 10,
+    "stem": "통계적 가설검정에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1종 오류의 허용범위는 유의수준이다."
+      },
+      {
+        "label": 2,
+        "content": "2종 오류의 크기는 통계적 검정력과는 무관하다."
+      },
+      {
+        "label": 3,
+        "content": "1종 오류 확률은 영가설이 거짓인데도 영가설을 채택하는 확률이다."
+      },
+      {
+        "label": 4,
+        "content": "2종 오류는 영가설이 참임에도 불구하고 이를 기각하는 오류이다."
+      },
+      {
+        "label": 5,
+        "content": "영가설이 거짓일 때 이를 기각함으로써 틀린 결정을 내릴 가능성의 정도는 통계적 검정력이다."
+      }
+    ],
+    "answer": 1
+  },
+  "41": {
+    "gyosi": 1,
+    "gyosiNumber": 41,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 10,
+    "stem": "유사실험설계(quasi - experimental design)에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "실험집단과 통제집단의 실험전 상태가 동일하다."
+      },
+      {
+        "label": 2,
+        "content": "진실험설계와 유사한 수준의 외생변수통제 효과를 갖는다."
+      },
+      {
+        "label": 3,
+        "content": "단일집단시계열실험설계는 유사실험설계에 해당한다."
+      },
+      {
+        "label": 4,
+        "content": "피험자를 무선배치한다."
+      },
+      {
+        "label": 5,
+        "content": "진실험설계에 비해 내적타당도 확보가 용이하다."
+      }
+    ],
+    "answer": 3
+  },
+  "42": {
+    "gyosi": 1,
+    "gyosiNumber": 42,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 11,
+    "stem": "상담연구에서 단일사례연구설계(single-case research design)에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ABAB설계(reversal design)는 단일사례연구설계에 해당한다."
+      },
+      {
+        "label": 2,
+        "content": "임상적 유의미성 보다는 통계적 검증을 중시한다."
+      },
+      {
+        "label": 3,
+        "content": "연구 진행과정에서 연구설계나 연구절차의 유연한 수정이 어렵다."
+      },
+      {
+        "label": 4,
+        "content": "연구결과의 일반화 수준이 높다."
+      },
+      {
+        "label": 5,
+        "content": "통제집단의 변화를 통해 처치효과를 추정한다."
+      }
+    ],
+    "answer": 1
+  },
+  "43": {
+    "gyosi": 1,
+    "gyosiNumber": 43,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 11,
+    "stem": "모의상담연구에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "상담과정 단순화가 어려우며 결과적으로 연구결과의 해석이 난해해진다."
+      },
+      {
+        "label": 2,
+        "content": "실험과정에서 윤리적 문제가 필연적으로 발생한다."
+      },
+      {
+        "label": 3,
+        "content": "독립변수의 수준에 대한 조작이 불가능하다."
+      },
+      {
+        "label": 4,
+        "content": "변수의 조작적 정의를 구체화 할 수 없다는 것이 단점이다."
+      },
+      {
+        "label": 5,
+        "content": "대리 내담자의 활용을 통해 재정적 부담을 완화할 수 있다."
+      }
+    ],
+    "answer": 5
+  },
+  "44": {
+    "gyosi": 1,
+    "gyosiNumber": 44,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 11,
+    "stem": "변수 X와 Y간 공분산과 피어슨(Pearson) 적률상관계수에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. Y의 분산이 0이면 X와 Y간 공분산은 항상 0이다.\nㄴ. X와 Y 간의 피어슨 적률상관계수가 0.4이면, X는 Y의 분산 중 16%를 설명할 수 있다.\nㄷ. 각 변수에 양의 상수를 곱할 경우, 피어슨 적률상관계수는 커지게 된다.\nㄹ. 피어슨 적률상관계수의 범위는 음의 무한대에서 양의 무한대이다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 1
+  },
+  "45": {
+    "gyosi": 1,
+    "gyosiNumber": 45,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 11,
+    "stem": "상관관계 분석에서 상관계수 r = √[ Σ(Ŷᵢ − Ȳ)² / Σ(Yᵢ − Ȳ)² ] 로 정의할 때의 설명으로 옳지 않은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "하나의 변수가 다른 변수와의 관계에서 어느 정도 관련성이 있는지 알아 보기위해 사용된다."
+      },
+      {
+        "label": 2,
+        "content": "상관계수를 제곱한 값은 총 변량 중 두 변수의 연합된 변량의 비율 정도를 의미한다."
+      },
+      {
+        "label": 3,
+        "content": "상관계수 값의 범위는 -1≤r≤1이다."
+      },
+      {
+        "label": 4,
+        "content": "변수 간 상관은 그 값이 -1에 가까울수록 낮아지고, 1에 가까울수록 높아지는 경향이 있다."
+      },
+      {
+        "label": 5,
+        "content": "주로 등간 및 비율척도로 구성된 변수 간의 상관분석을 위해 사용된다."
+      }
+    ],
+    "answer": 4
+  },
+  "46": {
+    "gyosi": 1,
+    "gyosiNumber": 46,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 12,
+    "stem": "현상학적 접근방식에 관한 설명으로 옳지 않은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "훗설(E. Husserl)의 철학적 전통에 기반하고 있다."
+      },
+      {
+        "label": 2,
+        "content": "대상 자체를 있는 그대로 이해하는 방식이다."
+      },
+      {
+        "label": 3,
+        "content": "대상에 대한 일체의 선입견을 배제하기 위해 노력한다."
+      },
+      {
+        "label": 4,
+        "content": "괄호치기를 통해 획득된 간주관적 신념은 사물의 본질을 이해하는데 도움이 된다."
+      },
+      {
+        "label": 5,
+        "content": "현상학적 환원을 통해 사물에 대한 선험적 판단을 중지할 수 있다."
+      }
+    ],
+    "answer": 4
+  },
+  "47": {
+    "gyosi": 1,
+    "gyosiNumber": 47,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 12,
+    "stem": "근거이론에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 상징적 상호작용론에 근거를 두고 있다.\nㄴ. 선택코딩은 생성된 범주들을 하위범주와 연결시키는 과정이다.\nㄷ. 개방코딩은 현상의 개념을 밝히고 그 속성을 범주화하는 과정이다.\nㄹ. 지속적인 비교방법에 근거한 체계적 분석과정을 통해 이론을 구성한다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 4
+  },
+  "48": {
+    "gyosi": 1,
+    "gyosiNumber": 48,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 12,
+    "stem": "합의적 질적연구(CQR)에서 연구 참여자의 단어를 명확ㆍ간결하게 정리ㆍ편집하고 비언어적 단서를 발화내용 중심으로 추출하는 분석단계는?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "영역코딩"
+      },
+      {
+        "label": 2,
+        "content": "중심개념코딩"
+      },
+      {
+        "label": 3,
+        "content": "주변범주코딩"
+      },
+      {
+        "label": 4,
+        "content": "교차분석"
+      },
+      {
+        "label": 5,
+        "content": "감사"
+      }
+    ],
+    "answer": 2
+  },
+  "49": {
+    "gyosi": 1,
+    "gyosiNumber": 49,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 12,
+    "stem": "인간 대상 실험연구윤리를 다룬 벨몬트 보고서(The Belmont Report)에서 연구자가 고려해야 할 ‘정의의 원칙’에 관한 설명으로 옳은 것은?",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "연구 참여자의 의견, 생각과 선택을 듣고 이를 존중한다."
+      },
+      {
+        "label": 2,
+        "content": "연구 참여자에게 참여 동의를 구할 때 연구 내용에 대해 확실히 이해하고 있는지 확인한다."
+      },
+      {
+        "label": 3,
+        "content": "연구 참여자가 얻을 수 있는 이익과 감내해야 할 위험이 공정한지 여부를 확인한다."
+      },
+      {
+        "label": 4,
+        "content": "연구 참여자의 위험은 최소화하고 이익은 최대화하는 방향으로 연구계획을 수립한다."
+      },
+      {
+        "label": 5,
+        "content": "연구 수행 시 연구 참여자에 대한 위험을 충분히 관리할 수 있는지를 확인한다."
+      }
+    ],
+    "answer": 3
+  },
+  "50": {
+    "gyosi": 1,
+    "gyosiNumber": 50,
+    "subject": "상담연구방법론의 기초",
+    "elective": false,
+    "page": 12,
+    "stem": "다음에 해당하는 상담 연구윤리의 기본원칙은?\n:::box\n연구 참여자는 연구에 참여할지 않을지에 관해 스스로 결정할 수 있으며, 연구자는 연구 내용 및 목적 등과 관련된 정보를 연구 참여 동의서 상에 고지해야 한다.\n:::",
+    "tag": "상담연구방법론의 기초",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자율성의 원칙"
+      },
+      {
+        "label": 2,
+        "content": "강압금지의 원칙"
+      },
+      {
+        "label": 3,
+        "content": "선행의 원칙"
+      },
+      {
+        "label": 4,
+        "content": "무해성의 원칙"
+      },
+      {
+        "label": 5,
+        "content": "은닉금지의 원칙"
+      }
+    ],
+    "answer": 1
+  },
+  "51": {
+    "gyosi": 1,
+    "gyosiNumber": 51,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 13,
+    "stem": "다음 ( )에 들어갈 학자를 바르게 나열한 것은?\n:::box\n○ ( ㄱ )은 지능의 구조를 계층적으로 파악한 3계층 모델(three-stratum theory)을 발달시켰다.\n○ ( ㄴ )은(는) 지능의 구성요소를 각각의 독특한 정신능력으로 정의하고, 일곱 가지 기초정신 능력을 제안하였다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ: 캐롤(J. Carroll), ㄴ: 서스톤(L. Thurstone)"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ: 갈톤(F. Galton), ㄴ: 가드너(H. Gardner)"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ: 카텔(R. Cattell), ㄴ: 서스톤(L. Thurstone)"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ: 캐롤(J. Carroll), ㄴ: 가드너(H. Gardner)"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ: 갈톤(F. Galton), ㄴ: 카텔(R. Cattell)"
+      }
+    ],
+    "answer": 1
+  },
+  "52": {
+    "gyosi": 1,
+    "gyosiNumber": 52,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 13,
+    "stem": "심리검사에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 심리적 특성의 개인차를 파악할 수 있다.\nㄴ. 인간의 내적인 속성을 수량화할 수 있다.\nㄷ. 검사자는 표준화된 절차를 지키는 것이 원칙이다.\nㄹ. 검사자의 기대가 수검자의 반응에 영향을 미칠 수 있다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "53": {
+    "gyosi": 1,
+    "gyosiNumber": 53,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 13,
+    "stem": "심리검사 개발에 관한 설명으로 옳은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "BGT는 지적장애 진단을 위해 개발되었다."
+      },
+      {
+        "label": 2,
+        "content": "BNT는 치매지수를 산출하고자 개발되었다."
+      },
+      {
+        "label": 3,
+        "content": "웩슬러(Wechsler) 지능검사는 최초로 정신연령 개념을 도입하였다."
+      },
+      {
+        "label": 4,
+        "content": "PAI는 검사문항의 개념적 구조를 통계적으로 평가하여 개발되었다."
+      },
+      {
+        "label": 5,
+        "content": "로샤(Rorschach) 검사는 정신역동을 평가하기 위해 개발되었다."
+      }
+    ],
+    "answer": 4
+  },
+  "54": {
+    "gyosi": 1,
+    "gyosiNumber": 54,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 13,
+    "stem": "심리검사 실시에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 우울 평가를 위해 BDI를 실시한다.\nㄴ. 성격특성 평가를 위해 NEO-PI-R을 실시한다.\nㄷ. 학습장애 평가를 위해 SCT를 실시한다.\nㄹ. 지능평가를 위해 MBTI를 실시한다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 1
+  },
+  "55": {
+    "gyosi": 1,
+    "gyosiNumber": 55,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 14,
+    "stem": "심리평가를 위한 면담에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "심리평가의 사유를 확인하는 과정이 포함된다."
+      },
+      {
+        "label": 2,
+        "content": "검사자료의 통합에 유용한 정보를 수집하게 해준다."
+      },
+      {
+        "label": 3,
+        "content": "피면담자와 면담자의 관계형성이 정보 수집에 영향을 미친다."
+      },
+      {
+        "label": 4,
+        "content": "정신상태 검사는 정신상태 관찰을 조직화하고자 고안된 면담 과정이다."
+      },
+      {
+        "label": 5,
+        "content": "이야기식(narrative) 기록은 면담내용을 코딩하는 방법 중 하나이다."
+      }
+    ],
+    "answer": 5
+  },
+  "56": {
+    "gyosi": 1,
+    "gyosiNumber": 56,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 14,
+    "stem": "구조화된 면담과 비교하여 비구조화된 면담의 특징으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "면담자간 일치도가 낮다."
+      },
+      {
+        "label": 2,
+        "content": "면담자의 주관이 개입될 여지가 크다."
+      },
+      {
+        "label": 3,
+        "content": "일관적이고 체계적인 정보를 수집하기 용이하다."
+      },
+      {
+        "label": 4,
+        "content": "면담자마다 질문하는 순서나 내용이 달라질 수 있다."
+      },
+      {
+        "label": 5,
+        "content": "유용한 자료를 얻기 위해 면담자의 숙련된 전문성이 필요하다."
+      }
+    ],
+    "answer": 3
+  },
+  "57": {
+    "gyosi": 1,
+    "gyosiNumber": 57,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 14,
+    "stem": "다음에 해당하는 측정방식은?\n:::box\n상담자가 사회불안을 겪고 있는 청소년들을 대상으로 집단상담을 진행하였다. 이후 이들은 자신이 불안과 관련된 행동을 얼마나 자주 하는지 5점 척도로 응답하였다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "산출법"
+      },
+      {
+        "label": 2,
+        "content": "평정기록"
+      },
+      {
+        "label": 3,
+        "content": "사건기록"
+      },
+      {
+        "label": 4,
+        "content": "생각목록"
+      },
+      {
+        "label": 5,
+        "content": "구조화된 면담"
+      }
+    ],
+    "answer": 2
+  },
+  "58": {
+    "gyosi": 1,
+    "gyosiNumber": 58,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 14,
+    "stem": "심리측정의 오차에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "검사제작 과정에서 검사도구로 인한 오차를 최소화하여야 한다."
+      },
+      {
+        "label": 2,
+        "content": "심리측정은 직접적 측정이므로 오차를 발생시킨다."
+      },
+      {
+        "label": 3,
+        "content": "검사의 실시과정을 표준화함으로써 오차를 감소시킬 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "수검자에 기인하는 오차는 그 원인을 통제하기 어렵다."
+      },
+      {
+        "label": 5,
+        "content": "관찰자나 평정자의 편견으로 오차가 발생할 수 있다."
+      }
+    ],
+    "answer": 2
+  },
+  "59": {
+    "gyosi": 1,
+    "gyosiNumber": 59,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 14,
+    "stem": "심리평가와 관련된 비밀 보장 윤리의 예외 사항을 모두 고른 것은?\n:::box\nㄱ. 법적 강제에 의해 심리평가가 실시됨\nㄴ. 수검자가 타인을 해칠 위험이 확인됨\nㄷ. 아동 수검자가 학대받고 있다고 의심됨\nㄹ. 심리평가로 얻은 정보의 제공이 법적으로 요청됨\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "60": {
+    "gyosi": 1,
+    "gyosiNumber": 60,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "심리검사A와 심리검사B의 표준편차가 동일하고 검사-재검사 신뢰도는 A가 0.7, B가 0.9 일 때, 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "측정의 표준오차 값은 B에서 더 작다."
+      },
+      {
+        "label": 2,
+        "content": "검사점수에 오차가 개입될 가능성은 A에서 더 높다."
+      },
+      {
+        "label": 3,
+        "content": "무선오차에 의해서 발생한 최대 오차점수는 B에서 더 작다."
+      },
+      {
+        "label": 4,
+        "content": "검사를 받은 사람들의 검사점수의 분산 중 무선오차에 의한 분산은 A에서 더 크다."
+      },
+      {
+        "label": 5,
+        "content": "검사를 반복하여 받을 때 68%의 확률로 진점수가 놓이는 구간의 범위는 A에서 더 넓다."
+      }
+    ],
+    "answer": 3
+  },
+  "61": {
+    "gyosi": 1,
+    "gyosiNumber": 61,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "다음 ( )에 공통으로 들어갈 말은?\n:::box\n한 개인의 검사 점수를 해석하기 위해, 이를 ( )집단이라 불리는 모집단을 대표하는 집단의 검사 점수들과 비교하는 상대평가적 채점 방법을 ( )참조 방식이라 한다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "규준"
+      },
+      {
+        "label": 2,
+        "content": "준거"
+      },
+      {
+        "label": 3,
+        "content": "근거"
+      },
+      {
+        "label": 4,
+        "content": "정규"
+      },
+      {
+        "label": 5,
+        "content": "표준"
+      }
+    ],
+    "answer": 1
+  },
+  "62": {
+    "gyosi": 1,
+    "gyosiNumber": 62,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "다음은 타당도에 관한 설명이다. ( )에 들어갈 내용으로 옳은 것은?\n:::box\n심리검사A의 타당도를 알아보기 위하여, A가 측정하려는 개념에 익숙한 전문가들을 대상으로 정보와 의견을 수집하여 ( ㄱ ) 타당도를, 측정하려는 개념을 측정하던 기존 심리검사와 A의 상관을 구하여 ( ㄴ ) 타당도를 산출하였다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ: 공인, ㄴ: 내용"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ: 안면, ㄴ: 공인"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ: 안면, ㄴ: 수렴"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ: 내용, ㄴ: 수렴"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ: 내용, ㄴ: 안면"
+      }
+    ],
+    "answer": 4
+  },
+  "63": {
+    "gyosi": 1,
+    "gyosiNumber": 63,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "Z 점수가 +2일 때 이에 해당하는 T 점수는?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "30"
+      },
+      {
+        "label": 2,
+        "content": "50"
+      },
+      {
+        "label": 3,
+        "content": "70"
+      },
+      {
+        "label": 4,
+        "content": "100"
+      },
+      {
+        "label": 5,
+        "content": "130"
+      }
+    ],
+    "answer": 3
+  },
+  "64": {
+    "gyosi": 1,
+    "gyosiNumber": 64,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "K-WAIS-IV의 소검사에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "순서화는 작업기억 지표의 보충 소검사이다."
+      },
+      {
+        "label": 2,
+        "content": "기호쓰기는 처리속도 지표의 핵심 소검사이다."
+      },
+      {
+        "label": 3,
+        "content": "이해는 언어이해 지표의 보충 소검사이다."
+      },
+      {
+        "label": 4,
+        "content": "퍼즐은 작업기억 지표의 핵심 소검사이다."
+      },
+      {
+        "label": 5,
+        "content": "무게비교는 지각추론 지표의 보충 소검사이다."
+      }
+    ],
+    "answer": 4
+  },
+  "65": {
+    "gyosi": 1,
+    "gyosiNumber": 65,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 15,
+    "stem": "K-WISC-V에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "16개의 소검사로 구성되어 있다."
+      },
+      {
+        "label": 2,
+        "content": "5개의 기본지표와 5개의 추가지표를 산출한다."
+      },
+      {
+        "label": 3,
+        "content": "시공간 기본지표 산출에 행렬추리 점수가 반영된다."
+      },
+      {
+        "label": 4,
+        "content": "단어추리 소검사는 5판에서 삭제되었다."
+      },
+      {
+        "label": 5,
+        "content": "K-WISC-IV에 없던 새로운 소검사가 3개 추가되었다."
+      }
+    ],
+    "answer": 3
+  },
+  "66": {
+    "gyosi": 1,
+    "gyosiNumber": 66,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 16,
+    "stem": "지능지수(IQ)에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 스탠포드-비네(Stanford-Binet) 검사는 비율IQ를 사용한다.\nㄴ. 웩슬러(Wechsler) 지능검사는 편차IQ를 사용한다.\nㄷ. 치료적 혹은 교육적 개입방안에 대한 정보를 제공해준다.\nㄹ. 지능검사 제작 후 시간이 지남에 따라 산출되는 IQ가 장기적이며 점진적으로 상승하는 현상을 플린(Flynn)효과라 한다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "67": {
+    "gyosi": 1,
+    "gyosiNumber": 67,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 16,
+    "stem": "MMPI-2의 척도들 중 증상이나 진단과 독립적으로, 수검자가 스스로 인식하고 직접적으로 호소하는 문제나 어려움들을 측정하고자 개발된 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "보충 척도"
+      },
+      {
+        "label": 2,
+        "content": "내용 척도"
+      },
+      {
+        "label": 3,
+        "content": "타당도 척도"
+      },
+      {
+        "label": 4,
+        "content": "재구성 임상척도"
+      },
+      {
+        "label": 5,
+        "content": "성격병리 5요인 척도"
+      }
+    ],
+    "answer": 2
+  },
+  "68": {
+    "gyosi": 1,
+    "gyosiNumber": 68,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 16,
+    "stem": "MMPI-2의 코드 유형 해석에 관한 설명으로 옳은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1-3: 죄책감에 사로잡혀 있고, 일반적으로 두려움이 많다."
+      },
+      {
+        "label": 2,
+        "content": "2-7: 미성숙하고, 자기중심적이며, 대인관계가 피상적이다."
+      },
+      {
+        "label": 3,
+        "content": "3-8: 행동화와 이에 대한 죄책감 및 후회를 주기적으로 반복한다."
+      },
+      {
+        "label": 4,
+        "content": "4-6: 충동통제가 어렵고, 비난에 예민하며, 만성적으로 적대적이다."
+      },
+      {
+        "label": 5,
+        "content": "8-9: 무책임하고 충동적이며 알코올 중독이나 법적 문제가 일반적이다."
+      }
+    ],
+    "answer": 4
+  },
+  "69": {
+    "gyosi": 1,
+    "gyosiNumber": 69,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 16,
+    "stem": "세로토닌 방출이 결정적 역할을 한다고 클로닝거(C. Cloninger)가 제안한 기질차원을 측정하는 TCI의 척도는?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "연대감(C)"
+      },
+      {
+        "label": 2,
+        "content": "인내력(P)"
+      },
+      {
+        "label": 3,
+        "content": "자극추구(NS)"
+      },
+      {
+        "label": 4,
+        "content": "위험회피(HA)"
+      },
+      {
+        "label": 5,
+        "content": "사회적 민감성(RD)"
+      }
+    ],
+    "answer": 4
+  },
+  "70": {
+    "gyosi": 1,
+    "gyosiNumber": 70,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 16,
+    "stem": "다음 사례에서 P씨의 특징을 반영하는 심리검사 결과로 적절한 것을 모두 고른 것은?\n:::box\n사례: P씨는 자유분방하고 감수성이 풍부하지만, 충동적이고 인간관계에서 갈등이 잦았고, 친밀한 관계를 오래 유지하지 못한다. 다른 이들을 의심하고 불안을 경험하면서도 타인에게 많은 것을 요구하고, 양가감정을 경험한다. 타인에 대한 이상화와 평가절하를 오가며 자아정체감이 불안정한데, 최근 동료들이 자신을 공격한다고 생각하고 자살을 반복적으로 시도하였다.\nㄱ. TCI의 자극추구(NS)와 위험회피(HA) 척도의 점수가 3분 분할점에서 모두 '높음 (High)'에 해당한다.\nㄴ. PAI의 경계선적 특징(BOR) 척도의 T 점수가 70 이상이다.\nㄷ. 로샤(Rorschach) 검사의 대처손상지표(CDI)에서 8개 이상 해당된다.\n:::",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ"
+      }
+    ],
+    "answer": 2
+  },
+  "71": {
+    "gyosi": 1,
+    "gyosiNumber": 71,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 17,
+    "stem": "PAI의 치료고려 척도에 해당하지 않는 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "알코올 문제(ALC)"
+      },
+      {
+        "label": 2,
+        "content": "공격성(AGG)"
+      },
+      {
+        "label": 3,
+        "content": "자살 관념(SUI)"
+      },
+      {
+        "label": 4,
+        "content": "스트레스(STR)"
+      },
+      {
+        "label": 5,
+        "content": "비지지(NON)"
+      }
+    ],
+    "answer": 1
+  },
+  "72": {
+    "gyosi": 1,
+    "gyosiNumber": 72,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 17,
+    "stem": "TAT에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "머레이(H. Murray) 방식으로 실시하는 경우 두 번의 회기로 나누어 시행한다."
+      },
+      {
+        "label": 2,
+        "content": "수검자의 연령과 성별에 따라 도판을 선정해야 한다."
+      },
+      {
+        "label": 3,
+        "content": "수검자의 이야기 속에 의식 및 무의식적 갈등이 표출된다고 가정한다."
+      },
+      {
+        "label": 4,
+        "content": "욕구-압력 분석법의 첫 단계는 수검자가 지각하는 문제를 찾는 것이다."
+      },
+      {
+        "label": 5,
+        "content": "통각은 객관적 자극과 주관적 경험의 상호작용으로 만들어진다고 가정한다."
+      }
+    ],
+    "answer": 4
+  },
+  "73": {
+    "gyosi": 1,
+    "gyosiNumber": 73,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 17,
+    "stem": "객관적 검사와 비교하여 투사적 검사의 장점으로 옳은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "검사 실시와 해석이 간편하다."
+      },
+      {
+        "label": 2,
+        "content": "검사결과가 채점자간 동일하다."
+      },
+      {
+        "label": 3,
+        "content": "집단검사에 효과적이므로 경제적이다."
+      },
+      {
+        "label": 4,
+        "content": "신뢰도와 타당도를 객관적으로 검증하기 용이하다."
+      },
+      {
+        "label": 5,
+        "content": "검사 자극이 모호하여 수검자의 내적 상태가 투사되기 용이하다."
+      }
+    ],
+    "answer": 5
+  },
+  "74": {
+    "gyosi": 1,
+    "gyosiNumber": 74,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 17,
+    "stem": "로샤(Rorschach) 검사에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "엑스너(J. Exner)는 종합체계 방식을 개발하였다."
+      },
+      {
+        "label": 2,
+        "content": "반응영역 기호 S는 단독으로 채점하지 않는다."
+      },
+      {
+        "label": 3,
+        "content": "수검자가 자신의 문제를 축소하거나 과장하기 용이하다."
+      },
+      {
+        "label": 4,
+        "content": "질문단계에서 반응의 영역, 결정인 및 내용을 확인하는 데 초점을 둔다."
+      },
+      {
+        "label": 5,
+        "content": "수검자가 한 말을 그대로 기록하여야 한다."
+      }
+    ],
+    "answer": 3
+  },
+  "75": {
+    "gyosi": 1,
+    "gyosiNumber": 75,
+    "subject": "심리측정 평가의 활용",
+    "elective": false,
+    "page": 17,
+    "stem": "HTP 검사에 관한 설명으로 옳지 않은 것은?",
+    "tag": "심리측정 평가의 활용",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "HTP 검사에서는 수검자가 4장의 그림을 그린다."
+      },
+      {
+        "label": 2,
+        "content": "각 그림마다 그릴 수 있는 제한시간이 정해져 있다."
+      },
+      {
+        "label": 3,
+        "content": "필압은 수검자의 에너지 수준을 반영한다."
+      },
+      {
+        "label": 4,
+        "content": "수검자는 지우개로 그림을 수정할 수 있다."
+      },
+      {
+        "label": 5,
+        "content": "HTP 검사는 DAP 검사에 House(집)와 Tree(나무)가 부가되어 탄생하게 되었다."
+      }
+    ],
+    "answer": 2
+  },
+  "76": {
+    "gyosi": 1,
+    "gyosiNumber": 76,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 18,
+    "stem": "이상행동에 관한 생물학적 이론의 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "이상행동은 사고, 정서, 행동의 핵심인 인지과정에 의해 유발된다."
+      },
+      {
+        "label": 2,
+        "content": "내담자가 자신의 무의식적 갈등을 통찰하고 통찰내용을 실천하게 하는 훈습의 과정으로 구성된다."
+      },
+      {
+        "label": 3,
+        "content": "정신장애를 유발하는 부적응적 인지도식에 초점을 맞추고 있다."
+      },
+      {
+        "label": 4,
+        "content": "이상행동을 제거시키는 방법으로 소거, 처벌, 체계적 둔감법이 있다."
+      },
+      {
+        "label": 5,
+        "content": "이상행동을 유전적 요인과 뇌의 구조적 결함 등으로 인한 질병으로 본다."
+      }
+    ],
+    "answer": 5
+  },
+  "77": {
+    "gyosi": 1,
+    "gyosiNumber": 77,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 18,
+    "stem": "이상행동의 분류와 평가의 장점에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "예후와 치료의 효과성을 예측하는데 도움이 된다."
+      },
+      {
+        "label": 2,
+        "content": "심리장애의 유사성과 차이점을 구별하는데 도움을 준다."
+      },
+      {
+        "label": 3,
+        "content": "치료자나 환자의 자기충족적 예언 결과가 발생할 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "정신건강 전문가 사이에 효과적인 의사소통을 가능하게 한다."
+      },
+      {
+        "label": 5,
+        "content": "정신장애에 대한 과학적 연구와 이론개발을 위한 기초를 제공한다."
+      }
+    ],
+    "answer": 3
+  },
+  "78": {
+    "gyosi": 1,
+    "gyosiNumber": 78,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 18,
+    "stem": "DSM-5의 신경발달장애에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 특정학습장애와 선택적 함구증은 신경발달장애의 하위 유형이다.\nㄴ. 사회적 의사소통장애는 DSM-5에서 처음으로 추가되었다.\nㄷ. 주의력결핍 과잉행동장애는 사회적 상호작용 결함이 지속적으로 나타난다.\nㄹ. 틱장애는 갑작스럽게 나타나고 반복적이고 비율동적인 운동 또는 음성 형태로 나타난다.\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 2
+  },
+  "79": {
+    "gyosi": 1,
+    "gyosiNumber": 79,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 18,
+    "stem": "DSM-5의 우울장애에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 주요우울장애의 증상 가운데 적어도 하나는 우울한 기분이거나 흥미나 즐거움의 상실이어야 한다.\nㄴ. 파괴적 기분조절부전장애는 만성적이면서 지속적으로 과민한 특징을 보인다.\nㄷ. 월경전불쾌감장애의 필수 증상은 불안정한 기분, 과민함, 불쾌감, 불안이다.\nㄹ. 지속성 우울장애는 6개월 동안 우울한 기분이 없는 날보다 있는 날이 더 많으며 우울감이 지속되는 장애이다.\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 2
+  },
+  "80": {
+    "gyosi": 1,
+    "gyosiNumber": 80,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 19,
+    "stem": "DSM-5의 조현병 진단기준에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 망상\nㄴ. 환각\nㄷ. 공격성\nㄹ. 불안증상\nㅁ. 와해된 언어\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㅁ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄹ, ㅁ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄴ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 1
+  },
+  "81": {
+    "gyosi": 1,
+    "gyosiNumber": 81,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 19,
+    "stem": "DSM-5의 불안장애에 관한 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "불안장애의 하위유형은 10가지이다."
+      },
+      {
+        "label": 2,
+        "content": "분리불안장애는 공황발작을 반복적으로 경험하는 경우를 말한다."
+      },
+      {
+        "label": 3,
+        "content": "공황장애의 주요 특징은 다양한 사건이나 활동에 대해서 과도하게 불안해하고 걱정하는 것이다."
+      },
+      {
+        "label": 4,
+        "content": "사회불안장애는 다른 사람들과 상호작용하는 사회적 상황을 두려워하여 회피하는 경우를 말한다."
+      },
+      {
+        "label": 5,
+        "content": "범불안장애의 임상적 특징은 공포와 불안이 특정 상황과 대상에만 국한된다는 것이다."
+      }
+    ],
+    "answer": 4
+  },
+  "82": {
+    "gyosi": 1,
+    "gyosiNumber": 82,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 19,
+    "stem": "DSM-5의 양극성 관련 장애에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "제Ⅰ형 양극성장애로 진단하기 위해서는 조증 삽화 진단기준이 충족되어야 한다."
+      },
+      {
+        "label": 2,
+        "content": "제Ⅱ형 양극성장애는 과거 또는 현재의 조증 삽화와 경조증 삽화의 진단기준을 동시에 만족해야 한다."
+      },
+      {
+        "label": 3,
+        "content": "순환성장애는 경미한 형태의 조증 증상과 우울 증상이 2년 이상 번갈아 나타나는 만성적인 기분장애이다."
+      },
+      {
+        "label": 4,
+        "content": "우울장애와 다른 범주로 분류되어 있다."
+      },
+      {
+        "label": 5,
+        "content": "하위 유형으로 제Ⅰ형 양극성 장애, 제Ⅱ형 양극성 장애, 순환성장애가 있다."
+      }
+    ],
+    "answer": 2
+  },
+  "83": {
+    "gyosi": 1,
+    "gyosiNumber": 83,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 19,
+    "stem": "DSM-5에서 제시된 공황장애 증상으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "발한"
+      },
+      {
+        "label": 2,
+        "content": "심계 항진"
+      },
+      {
+        "label": 3,
+        "content": "불면증"
+      },
+      {
+        "label": 4,
+        "content": "감각이상"
+      },
+      {
+        "label": 5,
+        "content": "죽을 것 같은 공포"
+      }
+    ],
+    "answer": 3
+  },
+  "84": {
+    "gyosi": 1,
+    "gyosiNumber": 84,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 19,
+    "stem": "DSM-5의 뚜렛장애에 관한 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "18세 이후에 발병한다."
+      },
+      {
+        "label": 2,
+        "content": "운동성 틱 또는 음성 틱 중 한 가지의 틱이 1년 이상 지속적으로 나타난다."
+      },
+      {
+        "label": 3,
+        "content": "목적이 없어 보이는 운동행동을 의도적으로 반복하는 특징을 보인다."
+      },
+      {
+        "label": 4,
+        "content": "틱 증상은 빈도에 있어서 악화와 완화를 반복하지만 처음 틱이 나타난 시점으로부터 2년 이상 지속된다."
+      },
+      {
+        "label": 5,
+        "content": "여러 가지 운동성 틱과 한 가지 이상의 음성 틱이 질병 경과 중 일부 기간 나타나지만, 동시에 나타나는 것은 아니다."
+      }
+    ],
+    "answer": 5
+  },
+  "85": {
+    "gyosi": 1,
+    "gyosiNumber": 85,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 20,
+    "stem": "DSM-5의 망상장애에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "적어도 1개월 동안 비영양성ㆍ비음식 물질을 계속 먹는다."
+      },
+      {
+        "label": 2,
+        "content": "망상장애 하위유형으로 과대형, 피해형, 질투형, 신체형 등이 있다."
+      },
+      {
+        "label": 3,
+        "content": "1개월 이상의 지속 기간을 가진 한 가지 혹은 그 이상의 망상이 존재한다."
+      },
+      {
+        "label": 4,
+        "content": "조증이나 주요우울 삽화가 일어난다면 망상 지속 기간에 비해 상대적으로 짧다."
+      },
+      {
+        "label": 5,
+        "content": "망상의 영향이나 파생 결과를 제외한다면 기능이 현저하게 손상되지 않고 행동이 뚜렷하게 이상하거나 괴이하지 않다."
+      }
+    ],
+    "answer": 1
+  },
+  "86": {
+    "gyosi": 1,
+    "gyosiNumber": 86,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 20,
+    "stem": "DSM-5의 지속성 우울장애 진단기준에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 분노 발작이 보통 일주일에 3번 이상 발생한다.\nㄴ. 다른 사람들로부터 부정적인 평가를 받을 수 있는 방식으로 행동을 하거나 불안증상을 나타내게 될까봐 두려워한다.\nㄷ. 식욕부진이나 과식, 절망감, 불면증이나 과다수면 등의 증상이 나타난다.\nㄹ. 주요우울장애 진단기준을 충족하는 증상이 2년간 지속적으로 나타날 수 있다.\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 2
+  },
+  "87": {
+    "gyosi": 1,
+    "gyosiNumber": 87,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 20,
+    "stem": "이상행동의 분류와 평가체계에 관한 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "DSM-5는 다축체계를 폐지하였다."
+      },
+      {
+        "label": 2,
+        "content": "세계보건기구(WHO)가 DSM 체계를 개발하였다."
+      },
+      {
+        "label": 3,
+        "content": "미국 정신의학회(APA)가 ICD 체계를 개발하였다."
+      },
+      {
+        "label": 4,
+        "content": "DSM-5는 장애의 증상보다 원인에 더 초점을 두었다."
+      },
+      {
+        "label": 5,
+        "content": "DSM-5는 연령, 성별, 문화적 차이를 고려하지 않았다."
+      }
+    ],
+    "answer": 1
+  },
+  "88": {
+    "gyosi": 1,
+    "gyosiNumber": 88,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 20,
+    "stem": "DSM-5의 강박 및 관련장애에 해당하지 않는 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "신체이형장애"
+      },
+      {
+        "label": 2,
+        "content": "분리불안장애"
+      },
+      {
+        "label": 3,
+        "content": "저장장애"
+      },
+      {
+        "label": 4,
+        "content": "털뽑기장애"
+      },
+      {
+        "label": 5,
+        "content": "피부뜯기장애"
+      }
+    ],
+    "answer": 2
+  },
+  "89": {
+    "gyosi": 1,
+    "gyosiNumber": 89,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 20,
+    "stem": "DSM-5의 외상 및 스트레스 관련장애의 하위유형에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "반응성 애착장애: 아동이 보호자로 추정되는 사람과 애착이 없거나 명백하게 미발달되어 있다."
+      },
+      {
+        "label": 2,
+        "content": "탈억제성 사회적 유대감 장애: 양육자와의 애착 외상을 경험한 아동이 낯선 사람을 대상으로 문화적으로 부적절하고 과도하게 친숙한 행동을 보인다."
+      },
+      {
+        "label": 3,
+        "content": "적응장애: 인식 가능한 스트레스 요인에 대한 반응으로 감정 또는 행동증상이 스트레스 요인이 시작된 지 3개월 이내에 발달한다."
+      },
+      {
+        "label": 4,
+        "content": "외상후 스트레스장애: 충격적인 외상사건을 경험한 후 그 후유증으로 1개월 이상 반복적이고 불수의적이며 침습적으로 외상사건이 떠오르는 고통스러운 증상을 경험한다."
+      },
+      {
+        "label": 5,
+        "content": "급성스트레스장애: 사별을 겪은 후 지나치게 심각한 애도 반응과 개인의 부적응 상태가 12개월 이상 지속되어 나타난다."
+      }
+    ],
+    "answer": 5
+  },
+  "90": {
+    "gyosi": 1,
+    "gyosiNumber": 90,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 21,
+    "stem": "DSM-5의 해리성 정체감장애에 관한 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "자신의 생각, 감정, 감각, 신체 또는 행동에 관하여 외부관찰자가 된 것 같은 경험을 한다."
+      },
+      {
+        "label": 2,
+        "content": "일상적인 망각으로는 설명하기 어려운 외상성이거나 스트레스성인 자서전적 정보를 회상하는 능력을 상실한다."
+      },
+      {
+        "label": 3,
+        "content": "둘 이상 다른 성격 상태를 특징적으로 나타내는 정체감의 분열을 보인다."
+      },
+      {
+        "label": 4,
+        "content": "주변환경이 비현실적으로 느껴지거나 그것과 분리된 것 같은 느낌을 갖는다."
+      },
+      {
+        "label": 5,
+        "content": "거의 또는 아예 없는 자극에도 과민한 행동이나 분노를 보이며 사람이나 물건을 대할 때 언어적․신체적 공격성을 나타낸다."
+      }
+    ],
+    "answer": 3
+  },
+  "91": {
+    "gyosi": 1,
+    "gyosiNumber": 91,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 21,
+    "stem": "신체증상 및 관련 장애에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 질병불안장애는 자신이 어떤 심각한 질병에 걸려있다고 생각하고 개인적 건강 상태에 대해 매우 예민한 증상을 보인다.\nㄴ. 신체증상장애는 6개월 이상 한 개 이상의 신체 증상에 대한 지나친 생각, 불안, 행동을 보이거나 과도한 건강염려를 보인다.\nㄷ. 전환장애는 남성보다 여성에게서 2∼3배 더 흔하다.\nㄹ. 인위성장애는 명백한 외적 보상을 얻기 위해 기만적으로 병을 만든다.\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "92": {
+    "gyosi": 1,
+    "gyosiNumber": 92,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 21,
+    "stem": "DSM-5의 이식증에 관한 설명으로 옳은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "섭취행동이 사회적 관습, 혹은 문화적 지지를 받지 못한다."
+      },
+      {
+        "label": 2,
+        "content": "최소 1개월 동안 급식 혹은 섭식 후 나타나는 음식물의 반복적인 역류가 있다."
+      },
+      {
+        "label": 3,
+        "content": "음식섭취의 회피나 제한으로 인한 위장관 급식 혹은 경구 영양 보충제에 의존한다."
+      },
+      {
+        "label": 4,
+        "content": "체중이 증가하거나 비만이 되는 것에 관한 극심한 두려움으로 인해 이를 막기 위한 지속적인 행동을 한다."
+      },
+      {
+        "label": 5,
+        "content": "체중과 체형이 자기 평가에 과도한 영향을 미친다."
+      }
+    ],
+    "answer": 1
+  },
+  "93": {
+    "gyosi": 1,
+    "gyosiNumber": 93,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 21,
+    "stem": "사건수면(parasomnias)에 해당하는 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "일주기리듬-수면각성장애"
+      },
+      {
+        "label": 2,
+        "content": "불면장애"
+      },
+      {
+        "label": 3,
+        "content": "기면증"
+      },
+      {
+        "label": 4,
+        "content": "비REM수면 각성장애"
+      },
+      {
+        "label": 5,
+        "content": "중추성 수면무호흡증"
+      }
+    ],
+    "answer": 4
+  },
+  "94": {
+    "gyosi": 1,
+    "gyosiNumber": 94,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 22,
+    "stem": "다음에 해당하는 DSM-5의 성 관련 장애로 옳은 것은?\n:::box\nB는 ‘굴욕과 매질을 당하거나 묶이거나 기타 다른 방식으로 고통을 경험하는 행위를 통해 강렬한 성적 흥분이 성적 공상, 성적 충동 또는 성적 행동으로 발현된다’며 이런 흥미에 대해 거리낌 없이 공개적으로 드러낸다.\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "성적피학장애"
+      },
+      {
+        "label": 2,
+        "content": "노출장애"
+      },
+      {
+        "label": 3,
+        "content": "관음장애"
+      },
+      {
+        "label": 4,
+        "content": "마찰도착장애"
+      },
+      {
+        "label": 5,
+        "content": "물품음란장애"
+      }
+    ],
+    "answer": 1
+  },
+  "95": {
+    "gyosi": 1,
+    "gyosiNumber": 95,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 22,
+    "stem": "DSM-5의 적대적 반항장애에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "아동이나 청소년의 경우 성인과 잦은 논쟁을 한다."
+      },
+      {
+        "label": 2,
+        "content": "권위자의 요구, 규칙을 무시하거나 거부하는 행동을 적극적으로 자주 한다."
+      },
+      {
+        "label": 3,
+        "content": "자신의 실수나 잘못된 행동을 자주 남의 탓으로 돌린다."
+      },
+      {
+        "label": 4,
+        "content": "자주 화를 내고 크게 분개한다."
+      },
+      {
+        "label": 5,
+        "content": "사람과 동물에 대한 공격성을 보인다."
+      }
+    ],
+    "answer": 5
+  },
+  "96": {
+    "gyosi": 1,
+    "gyosiNumber": 96,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 22,
+    "stem": "DSM-5의 알코올 중독 진단 증상에 관한 내용으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "운동조정장애"
+      },
+      {
+        "label": 2,
+        "content": "안구진탕"
+      },
+      {
+        "label": 3,
+        "content": "불분명한 언어"
+      },
+      {
+        "label": 4,
+        "content": "빈맥 혹은 심부정맥"
+      },
+      {
+        "label": 5,
+        "content": "집중력 또는 기억력 상실"
+      }
+    ],
+    "answer": 4
+  },
+  "97": {
+    "gyosi": 1,
+    "gyosiNumber": 97,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 22,
+    "stem": "DSM-5의 주의력결핍 과잉행동장애에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "몇 가지의 부주의 또는 과잉행동-충동성 증상이 두 가지 또는 그 이상의 환경에서 존재한다."
+      },
+      {
+        "label": 2,
+        "content": "주의력결핍 과잉행동장애가 있는 아동은 품행장애 등 공존장애를 가지고 있는 경우가 있다."
+      },
+      {
+        "label": 3,
+        "content": "성인기까지 지속되어 사회적ㆍ학업적ㆍ직업적 손상을 야기할 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "리탈린(Ritalin)과 같은 중추신경자극제가 치료약물로 사용된다."
+      },
+      {
+        "label": 5,
+        "content": "학습에 필요한 준비물을 챙기지 못하는 것은 충동성 증상이다."
+      }
+    ],
+    "answer": 5
+  },
+  "98": {
+    "gyosi": 1,
+    "gyosiNumber": 98,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 22,
+    "stem": "다음에 해당하는 DSM-5의 진단명으로 옳은 것은?\n:::box\n○ 자신의 목적 달성을 위해 타인 이용\n○ 자신의 중요성에 관한 과장된 지각\n○ 거만하고 방자한 행동이나 태도를 보임\n○ 특별대우를 받을만한 이유가 없는데도 특별대우나 타인의 복종을 바람\n:::",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "편집성 성격장애"
+      },
+      {
+        "label": 2,
+        "content": "분열성 성격장애"
+      },
+      {
+        "label": 3,
+        "content": "자기애성 성격장애"
+      },
+      {
+        "label": 4,
+        "content": "반사회성 성격장애"
+      },
+      {
+        "label": 5,
+        "content": "의존성 성격장애"
+      }
+    ],
+    "answer": 3
+  },
+  "99": {
+    "gyosi": 1,
+    "gyosiNumber": 99,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 23,
+    "stem": "DSM-5의 연극성 성격장애에 관한 설명으로 옳지 않은 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "사회적으로 고립되어 있으며 타인과 가까운 대인관계를 맺지 못하고 기이한 생각과 행동이 나타난다."
+      },
+      {
+        "label": 2,
+        "content": "자신이 관심의 초점이 되지 못하는 상황에서 불편감을 느낀다."
+      },
+      {
+        "label": 3,
+        "content": "다른 사람과의 관계에서 흔히 상황에 어울리지 않게 성적으로 유혹적이거나 도발적이다."
+      },
+      {
+        "label": 4,
+        "content": "지나치게 인상적이고 세밀함이 결여된 형태의 언어를 사용한다."
+      },
+      {
+        "label": 5,
+        "content": "타인과의 관계를 실제보다 더 가깝다고 생각해 거의 모든 지인을 친한 친구라고 표현한다."
+      }
+    ],
+    "answer": 1
+  },
+  "100": {
+    "gyosi": 1,
+    "gyosiNumber": 100,
+    "subject": "이상심리",
+    "elective": false,
+    "page": 23,
+    "stem": "DSM-5의 ‘임상적 주의의 초점이 될 수 있는 기타의 상태’ 중 ‘사회환경과 관련된 기타 문제’에 속하지 않는 것은?",
+    "tag": "이상심리",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "문화 적응의 어려움"
+      },
+      {
+        "label": 2,
+        "content": "사회적 배척이나 거부"
+      },
+      {
+        "label": 3,
+        "content": "부정적 차별이나 박해의 표적"
+      },
+      {
+        "label": 4,
+        "content": "의학적 치료를 멀리함"
+      },
+      {
+        "label": 5,
+        "content": "혼자살기와 관련한 문제"
+      }
+    ],
+    "answer": 4
+  }
+}

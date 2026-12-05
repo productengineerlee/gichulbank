@@ -12,7 +12,7 @@ export type ExamSummary = {
   durationMinutes: number;
   passingScore: number;
   questionCount: number;
-  sections: { code: string; title: string; count: number; score: number }[];
+  sections: { code: string; title: string; count: number; score: number; electiveGroup: string | null; electivePick: number | null }[];
 };
 export type PublicQuestion = {
   number: number;
@@ -39,7 +39,7 @@ export async function getExam(slug: string): Promise<PublicExam | null> {
   if (!exam) return null;
 
   const [{ data: sections, error: sectionError }, { data: questions, error: questionError }] = await Promise.all([
-    admin.from("exam_sections").select("id,code,title,max_score,sort_order").eq("exam_id", exam.id).order("sort_order"),
+    admin.from("exam_sections").select("id,code,title,max_score,sort_order,elective_group,elective_pick").eq("exam_id", exam.id).order("sort_order"),
     admin.from("questions").select("id,section_id,number,type,prompt,image_url,score,difficulty,competency_tags,answer_format_hint").eq("exam_id", exam.id).eq("is_active", true).order("number"),
   ]);
   if (sectionError || questionError || !sections || !questions) throw new Error("문항 구성을 불러오지 못했습니다.");
@@ -79,6 +79,8 @@ export async function getExam(slug: string): Promise<PublicExam | null> {
       title: section.title,
       count: questions.filter((question) => question.section_id === section.id).length,
       score: Number(section.max_score),
+      electiveGroup: section.elective_group ?? null,
+      electivePick: section.elective_pick ?? null,
     })),
     questions: publicQuestions,
   };

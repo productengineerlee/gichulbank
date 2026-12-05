@@ -5,6 +5,7 @@ import { generateDiagnostics } from "@/lib/diagnostics";
 import type { GradingResult, SubmittedAnswers } from "@/lib/grading";
 import type { AttemptStatus, Database } from "@/types/database";
 import { formatTextAnswer } from "@/lib/text-answer";
+import { electiveGroups, includedSectionCodes, normalizeSelection, type ElectiveSectionInfo } from "@/lib/electives";
 
 type ExamRow = Database["public"]["Tables"]["exams"]["Row"];
 type SectionRow = Database["public"]["Tables"]["exam_sections"]["Row"];
@@ -36,7 +37,11 @@ export type AttemptDraft = {
   updatedAt: string;
   answers: SubmittedAnswers;
   flagged: number[];
+  /** 고른 선택과목 code(선택과목이 없는 시험은 []) */
+  selectedSections: string[];
 };
+/** 선택과목이 있는 시험에서 아직 응시를 시작하지 않았으면 과목부터 고르게 한다. */
+export type AttemptNeedsSelection = { needsSelection: true };
 
 export class AttemptStoreError extends Error {
   constructor(message: string, public status: number) {
@@ -69,6 +74,45 @@ export function getExamContext(slug: string): Promise<Context> {
 /** 관리자가 시험·문항을 고친 직후 이 인스턴스의 기억을 비운다(다른 인스턴스는 1분 안에 자연히 갱신). */
 export function clearExamContextCache() {
   examContextCache.clear();
+}
+
+const sectionInfo = (section: SectionRow): ElectiveSectionInfo => ({ code: section.code, title: section.title, electiveGroup: section.elective_group ?? null, electivePick: section.elective_pick ?? null });
+
+export function contextHasElectives(context: Context) {
+  return electiveGroups(context.sections.map(sectionInfo)).length > 0;
+}
+
+/** 선택과목 시험이면 필수과목 + 고른 선택과목만 남긴 Context 를 돌려준다(채점·저장·결과가 이 범위만 다룬다).
+ * 선택과목이 없는 시험은 그대로 돌려준다. */
+export function scopeContext(context: Context, selected: string[] | null | undefined): Context {
+  if (!contextHasElectives(context)) return context;
+  const included = includedSectionCodes(context.sections.map(sectionInfo), selected);
+  const sections = context.sections.filter((section) => included.has(section.code));
+  const sectionIds = new Set(sections.map((section) => section.id));
+  const questions = context.questions.filter((question) => sectionIds.has(question.section_id));
+  const questionIds = new Set(questions.map((question) => question.id));
+  const choices = context.choices.filter((choice) => questionIds.has(choice.question_id));
+  return {
+    ...context,
+    sections,
+    questions,
+    choices,
+    answerKeys: context.answerKeys.filter((key) => questionIds.has(key.question_id)),
+    questionByNumber: new Map(questions.map((question) => [question.number, question])),
+    questionById: new Map(questions.map((question) => [question.id, question])),
+    choiceById: new Map(choices.map((choice) => [choice.id, choice])),
+    choiceByQuestionLabel: new Map(choices.map((choice) => [`${choice.question_id}:${choice.label}`, choice])),
+  };
+}
+
+/** 제출 요청용: 응시에 저장된 선택과목으로 범위를 좁힌 Context(선택과목이 없으면 조회 없이 그대로). */
+export async function scopeContextForAttempt(context: Context, attemptId: string, userId: string): Promise<Context> {
+  if (!contextHasElectives(context)) return context;
+  const admin = createAdminClient();
+  const { data, error } = await admin.from("attempts").select("selected_sections").eq("id", attemptId).eq("user_id", userId).eq("exam_id", context.exam.id).maybeSingle();
+  if (error) fail("응시 정보를 확인하지 못했습니다.");
+  if (!data) fail("응시 정보를 찾을 수 없습니다.", 404);
+  return scopeContext(context, data.selected_sections);
 }
 
 async function loadExamContext(slug: string): Promise<Context> {
@@ -240,7 +284,7 @@ async function syncAnswerRows(admin: AdminClient, attemptId: string, rows: Datab
   if (error) fail("삭제된 답안을 반영하지 못했습니다.");
 }
 
-export async function startOrResumeAttempt(slug: string, userId: string): Promise<AttemptDraft> {
+export async function startOrResumeAttempt(slug: string, userId: string, requestedSections?: unknown): Promise<AttemptDraft | AttemptNeedsSelection> {
   const admin = createAdminClient();
   const context = await getExamContext(slug);
   const now = new Date();
@@ -267,10 +311,14 @@ export async function startOrResumeAttempt(slug: string, userId: string): Promis
   if (error) fail("응시 정보를 불러오지 못했습니다.");
 
   if (!attempt) {
+    // 선택과목 시험은 과목을 고른 뒤에야 응시(시간)가 시작된다.
+    const selection = normalizeSelection(context.sections.map(sectionInfo), requestedSections);
+    if (requestedSections === undefined && contextHasElectives(context)) return { needsSelection: true };
+    if (!selection) fail("선택과목을 규칙에 맞게 골라 주세요.", 400);
     const expiresAt = new Date(now.getTime() + context.exam.duration_minutes * 60_000).toISOString();
     const inserted = await admin
       .from("attempts")
-      .insert({ exam_id: context.exam.id, user_id: userId, status: "in_progress", expires_at: expiresAt })
+      .insert({ exam_id: context.exam.id, user_id: userId, status: "in_progress", expires_at: expiresAt, ...(selection.length ? { selected_sections: selection } : {}) })
       .select("*")
       .single();
     if (inserted.error?.code === "23505") {
@@ -295,20 +343,24 @@ export async function startOrResumeAttempt(slug: string, userId: string): Promis
     .select("*")
     .eq("attempt_id", attempt.id);
   if (rowError) fail("저장된 답안을 불러오지 못했습니다.");
-  const draft = rowsToDraft(context, rows ?? []);
+  const selectedSections = attempt.selected_sections ?? [];
+  const draft = rowsToDraft(scopeContext(context, selectedSections), rows ?? []);
   return {
     attemptId: attempt.id,
     startedAt: attempt.started_at,
     expiresAt: attempt.expires_at,
     updatedAt: attempt.updated_at,
     ...draft,
+    selectedSections,
   };
 }
 
 export async function saveAttemptDraft(slug: string, attemptId: string, userId: string, input: DraftInput) {
   const admin = createAdminClient();
-  const context = await getExamContext(slug);
-  await getAttempt(admin, context, attemptId, userId);
+  const fullContext = await getExamContext(slug);
+  const attempt = await getAttempt(admin, fullContext, attemptId, userId);
+  // 고르지 않은 선택과목의 답은 저장하지 않는다.
+  const context = scopeContext(fullContext, attempt.selected_sections);
   const rows = buildAnswerRows(context, attemptId, input);
   await syncAnswerRows(admin, attemptId, rows);
   const answeredCount = rows.filter((row) => row.selected_choice_id || String(row.answer_text ?? "").trim()).length;
@@ -383,18 +435,19 @@ export async function persistGradingResult(
   return { ...result, id: attemptId, submittedAt };
 }
 
-export async function loadAttemptResult(context: Context, userId: string, attemptId?: string): Promise<GradingResult | null> {
+export async function loadAttemptResult(fullContext: Context, userId: string, attemptId?: string): Promise<GradingResult | null> {
   const admin = createAdminClient();
   let query = admin
     .from("attempts")
     .select("*")
     .eq("user_id", userId)
-    .eq("exam_id", context.exam.id)
+    .eq("exam_id", fullContext.exam.id)
     .in("status", ["submitted", "graded"]);
   if (attemptId) query = query.eq("id", attemptId);
   const { data: attempt, error } = await query.order("graded_at", { ascending: false }).limit(1).maybeSingle();
   if (error) fail("채점 결과를 불러오지 못했습니다.");
   if (!attempt) return null;
+  const context = scopeContext(fullContext, attempt.selected_sections);
 
   const questionIds = context.questions.map((question) => question.id);
   const [{ data: answers, error: answerError }, { data: answerKeys, error: keyError }, { data: sectionResults, error: sectionError }] = await Promise.all([
