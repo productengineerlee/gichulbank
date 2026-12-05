@@ -34,7 +34,7 @@ const SUBJECT_CODES = {
   "농작물재해보험 및 가축재해보험의 이론과 실무": "crop-livestock-insurance-practice",
   "농작물재해보험 및 가축재해보험 손해평가의 이론과 실무": "loss-assessment-practice",
 };
-const ROUNDS = { 12: 2026 };
+const ROUNDS = { 11: 2025, 12: 2026 };
 // 2차: 2과목 각 100점, 120분. 과목 40점 미만 과락, 평균 60점 이상 합격(서술형 점수는 자동 채점하지 않으므로 만점에서 뺀다)
 const DURATION = 120;
 
@@ -81,6 +81,8 @@ function plannedExam(round) {
 function keyFor(q) {
   if (q.kind === "blanks") return { grading_type: "multiple_answers", correct_value: q.correct, accepted_values: q.accepted };
   if (q.kind === "essay") return { grading_type: "multiple_answers", correct_value: q.correct, accepted_values: ["@selfcheck"] };
+  // 원 단위 아래 소수가 남는 답(예: 604,843.2원)은 반올림·절사한 값도 맞게 tolerance로 받는다
+  if (q.tolerance) return { grading_type: "absolute_tolerance", correct_value: q.value, tolerance: q.tolerance, accepted_values: [] };
   return { grading_type: "exact", correct_value: q.value, accepted_values: [] };
 }
 

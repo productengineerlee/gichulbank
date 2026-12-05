@@ -1,4 +1,6 @@
 // 손해평가사 1차 응시→제출→채점 흐름 점검. 개발 서버(127.0.0.1:3000)가 떠 있어야 한다. 임시 사용자는 끝나면 지운다.
+// 사용: node scripts/test_loss_assessor_attempt_flow.mjs [slug …] (기본 loss-assessor-12)
+// 숨김(status=draft) 회차는 검사하는 동안만 published 로 바꿨다가 되돌린다.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -114,6 +116,12 @@ const wrongLabel = (q, keyByQuestion, choiceById) => {
 // 3과목 300점(과목당 25문항, 문항당 4점). 과목 40점 미만 과락, 평균 60점 이상 합격.
 // 35번은 전원정답이라 ALL WRONG 에서도 4점이 나온다(기대 점수는 고른 답으로 다시 계산).
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ["loss-assessor-12"];
+const { data: drafts } = await admin.from("exams").select("id,slug").in("slug", slugs).eq("status", "draft");
+if (drafts?.length) {
+  await admin.from("exams").update({ status: "published" }).in("id", drafts.map((d) => d.id));
+  console.log("검사 동안 임시 공개:", drafts.map((d) => d.slug).join(", "));
+}
+try {
 for (const slug of slugs) {
   await run(slug, "ALL CORRECT (만점, 합격)", (questions, k, c) =>
     Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${correctLabel(q, k, c)}`])));
@@ -132,6 +140,12 @@ for (const slug of slugs) {
         return [String(q.number), `${q.number}:${n <= count ? correctLabel(q, k, c) : wrongLabel(q, k, c)}`];
       }));
     });
+  }
+}
+} finally {
+  if (drafts?.length) {
+    await admin.from("exams").update({ status: "draft" }).in("id", drafts.map((d) => d.id));
+    console.log("다시 숨김:", drafts.map((d) => d.slug).join(", "));
   }
 }
 console.log("LOSS ASSESSOR ATTEMPT FLOW OK");

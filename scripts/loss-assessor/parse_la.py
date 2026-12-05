@@ -26,7 +26,7 @@ for page, x, flag, text in rows:
         continue
     if flag == "B":
         cur["items"].append(("box", text, x))
-    elif text[0] in MARK and x in (50, 176, 302, 428):
+    elif text[0] in MARK and any(abs(x - c) <= 5 for c in (50, 176, 302, 428)):  # 12회 50/176/302/428, 11회 51/178/305/432
         for part in re.split(r"(?=[①②③④])", text):
             part = part.strip()
             if part:

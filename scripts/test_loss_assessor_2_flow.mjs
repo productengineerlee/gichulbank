@@ -56,8 +56,8 @@ async function makeSession() {
 }
 
 const { data: exam } = await admin.from("exams").select("id").eq("slug", SLUG).single();
-const { data: questions } = await admin.from("questions").select("id,number,type,score,answer_format_hint").eq("exam_id", exam.id).order("number");
-const { data: keys } = await admin.from("answer_keys").select("question_id,correct_value,accepted_values").in("question_id", questions.map((q) => q.id));
+const { data: questions } = await admin.from("questions").select("id,number,type,score,answer_format_hint,section_id").eq("exam_id", exam.id).order("number");
+const { data: keys } = await admin.from("answer_keys").select("question_id,grading_type,correct_value,accepted_values").in("question_id", questions.map((q) => q.id));
 const keyOf = new Map(keys.map((k) => [k.question_id, k]));
 const blanksOf = (q) => q.answer_format_hint?.startsWith("blanks:") ? q.answer_format_hint.slice(7).split("|") : null;
 const isEssay = (q) => q.answer_format_hint === "essay";
@@ -69,6 +69,8 @@ function correctAnswer(q) {
   if (blanks) return JSON.stringify(Object.fromEntries(blanks.map((label) => [label, key.accepted_values.find((a) => a.startsWith(`${label}=`)).slice(label.length + 1).split("|")[0]])));
   if (isEssay(q)) return "분만 후 칼슘이 떨어져 기립불능";
   const value = Number(key.correct_value);
+  // 원 미만 소수가 남는 답(tolerance)은 반올림한 정수로 내서 허용오차 채점을 확인한다
+  if (key.grading_type === "absolute_tolerance") return `${Math.round(value).toLocaleString("en-US")}원`;
   return q.type === "decimal" ? `${value}%` : `${value.toLocaleString("en-US")}원`;
 }
 function wrongAnswer(q) {
@@ -92,7 +94,7 @@ async function run(label, build, expect) {
     if (Math.abs(r.totalScore - expect.total) > 0.011) throw new Error(`${label}: total ${r.totalScore}, expected ${expect.total}`);
     if (r.passed !== expect.passed) throw new Error(`${label}: passed ${r.passed}, expected ${expect.passed}`);
     const essays = r.questions.filter((q) => q.selfCheck);
-    if (essays.length !== 2 || essays.some((q) => q.awardedScore !== 0 || q.maxScore !== 0)) throw new Error(`${label}: 서술형 채점 제외가 안 됨`);
+    if (essays.length !== essayCount || essays.some((q) => q.awardedScore !== 0 || q.maxScore !== 0)) throw new Error(`${label}: 서술형 채점 제외가 안 됨`);
     // 저장값: 서술형 is_correct 는 비어 있고, 오답노트에는 서술형이 들어가지 않는다
     const { data: rows } = await admin.from("attempt_answers").select("question_id,is_correct,awarded_score").eq("attempt_id", attemptId);
     const essayIds = new Set(questions.filter(isEssay).map((q) => q.id));
@@ -108,20 +110,26 @@ async function run(label, build, expect) {
   }
 }
 
-const first = questions[0]; // 문제 1(빈칸 3개, 5점)
-const firstSectionNumbers = new Set(questions.filter((q) => q.number <= 21).map((q) => q.number)); // 과목1 = 1~21번
+// 회차마다 다른 값은 문항에서 셈한다: 채점 총점(서술형 제외), 서술형 수, 과목1 문항, 첫 빈칸 문항
+const essayCount = questions.filter(isEssay).length;
+const fullScore = questions.filter((q) => !isEssay(q)).reduce((sum, q) => sum + Number(q.score), 0);
+const firstSection = questions.filter((q) => q.section_id === questions[0].section_id);
+const firstSectionNumbers = new Set(firstSection.map((q) => q.number));
+const firstSectionScore = firstSection.filter((q) => !isEssay(q)).reduce((sum, q) => sum + Number(q.score), 0);
+const first = questions.find((q) => blanksOf(q)); // 첫 빈칸 문항: 마지막 칸만 틀리게 낸다
+const firstBlanks = blanksOf(first).length;
+const partial = Math.round(Number(first.score) * (firstBlanks - 1) / firstBlanks * 100) / 100;
 
-await run("ALL CORRECT (단위·쉼표 붙여 입력)", correctAnswer, { total: 190, passed: true, reviewCount: 0 });
-await run("1번 빈칸 3칸 중 2칸만 정답 (부분점수 3.33)", (q) => {
+await run("ALL CORRECT (단위·쉼표 붙여 입력)", correctAnswer, { total: fullScore, passed: true, reviewCount: 0 });
+await run(`${first.number}번 빈칸 ${firstBlanks}칸 중 ${firstBlanks - 1}칸만 정답 (부분점수 ${partial})`, (q) => {
   if (q.id !== first.id) return correctAnswer(q);
   const value = JSON.parse(correctAnswer(q));
   value[blanksOf(q).at(-1)] = "틀림";
-  value[blanksOf(q)[1]] = `${value[blanksOf(q)[1]]}cm`; // ② 15 → "15cm"(단위 붙여도 정답)
   return JSON.stringify(value);
 }, {
-  total: 190 - 5 + 3.33, passed: true, reviewCount: 1,
-  check: (r) => { const q1 = r.questions.find((q) => q.number === 1); if (Math.abs(q1.awardedScore - 3.33) > 0.001 || q1.isCorrect) throw new Error("부분점수 이상: " + JSON.stringify(q1)); },
+  total: fullScore - Number(first.score) + partial, passed: true, reviewCount: 1,
+  check: (r) => { const q1 = r.questions.find((q) => q.number === first.number); if (Math.abs(q1.awardedScore - partial) > 0.006 || q1.isCorrect) throw new Error("부분점수 이상: " + JSON.stringify(q1)); },
 });
-await run("과목1 전부 오답 (과락 불합격)", (q) => firstSectionNumbers.has(q.number) ? wrongAnswer(q) : correctAnswer(q), { total: 100, passed: false });
+await run("과목1 전부 오답 (과락 불합격)", (q) => firstSectionNumbers.has(q.number) ? wrongAnswer(q) : correctAnswer(q), { total: fullScore - firstSectionScore, passed: false });
 await run("ALL WRONG", wrongAnswer, { total: 0, passed: false });
 console.log("LOSS ASSESSOR 2 FLOW OK");

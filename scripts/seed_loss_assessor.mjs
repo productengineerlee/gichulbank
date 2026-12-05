@@ -1,7 +1,8 @@
 // 손해평가사 1차 기출(객관식 3과목 75문항)을 회차별 시험으로 등록한다. 원본: data/loss-assessor/{회차}.json
-// 사용: node scripts/seed_loss_assessor.mjs             → 등록(loss-assessor-12: 75문항 90분), 자격증은 숨김 상태
+// 사용: node scripts/seed_loss_assessor.mjs             → 등록(loss-assessor-{회}: 75문항 90분). 새 회차는 숨김(exams.status=draft)
 //       node scripts/seed_loss_assessor.mjs --dry-run   → DB에 쓰지 않고 데이터만 검사
-//       node scripts/seed_loss_assessor.mjs --activate  → 해설까지 채운 뒤 자격증 공개(그 전에는 숨김 is_active=false)
+//       node scripts/seed_loss_assessor.mjs --activate  → 해설까지 채운 뒤 공개(숨김 회차 status=published, 자격증 is_active=true)
+// published_at: 12회는 처음 등록한 시각(2026-12-05) 그대로 두고, 옛 회차는 시행연도 12월 1일로 넣어 목록이 회차순으로 선다.
 // 표 문항("image": true)은 data/loss-assessor/images/{회차}-q{번호}.png 를 question-images 버킷에 올린다.
 // 복수정답(공단 전원정답 처리 등)은 "acceptedAnswers": [1,2,3,4] 로 두면 answer_keys.accepted_values 에 들어간다.
 import fs from "node:fs";
@@ -31,7 +32,7 @@ const SUBJECT_CODES = {
   "재배학 및 원예작물학": "crop-horticulture",
 };
 const CERT = { code: "loss-assessor", name: "손해평가사", description: "손해평가사 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 17 };
-const ROUNDS = { 12: 2026 };
+const ROUNDS = { 11: 2025, 12: 2026 };
 // 1차: 3과목 75문항 90분, 과목당 25문항·100점(문항당 4점). 과목 40점 미만 과락, 전 과목 평균 60점 이상 합격
 const DURATION = 90;
 const QUESTIONS_PER_SUBJECT = 25;
@@ -72,7 +73,7 @@ function plannedExams(round) {
   const { list, subjects, spread } = loadRound(round);
   const total = subjects.length * SUBJECT_SCORE;
   return {
-    slug: `${CERT.code}-${round}`,
+    round, slug: `${CERT.code}-${round}`,
     title: `${year}년 제${round}회 ${CERT.name} 1차 기출문제`,
     description: `${year}년 제${round}회 ${CERT.name} 1차 기출문제(${subjects.join("·")} ${list.length}문항)입니다.`,
     duration: DURATION, subjects, questions: list, total, spread,
@@ -80,16 +81,20 @@ function plannedExams(round) {
 }
 
 async function seedExam(admin, certId, plan) {
-  const existing = await admin.from("exams").select("id").eq("slug", plan.slug).maybeSingle();
+  const existing = await admin.from("exams").select("id,status").eq("slug", plan.slug).maybeSingle();
   if (existing.data) {
-    console.log(`skip ${plan.slug}: already exists`);
+    if (activate && existing.data.status !== "published") {
+      const { error } = await admin.from("exams").update({ status: "published" }).eq("id", existing.data.id);
+      if (error) throw new Error(`${plan.slug} publish failed: ` + error.message);
+      console.log(`${plan.slug}: published`);
+    } else console.log(`skip ${plan.slug}: already exists (${existing.data.status})`);
     return;
   }
   const { data: exam, error: examErr } = await admin.from("exams").insert({
     slug: plan.slug, title: plan.title, description: plan.description,
-    kind: "quiz", status: "published", duration_minutes: plan.duration,
+    kind: "quiz", status: activate ? "published" : "draft", duration_minutes: plan.duration,
     passing_score: plan.total * 0.6, total_score: plan.total, fixed_order: true,
-    certification_id: certId, published_at: new Date().toISOString(),
+    certification_id: certId, published_at: `${ROUNDS[plan.round]}-12-01T00:00:00+09:00`,
   }).select("id").single();
   if (examErr) throw new Error(`${plan.slug} exam insert failed: ` + examErr.message);
 
