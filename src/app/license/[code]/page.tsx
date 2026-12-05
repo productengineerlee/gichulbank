@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, Check, ChevronRight, PlayCircle, Star, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, PlayCircle, Star, Users } from "lucide-react";
 import { ExamHeader } from "@/components/exams/exam-header";
 import { CertSwitcher, type CertGroup } from "@/components/license/cert-switcher";
 import { LicenseTabs, type LicenseTab } from "@/components/license/license-tabs";
@@ -288,20 +288,29 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
         {/* 넓은 화면: 왼쪽에 자격증 목록 */}
         <nav aria-label="자격증 목록" className="hidden lg:block">
           <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-8">
-            {groups.map((group) => (
-              <div key={group.label} className="mb-5">
-                <p className="px-3 pb-1.5 text-xs font-medium text-mute">{group.label}</p>
-                {group.certs.map((item) => (
-                  <Link
-                    key={item.code}
-                    href={`/license/${item.code}`}
-                    aria-current={item.code === cert.code ? "page" : undefined}
-                    className={`block rounded-lg px-3 py-2 text-sm ${item.code === cert.code ? "bg-paper font-semibold text-ink" : "text-ink-soft hover:bg-paper/70 hover:text-ink"}`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
+            {/* 분야별로 접고 펼친다. 지금 보는 자격증이 든 분야만 처음에 펼쳐 둔다. */}
+            {groups.filter((group) => group.certs.length > 0).map((group) => (
+              <details key={group.label} open={group.certs.some((item) => item.code === cert.code)} className="group mb-1">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-ink hover:bg-paper/70 [&::-webkit-details-marker]:hidden">
+                  <span>{group.label}</span>
+                  <span className="flex items-center gap-1 text-xs font-normal text-mute">
+                    {group.certs.length}
+                    <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+                  </span>
+                </summary>
+                <div className="pb-2 pl-2">
+                  {group.certs.map((item) => (
+                    <Link
+                      key={item.code}
+                      href={`/license/${item.code}`}
+                      aria-current={item.code === cert.code ? "page" : undefined}
+                      className={`block rounded-lg px-3 py-2 text-sm ${item.code === cert.code ? "bg-paper font-semibold text-ink" : "text-ink-soft hover:bg-paper/70 hover:text-ink"}`}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </details>
             ))}
           </div>
         </nav>
