@@ -62,18 +62,28 @@ async function cleanup(userId, attemptId) {
   if (attemptId) await admin.from("attempts").delete().eq("id", attemptId);
 }
 
-async function run(SLUG, label, buildAnswers, expectPassed, expectScore) {
+// 복수정답(전항 정답 포함) 문항은 틀리게 고를 수 없으므로, 기대 점수·합격은 실제로 고른 답으로 다시 계산한다
+async function run(SLUG, label, buildAnswers) {
   let userId, attemptId;
   try {
     const { data: exam } = await admin.from("exams").select("id").eq("slug", SLUG).single();
     const { data: questions } = await admin.from("questions").select("id,number,section_id,type").eq("exam_id", exam.id).order("number");
     const questionIds = questions.map((q) => q.id);
-    const { data: keys } = await admin.from("answer_keys").select("question_id,correct_choice_id").in("question_id", questionIds);
+    const { data: keys } = await admin.from("answer_keys").select("question_id,correct_choice_id,accepted_values").in("question_id", questionIds);
     const { data: choices } = await admin.from("question_choices").select("id,question_id,label").in("question_id", questionIds);
     const keyByQuestion = new Map(keys.map((k) => [k.question_id, k]));
     const choiceById = new Map(choices.map((c) => [c.id, c]));
 
     const answers = buildAnswers(questions, keyByQuestion, choiceById);
+    const earned = new Map();
+    for (const q of questions) {
+      const picked = answers[String(q.number)].split(":")[1];
+      const key = keyByQuestion.get(q.id);
+      const ok = picked === choiceById.get(key.correct_choice_id).label || (key.accepted_values ?? []).includes(picked);
+      earned.set(q.section_id, (earned.get(q.section_id) ?? 0) + (ok ? 2.5 : 0));
+    }
+    const expectScore = [...earned.values()].reduce((a, b) => a + b, 0);
+    const expectPassed = [...earned.values()].every((v) => v >= 40) && expectScore / earned.size >= 60;
 
     const session = await makeSession();
     userId = session.userId;
@@ -96,19 +106,23 @@ async function run(SLUG, label, buildAnswers, expectPassed, expectScore) {
 }
 
 const correctLabel = (q, keyByQuestion, choiceById) => choiceById.get(keyByQuestion.get(q.id).correct_choice_id).label;
-const wrongLabel = (q, keyByQuestion, choiceById) => ["1", "2", "3", "4", "5"].find((label) => label !== correctLabel(q, keyByQuestion, choiceById));
+const wrongLabel = (q, keyByQuestion, choiceById) => {
+  const key = keyByQuestion.get(q.id);
+  return ["1", "2", "3", "4", "5"].find((label) => label !== correctLabel(q, keyByQuestion, choiceById) && !(key.accepted_values ?? []).includes(label)) ?? correctLabel(q, keyByQuestion, choiceById);
+};
 
 // 1교시 3과목(300점), 2교시 2과목(200점). 과목 40점 미만 과락, 평균 60점 이상 합격.
-for (const [slug, total] of [["logistics-30-1", 300], ["logistics-30-2", 200]]) {
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : [24, 25, 26, 27, 28, 29, 30].flatMap((r) => [`logistics-${r}-1`, `logistics-${r}-2`]);
+for (const slug of slugs) {
   await run(slug, "ALL CORRECT (만점, 합격)", (questions, k, c) =>
-    Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${correctLabel(q, k, c)}`])), true, total);
+    Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${correctLabel(q, k, c)}`])));
   await run(slug, "ALL WRONG (0점, 불합격)", (questions, k, c) =>
-    Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${wrongLabel(q, k, c)}`])), false, 0);
+    Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${wrongLabel(q, k, c)}`])));
   // 첫 과목만 전부 틀리면: 1교시는 평균 66.7점이지만 과락이라 불합격
   await run(slug, "ONE SUBJECT ZERO (과락 불합격)", (questions, k, c) => {
     const firstSection = questions[0].section_id;
     return Object.fromEntries(questions.map((q) => [String(q.number), `${q.number}:${q.section_id === firstSection ? wrongLabel(q, k, c) : correctLabel(q, k, c)}`]));
-  }, false, total - 100);
+  });
   // 과목마다 앞 16문항만 맞히면 과목 40점(과락 경계 통과)이지만 평균 40점이라 불합격, 24문항씩이면 60점 합격
   for (const [count, pass] of [[16, false], [24, true]]) {
     await run(slug, `EACH SUBJECT ${count}/40 (${pass ? "합격" : "불합격"})`, (questions, k, c) => {
@@ -117,7 +131,7 @@ for (const [slug, total] of [["logistics-30-1", 300], ["logistics-30-2", 200]]) 
         const n = (seen.get(q.section_id) ?? 0) + 1; seen.set(q.section_id, n);
         return [String(q.number), `${q.number}:${n <= count ? correctLabel(q, k, c) : wrongLabel(q, k, c)}`];
       }));
-    }, pass, (total / 100) * count * 2.5);
+    });
   }
 }
 console.log("LOGISTICS ATTEMPT FLOW OK");

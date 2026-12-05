@@ -34,7 +34,7 @@ const SUBJECT_CODES = {
 const CERT = { code: "logistics", name: "물류관리사", description: "물류관리사 국가자격시험 기출문제 기반 문제풀이", sort_order: 16 };
 // 1교시 3과목 120분, 2교시 2과목 80분 (시행 공고 기준)
 const GYOSI = { 1: { minutes: 120, subjects: 3 }, 2: { minutes: 80, subjects: 2 } };
-const ROUNDS = { 30: 2026 };
+const ROUNDS = { 24: 2020, 25: 2021, 26: 2022, 27: 2023, 28: 2024, 29: 2025, 30: 2026 };
 // 과목당 40문항·100점(문항당 2.5점). 과목 40점 미만 과락, 전 과목 평균 60점 이상 합격
 const QUESTIONS_PER_SUBJECT = 40;
 const QUESTION_SCORE = 2.5;
