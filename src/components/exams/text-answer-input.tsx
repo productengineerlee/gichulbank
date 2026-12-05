@@ -1,6 +1,6 @@
 "use client";
 
-import { blankDisplayName, decodeBlankAnswer, encodeBlankAnswer, parseBlankLabels } from "@/lib/text-answer";
+import { blankDisplayName, decodeBlankAnswer, encodeBlankAnswer, isEssayHint, parseBlankLabels } from "@/lib/text-answer";
 
 interface TextAnswerInputProps {
   /** questions.answer_format_hint — "blanks:ㄱ|ㄴ" 이면 빈칸마다 입력칸을 나눈다 */
@@ -21,6 +21,11 @@ export function TextAnswerInput({ formatHint, value, disabled, numeric, placehol
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && !event.nativeEvent.isComposing && onEnter) { event.preventDefault(); onEnter(); }
   };
+  if (isEssayHint(formatHint)) {
+    return <label className="text-answer essay"><span>답안 작성 <small>서술형은 자동 채점하지 않고, 제출하면 모범답안을 보여 줍니다</small></span>
+      <textarea rows={6} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} placeholder={placeholder ?? "답안을 서술하세요"} />
+    </label>;
+  }
   if (!labels) {
     return <label className="text-answer"><span>답안 입력</span>
       <input inputMode={numeric ? "decimal" : "text"} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} onKeyDown={onKeyDown} placeholder={placeholder ?? "정답을 입력하세요"} autoComplete="off" />

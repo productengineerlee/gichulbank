@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { generateDiagnostics } from "@/lib/diagnostics";
 import type { GradingResult, SubmittedAnswers } from "@/lib/grading";
 import type { AttemptStatus, Database } from "@/types/database";
-import { formatTextAnswer } from "@/lib/text-answer";
+import { formatTextAnswer, isSelfCheck } from "@/lib/text-answer";
 import { electiveGroups, includedSectionCodes, normalizeSelection, type ElectiveSectionInfo } from "@/lib/electives";
 
 type ExamRow = Database["public"]["Tables"]["exams"]["Row"];
@@ -224,7 +224,7 @@ function buildAnswerRows(
   context: Context,
   attemptId: string,
   input: DraftInput,
-  graded?: Map<number, { isCorrect: boolean; awardedScore: number }>,
+  graded?: Map<number, { isCorrect: boolean | null; awardedScore: number }>,
 ) {
   const flagged = new Set(input.flagged);
   const now = new Date().toISOString();
@@ -375,7 +375,7 @@ export async function saveAttemptDraft(slug: string, attemptId: string, userId: 
 async function recordWrongAnswers(admin: AdminClient, context: Context, userId: string, result: GradingResult, wrongAt: string) {
   if (!context.exam.certification_id) return;
   const questionIds = result.questions
-    .filter((question) => !question.isCorrect && question.userAnswer.trim() !== "")
+    .filter((question) => !question.isCorrect && !question.selfCheck && question.userAnswer.trim() !== "")
     .map((question) => context.questionByNumber.get(question.number)?.id)
     .filter((id): id is string => Boolean(id));
   if (!questionIds.length) return;
@@ -392,7 +392,8 @@ export async function persistGradingResult(
 ): Promise<GradingResult> {
   const admin = createAdminClient();
   await getAttempt(admin, context, attemptId, userId, true);
-  const graded = new Map(result.questions.map((question) => [question.number, { isCorrect: question.isCorrect, awardedScore: question.awardedScore }]));
+  // 모범답안 보기(@selfcheck) 문항은 맞고 틀림이 없으므로 is_correct 를 비워 통계에서 빠지게 한다
+  const graded = new Map(result.questions.map((question) => [question.number, { isCorrect: question.selfCheck ? null : question.isCorrect, awardedScore: question.awardedScore }]));
   const rows = buildAnswerRows(context, attemptId, input, graded);
   await syncAnswerRows(admin, attemptId, rows);
 
@@ -469,6 +470,7 @@ export async function loadAttemptResult(fullContext: Context, userId: string, at
     const userChoice = answer?.selected_choice_id ? context.choiceById.get(answer.selected_choice_id) : null;
     const correctChoice = key?.correct_choice_id ? context.choiceById.get(key.correct_choice_id) : null;
     const userAnswer = userChoice ? `${question.number}:${userChoice.label}` : answer?.answer_text ?? "";
+    const selfCheck = !correctChoice && isSelfCheck(key?.accepted_values);
     return {
       number: question.number,
       section: section?.code ?? "",
@@ -480,8 +482,9 @@ export async function loadAttemptResult(fullContext: Context, userId: string, at
       correctAnswer: correctChoice ? `${correctChoice.label}. ${correctChoice.content}` : key?.correct_value ?? "",
       isCorrect: Boolean(answer?.is_correct),
       awardedScore: Number(answer?.awarded_score ?? 0),
-      maxScore: Number(question.score),
+      maxScore: selfCheck ? 0 : Number(question.score),
       explanation: key?.explanation ?? "",
+      selfCheck,
     };
   });
 
@@ -513,7 +516,7 @@ export async function loadAttemptResult(fullContext: Context, userId: string, at
     passed: Boolean(attempt.passed),
     correctCount: attempt.correct_count ?? questions.filter((question) => question.isCorrect).length,
     answeredCount: attempt.answered_count,
-    questionCount: questions.length,
+    questionCount: questions.filter((question) => !question.selfCheck).length,
     sections,
     questions,
     diagnostics,

@@ -78,7 +78,7 @@ export async function loadDailySet(userId: string, certCode: string): Promise<Da
   const isTodayDaily = (row: { mode: string; answered_at: string }) => row.mode === "daily" && row.answered_at >= todayStartIso;
   const doneTodayIds = new Set(practice.filter((row) => questionIds.has(row.question_id) && isTodayDaily(row)).map((row) => row.question_id));
   const history = [
-    ...examAnswers.map((row) => ({ questionId: row.question_id, isCorrect: Boolean(row.is_correct) })),
+    ...examAnswers.filter((row) => row.is_correct !== null).map((row) => ({ questionId: row.question_id, isCorrect: Boolean(row.is_correct) })),
     ...practice.filter((row) => !isTodayDaily(row)).map((row) => ({ questionId: row.question_id, isCorrect: row.is_correct })),
   ].filter((row) => questionIds.has(row.questionId));
   const seen = new Set(history.map((row) => row.questionId));

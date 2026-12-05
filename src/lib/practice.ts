@@ -2,7 +2,7 @@ import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { checkValue } from "@/lib/grading";
-import { formatTextAnswer } from "@/lib/text-answer";
+import { formatTextAnswer, isSelfCheck } from "@/lib/text-answer";
 
 /** 연속 정답 횟수별 다음 복습까지 간격(일). 오답이면 1일 뒤, 연속 3회 정답이면 졸업. */
 export const GRADUATION_STREAK = 3;
@@ -13,6 +13,8 @@ export type PracticeMode = "review" | "daily" | "random";
 
 export type PracticeFeedback = {
   isCorrect: boolean;
+  /** 서술형처럼 자동 채점하지 않는 문항: 모범답안만 보여 주고 오답노트·복습 일정은 건드리지 않는다 */
+  selfCheck?: boolean;
   correctLabel: string;
   correctAnswer: string;
   explanation: string | null;
@@ -72,7 +74,9 @@ export async function gradePracticeAnswer(userId: string, questionId: string, se
 
 async function gradeTextPractice(admin: ReturnType<typeof createAdminClient>, userId: string, questionId: string, answer: string, timeSpentMs: number | null, mode: PracticeMode, key: Parameters<typeof checkValue>[1] | null): Promise<PracticeFeedback> {
   if (!key) throw new PracticeError("정답 정보가 없는 문항입니다.", 422);
-  const isCorrect = checkValue(answer, key);
+  const selfCheck = isSelfCheck(key.accepted_values);
+  // 모범답안 보기 문항은 채점하지 않는다. 오늘의 문제 진행이 넘어가도록 풀이 기록만 '확인함'(true)으로 남긴다
+  const isCorrect = selfCheck || checkValue(answer, key);
   const answeredAt = new Date();
   const { error: logError } = await admin.from("practice_answers").insert({
     user_id: userId,
@@ -89,7 +93,8 @@ async function gradeTextPractice(admin: ReturnType<typeof createAdminClient>, us
     correctLabel: "",
     correctAnswer: key.correct_value ?? "",
     explanation: key.explanation?.trim() || null,
-    review: await updateReviewSchedule(admin, userId, questionId, isCorrect, answeredAt),
+    review: selfCheck ? null : await updateReviewSchedule(admin, userId, questionId, isCorrect, answeredAt),
+    selfCheck,
   };
 }
 

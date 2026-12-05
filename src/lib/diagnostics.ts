@@ -8,7 +8,7 @@ import { type DiagnosticLevel, levelLabel } from "@/lib/diagnostic-level";
 export { type DiagnosticLevel, levelLabel };
 type Rule = Database["public"]["Tables"]["diagnostic_rules"]["Row"];
 type SectionScore = { code: string; title: string; earnedScore: number; maxScore: number; correctCount: number; questionCount: number; percentage: number };
-type QuestionScore = { tags: string[]; isCorrect: boolean; awardedScore: number; maxScore: number };
+type QuestionScore = { tags: string[]; isCorrect: boolean; awardedScore: number; maxScore: number; selfCheck?: boolean };
 export type DiagnosticFeedback = {
   scope: "section" | "competency";
   code: string;
@@ -92,7 +92,7 @@ export async function generateDiagnostics(sections: SectionScore[], questions: Q
   });
 
   const aggregates = new Map<string, { earnedScore: number; maxScore: number; correctCount: number; questionCount: number }>();
-  for (const question of questions) for (const tag of question.tags) {
+  for (const question of questions.filter((item) => !item.selfCheck)) for (const tag of question.tags) {
     const current = aggregates.get(tag) ?? { earnedScore: 0, maxScore: 0, correctCount: 0, questionCount: 0 };
     current.earnedScore += question.awardedScore;
     current.maxScore += question.maxScore;

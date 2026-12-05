@@ -3,7 +3,7 @@
 import { questionReportHref } from "@/lib/report-link";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, GraduationCap, RotateCcw, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, GraduationCap, RotateCcw, XCircle } from "lucide-react";
 import { PromptText } from "@/components/prompt-text";
 import { ExplanationView } from "@/components/explanation-view";
 import type { PracticeQuestion } from "@/lib/review";
@@ -14,6 +14,7 @@ type RunnerQuestion = PracticeQuestion & { reasonLabel?: string };
 
 type Feedback = {
   isCorrect: boolean;
+  selfCheck?: boolean;
   correctLabel: string;
   correctAnswer: string;
   explanation: string | null;
@@ -144,7 +145,7 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
       {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage 원본 이미지를 그대로 보여준다 */}
       {question.imageUrl && <img className="review-image" src={question.imageUrl} alt={`${question.number}번 문제 이미지`} />}
 
-      {isText ? <div className={feedback ? (feedback.isCorrect ? "text-answer-wrap correct" : "text-answer-wrap wrong") : "text-answer-wrap"}>
+      {isText ? <div className={feedback && !feedback.selfCheck ? (feedback.isCorrect ? "text-answer-wrap correct" : "text-answer-wrap wrong") : "text-answer-wrap"}>
         <TextAnswerInput formatHint={question.answerFormatHint} value={selected ?? ""} disabled={Boolean(feedback) || submitting} onChange={(value) => setSelected(value)} onEnter={() => void submit()} note="띄어쓰기와 영문 대소문자는 채점에 영향을 주지 않아요." />
       </div> : <div className="practice-choices" role="radiogroup" aria-label="보기 선택">
         {question.choices.map((choice) => {
@@ -160,14 +161,14 @@ export function PracticeRunner({ questions, title, mode, earlyPractice = false, 
 
       {error && <p className="practice-error">{error}</p>}
 
-      {feedback && <div className={`practice-feedback ${feedback.isCorrect ? "correct" : "wrong"}`}>
+      {feedback && <div className={`practice-feedback ${feedback.selfCheck ? "selfcheck" : feedback.isCorrect ? "correct" : "wrong"}`}>
         <div className="practice-feedback-title">
-          {feedback.isCorrect ? <CheckCircle2 /> : <XCircle />}
-          <b>{feedback.isCorrect ? "정답입니다!" : "틀렸어요"}</b>
+          {feedback.selfCheck ? <FileText /> : feedback.isCorrect ? <CheckCircle2 /> : <XCircle />}
+          <b>{feedback.selfCheck ? "모범답안과 비교해 보세요" : feedback.isCorrect ? "정답입니다!" : "틀렸어요"}</b>
           {feedback.review?.graduated && feedback.review.counted && feedback.isCorrect && <span className="review-badge done"><GraduationCap />졸업</span>}
         </div>
         {isText && <p><b>내 답</b> {formatTextAnswer(selected) || "미입력"}</p>}
-        {(!feedback.isCorrect || isText) && <p><b>정답</b> {feedback.correctAnswer}</p>}
+        {(!feedback.isCorrect || isText) && <p><b>{feedback.selfCheck ? "모범답안" : "정답"}</b> {feedback.correctAnswer}</p>}
         {message && <p className="practice-review-note">{message}</p>}
         <ExplanationView text={feedback.explanation} correctLabel={feedback.correctLabel || undefined} selectedLabel={isText ? undefined : selected} reportHref={questionReportHref({ questionId: question.questionId })} />
       </div>}

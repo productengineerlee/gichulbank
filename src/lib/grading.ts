@@ -3,11 +3,11 @@ import "server-only";
 import { generateDiagnostics, type DiagnosticSummary } from "@/lib/diagnostics";
 import type { Context } from "@/lib/attempts";
 import type { Database } from "@/types/database";
-import { formatTextAnswer, gradeBlankAnswer, gradeShortAnswer, parseBlankKey } from "@/lib/text-answer";
+import { stripNumberUnit, countBlankMatches, formatTextAnswer, gradeBlankAnswer, gradeShortAnswer, isPartialBlank, isSelfCheck, parseBlankKey } from "@/lib/text-answer";
 
 type AnswerKey = Database["public"]["Tables"]["answer_keys"]["Row"];
 export type SubmittedAnswers = Record<string, string>;
-export type QuestionResult = { number: number; section: string; tags: string[]; prompt: string; imageUrl: string | null; userAnswer: string; userAnswerDisplay: string; correctAnswer: string; isCorrect: boolean; awardedScore: number; maxScore: number; explanation: string };
+export type QuestionResult = { number: number; section: string; tags: string[]; prompt: string; imageUrl: string | null; userAnswer: string; userAnswerDisplay: string; correctAnswer: string; isCorrect: boolean; awardedScore: number; maxScore: number; explanation: string; selfCheck?: boolean };
 export type SectionResult = { code: string; title: string; earnedScore: number; maxScore: number; minScore: number | null; correctCount: number; questionCount: number; percentage: number };
 export type GradingResult = { id: string; examSlug: string; examTitle: string; certificationCode: string | null; submittedAt: string; totalScore: number; maxScore: number; passingScore: number; passed: boolean; correctCount: number; answeredCount: number; questionCount: number; sections: SectionResult[]; questions: QuestionResult[]; diagnostics: DiagnosticSummary };
 
@@ -16,7 +16,7 @@ const normalize = (value: string, caseSensitive = false) => {
   return caseSensitive ? normalized : normalized.toLowerCase();
 };
 function numeric(value: string) {
-  const match = normalize(value).match(/^([-+]?\d+(?:\.\d+)?)(k|%)?$/);
+  const match = normalize(stripNumberUnit(value)).match(/^([-+]?\d+(?:\.\d+)?)(k|%)?$/);
   if (!match) return null;
   let parsed = Number(match[1]);
   if (!Number.isFinite(parsed)) return null;
@@ -29,6 +29,7 @@ function rounded(value: number, places: number) {
 }
 /** 보기 없는 문항(주관식·숫자형) 채점. 연습모드(lib/practice.ts)도 같은 규칙을 쓴다. */
 export function checkValue(user: string, key: AnswerKey) {
+  if (isSelfCheck(key.accepted_values)) return false;
   const expected = key.correct_value ?? "";
   const accepted = [expected, ...key.accepted_values].filter(Boolean);
   if (key.grading_type === "multiple_answers") {
@@ -75,6 +76,14 @@ export async function gradeExam(context: Context, submitted: SubmittedAnswers): 
     const isCorrect = Boolean(userAnswer) && (correctChoice
       ? userChoice !== undefined && (userChoice.label === correctChoice.label || key.accepted_values.includes(userChoice.label))
       : checkValue(userAnswer, key));
+    // 서술형(@selfcheck)은 점수에서 빼고, 칸별 부분 점수(@partial)는 맞은 칸 비율만큼 준다
+    const selfCheck = !correctChoice && isSelfCheck(key.accepted_values);
+    const score = Number(question.score);
+    let awardedScore = isCorrect ? score : 0;
+    if (!correctChoice && !selfCheck && !isCorrect && userAnswer && isPartialBlank(key.accepted_values)) {
+      const { matched, total } = countBlankMatches(userAnswer, key.accepted_values, key.case_sensitive);
+      awardedScore = total ? Number((score * matched / total).toFixed(2)) : 0;
+    }
     const section = sectionById.get(question.section_id);
     return {
       number: question.number,
@@ -86,9 +95,10 @@ export async function gradeExam(context: Context, submitted: SubmittedAnswers): 
       userAnswerDisplay: userChoice ? `${userChoice.label}. ${userChoice.content}` : formatTextAnswer(userAnswer) || "미응답",
       correctAnswer: correctChoice ? `${correctChoice.label}. ${correctChoice.content}` : key.correct_value ?? "",
       isCorrect,
-      awardedScore: isCorrect ? Number(question.score) : 0,
-      maxScore: Number(question.score),
+      awardedScore: selfCheck ? 0 : awardedScore,
+      maxScore: selfCheck ? 0 : score,
       explanation: key.explanation ?? "",
+      selfCheck,
     };
   });
 
@@ -103,7 +113,7 @@ export async function gradeExam(context: Context, submitted: SubmittedAnswers): 
       maxScore,
       minScore: section.min_score === null ? null : Number(section.min_score),
       correctCount: sectionQuestions.filter((question) => question.isCorrect).length,
-      questionCount: sectionQuestions.length,
+      questionCount: sectionQuestions.filter((question) => !question.selfCheck).length,
       percentage: maxScore ? Number((earnedScore / maxScore * 100).toFixed(1)) : 0,
     };
   }).filter((section) => section.questionCount > 0);
@@ -126,8 +136,8 @@ export async function gradeExam(context: Context, submitted: SubmittedAnswers): 
     passingScore,
     passed: totalScore >= passingScore && meetsSectionMinimums,
     correctCount: questionResults.filter((question) => question.isCorrect).length,
-    answeredCount: questionResults.filter((question) => question.userAnswer).length,
-    questionCount: questionResults.length,
+    answeredCount: questionResults.filter((question) => !question.selfCheck && question.userAnswer).length,
+    questionCount: questionResults.filter((question) => !question.selfCheck).length,
     sections: sectionResults,
     questions: questionResults,
     diagnostics,

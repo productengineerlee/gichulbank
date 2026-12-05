@@ -47,7 +47,7 @@ export async function loadLearningInsights(userId: string, certCode: string): Pr
     admin.from("attempt_answers").select("id,question_id,is_correct").in("attempt_id", chunk).order("id").range(from, to));
 
   const answers: Answer[] = [
-    ...examAnswers.map((row) => ({ questionId: row.question_id, isCorrect: Boolean(row.is_correct), source: "exam" as const })),
+    ...examAnswers.filter((row) => row.is_correct !== null).map((row) => ({ questionId: row.question_id, isCorrect: Boolean(row.is_correct), source: "exam" as const })),
     ...practice.map((row) => ({ questionId: row.question_id, isCorrect: row.is_correct, source: "practice" as const })),
   ];
   if (!answers.length) return { certifications: [], selected: null };
