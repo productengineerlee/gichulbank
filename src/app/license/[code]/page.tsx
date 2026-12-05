@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, PlayCircle, Star, Users } from "lucide-react";
 import { ExamHeader } from "@/components/exams/exam-header";
-import { CertSwitcher, type CertGroup } from "@/components/license/cert-switcher";
+import { CertSwitcher } from "@/components/license/cert-switcher";
 import { LicenseTabs, type LicenseTab } from "@/components/license/license-tabs";
 import { RoundQuestionStats } from "@/components/license/round-question-stats";
-import { CERT_CATEGORIES, categoryOf, menuNameOf, OTHER_CATEGORY } from "@/lib/cert-categories";
+import { categoryOf, certMenuGroups } from "@/lib/cert-categories";
 import { getCertification, listCertifications, type CertificationSchedule } from "@/lib/certifications";
 import { shortExamTitle } from "@/lib/exam-label";
 import { getCertificationStats, getWrongAnswerNotebook, type RoundStat } from "@/lib/license-stats";
@@ -81,10 +81,8 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
       : null;
   const dailyHref = user ? `/practice?mode=daily&cert=${cert.code}` : "/auth/signup";
 
-  // 자격증 선택 시트: 분야 순서대로 묶는다.
-  const groups: CertGroup[] = [...CERT_CATEGORIES, OTHER_CATEGORY]
-    .map((category) => ({ label: "menuLabel" in category ? category.menuLabel : category.label, certs: allCerts.filter((item) => categoryOf(item.code).key === category.key).map(({ code, name }) => ({ code, name: menuNameOf(code, name) })) }))
-    .filter((group) => group.certs.length > 0);
+  // 자격증 목록(왼쪽 목록·선택 시트): 과정 단위로, 급수가 나뉜 과정만 묶는다.
+  const groups = certMenuGroups(allCerts.map(({ code, name }) => ({ code, name })));
 
   const roundsPanel = (
     <div>
@@ -284,30 +282,35 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
         {/* 넓은 화면: 왼쪽에 자격증 목록 */}
         <nav aria-label="자격증 목록" className="hidden lg:block">
           <div className="sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto py-8">
-            {/* 분야별로 접고 펼친다. 지금 보는 자격증이 든 분야만 처음에 펼쳐 둔다. */}
-            {groups.filter((group) => group.certs.length > 0).map((group) => (
-              <details key={group.label} open={group.certs.some((item) => item.code === cert.code)} className="group mb-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-ink hover:bg-paper/70 [&::-webkit-details-marker]:hidden">
-                  <span>{group.label}</span>
-                  <span className="flex items-center gap-1 text-xs font-normal text-mute">
-                    {group.certs.length}
-                    <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-                  </span>
-                </summary>
-                <div className="pb-2 pl-2">
-                  {group.certs.map((item) => (
-                    <Link
-                      key={item.code}
-                      href={`/license/${item.code}`}
-                      aria-current={item.code === cert.code ? "page" : undefined}
-                      className={`block rounded-lg px-3 py-2 text-sm ${item.code === cert.code ? "bg-paper font-semibold text-ink" : "text-ink-soft hover:bg-paper/70 hover:text-ink"}`}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-            ))}
+            {/* 과정마다 한 줄. 급수가 나뉜 과정만 접고 펼치며, 지금 보는 자격증이 든 과정은 처음부터 펼쳐 둔다. */}
+            {groups.map((group) => {
+              if (group.certs.length === 1 && group.key === group.certs[0].code) {
+                const item = group.certs[0];
+                const active = item.code === cert.code;
+                return (
+                  <Link key={group.key} href={`/license/${item.code}`} aria-current={active ? "page" : undefined}
+                    className={`mb-1 block rounded-lg px-3 py-2 text-[13px] font-semibold ${active ? "bg-paper text-ink" : "text-ink hover:bg-paper/70"}`}>
+                    {group.label}
+                  </Link>
+                );
+              }
+              return (
+                <details key={group.key} open={group.certs.some((item) => item.code === cert.code)} className="group mb-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-[13px] font-semibold text-ink hover:bg-paper/70 [&::-webkit-details-marker]:hidden">
+                    <span>{group.label}</span>
+                    <ChevronDown className="size-4 text-mute transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <div className="pb-1 pl-2">
+                    {group.certs.map((item) => (
+                      <Link key={item.code} href={`/license/${item.code}`} aria-current={item.code === cert.code ? "page" : undefined}
+                        className={`block rounded-lg px-3 py-2 text-sm ${item.code === cert.code ? "bg-paper font-semibold text-ink" : "text-ink-soft hover:bg-paper/70 hover:text-ink"}`}>
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
           </div>
         </nav>
 

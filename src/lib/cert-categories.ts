@@ -3,7 +3,7 @@
  * 새 자격증을 추가하면 아래 codes 에 자격증 code 를 넣는다. 어디에도 없으면 "기타"로 묶인다.
  */
 export const CERT_CATEGORIES = [
-  { key: "history", label: "한국사", menuLabel: "한국사능력검정시험", codes: ["korean-history", "korean-history-basic"] },
+  { key: "history", label: "한국사", codes: ["korean-history", "korean-history-basic"] },
   { key: "welfare", label: "사회복지·상담", codes: ["sabok1", "jiksang1", "jiksang2"] },
   { key: "yleader", label: "청소년지도사", codes: ["yleader1", "yleader2", "yleader3"] },
   { key: "ycounsel", label: "청소년상담사", codes: ["ycounsel1", "ycounsel2", "ycounsel3"] },
@@ -13,15 +13,37 @@ export const CERT_CATEGORIES = [
   { key: "insurance", label: "보험·농업", codes: ["loss-assessor"] },
 ] as const;
 
-/** 자격증 목록 메뉴(왼쪽 목록·선택 시트)에서만 쓰는 짧은 이름. 분류 제목이 시험 이름을 대신한다. */
-const MENU_NAMES: Record<string, string> = {
-  "korean-history": "심화", "korean-history-basic": "기본",
-  yleader1: "1급", yleader2: "2급", yleader3: "3급",
-  ycounsel1: "1급", ycounsel2: "2급", ycounsel3: "3급",
-};
+/**
+ * 자격증 목록 메뉴(왼쪽 목록·선택 시트)에서 한 과정으로 묶는 급수·종류.
+ * 여기 있는 과정만 펼침 목록이 되고, 나머지 자격증은 한 줄짜리 항목이 된다.
+ * 새 급수가 생기면 codes 와 names(메뉴에 보일 짧은 이름)에 넣는다.
+ */
+export const CERT_FAMILIES = [
+  { key: "korean-history", label: "한국사능력검정시험", codes: ["korean-history", "korean-history-basic"], names: { "korean-history": "심화", "korean-history-basic": "기본" } },
+  { key: "jiksang", label: "직업상담사", codes: ["jiksang1", "jiksang2"], names: { jiksang1: "1급", jiksang2: "2급" } },
+  { key: "yleader", label: "청소년지도사", codes: ["yleader1", "yleader2", "yleader3"], names: { yleader1: "1급", yleader2: "2급", yleader3: "3급" } },
+  { key: "ycounsel", label: "청소년상담사", codes: ["ycounsel1", "ycounsel2", "ycounsel3"], names: { ycounsel1: "1급", ycounsel2: "2급", ycounsel3: "3급" } },
+] as const satisfies readonly { key: string; label: string; codes: readonly string[]; names: Record<string, string> }[];
 
-export function menuNameOf(code: string, name: string) {
-  return MENU_NAMES[code] ?? name;
+export type CertMenuGroup = { key: string; label: string; certs: { code: string; name: string }[] };
+
+/**
+ * 자격증 목록 메뉴. 분야 순서(CERT_CATEGORIES)대로 늘어놓되, 급수가 나뉜 과정은 한 묶음으로 모은다.
+ * 묶음이 아닌 자격증은 certs 가 하나이고 label 이 자격증 이름이다.
+ */
+export function certMenuGroups(certs: { code: string; name: string }[]): CertMenuGroup[] {
+  const order = new Map<string, number>(CERT_CATEGORIES.flatMap((category) => category.codes as readonly string[]).map((code, index) => [code, index]));
+  const sorted = [...certs].sort((a, b) => (order.get(a.code) ?? 999) - (order.get(b.code) ?? 999));
+  const groups: CertMenuGroup[] = [];
+  for (const cert of sorted) {
+    const family = CERT_FAMILIES.find((item) => (item.codes as readonly string[]).includes(cert.code));
+    if (!family) { groups.push({ key: cert.code, label: cert.name, certs: [{ code: cert.code, name: cert.name }] }); continue; }
+    if (groups.some((group) => group.key === family.key)) continue;
+    const names = family.names as Record<string, string>;
+    const members = (family.codes as readonly string[]).filter((code) => certs.some((item) => item.code === code));
+    groups.push({ key: family.key, label: family.label, certs: members.map((code) => ({ code, name: names[code] ?? certs.find((item) => item.code === code)!.name })) });
+  }
+  return groups;
 }
 
 export const OTHER_CATEGORY = { key: "etc", label: "기타" } as const;

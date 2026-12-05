@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, ChevronDown, X } from "lucide-react";
+import type { CertMenuGroup } from "@/lib/cert-categories";
 
-export type CertGroup = { label: string; certs: { code: string; name: string }[] };
-
-/** 자격증 이름을 누르면 아래에서 분야별 자격증 목록 시트가 올라온다(모바일·태블릿). */
-export function CertSwitcher({ current, groups }: { current: { code: string; name: string }; groups: CertGroup[] }) {
+/** 자격증 이름을 누르면 아래에서 과정별 자격증 목록 시트가 올라온다(모바일·태블릿). 급수가 나뉜 과정은 제목 아래 급수를 보여 준다. */
+export function CertSwitcher({ current, groups }: { current: { code: string; name: string }; groups: CertMenuGroup[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -47,26 +46,29 @@ export function CertSwitcher({ current, groups }: { current: { code: string; nam
                 <button type="button" onClick={() => setOpen(false)} className="-mr-2 rounded-md p-2 text-mute hover:text-ink" aria-label="닫기"><X className="size-5" /></button>
               </div>
             </div>
-            {groups.map((group) => (
-              <div key={group.label} className="pb-1">
-                <p className="px-5 pt-3 pb-1 text-xs font-medium text-mute">{group.label}</p>
-                {group.certs.map((cert) => {
-                  const active = cert.code === current.code;
-                  return (
-                    <Link
-                      key={cert.code}
-                      href={`/license/${cert.code}`}
-                      onClick={() => setOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex min-h-12 items-center justify-between px-5 text-[15px] ${active ? "font-semibold text-accent" : "text-ink active:bg-paper"}`}
-                    >
-                      {cert.name}
-                      {active && <Check className="size-4" aria-hidden />}
-                    </Link>
-                  );
-                })}
-              </div>
-            ))}
+            {groups.map((group) => {
+              const single = group.certs.length === 1 && group.key === group.certs[0].code;
+              return (
+                <div key={group.key} className={single ? "" : "pb-1"}>
+                  {!single && <p className="px-5 pt-3 pb-1 text-[15px] font-semibold text-ink">{group.label}</p>}
+                  {group.certs.map((item) => {
+                    const active = item.code === current.code;
+                    return (
+                      <Link
+                        key={item.code}
+                        href={`/license/${item.code}`}
+                        onClick={() => setOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex min-h-12 items-center justify-between text-[15px] ${single ? "px-5 font-semibold" : "pr-5 pl-9"} ${active ? "font-semibold text-accent" : single ? "text-ink active:bg-paper" : "text-ink-soft active:bg-paper"}`}
+                      >
+                        {single ? group.label : item.name}
+                        {active && <Check className="size-4" aria-hidden />}
+                      </Link>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
