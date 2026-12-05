@@ -1,0 +1,4 @@
+.notice-pin{flex-shrink:0;font-size:11px;font-weight:700;color:#a2522e;background:#f7ece6;border-radius:6px;padding:3px 7px}
+.notice-date{flex-shrink:0;font-size:12px;color:#858a91}
+.notice-cert-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;background:#1f2328;color:#fff;font-weight:700;font-size:13px;padding:11px 18px;border-radius:6px}
+.notice-cert-link:hover{background:#4b5058}

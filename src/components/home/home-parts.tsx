@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Star, Users } from "lucide-react";
+import { ArrowRight, ChevronRight, Star, Users } from "lucide-react";
 import { signOut } from "@/app/auth/actions";
 import type { CertificationSummary } from "@/lib/certifications";
 import type { CertificationProof } from "@/lib/reviews";
@@ -19,6 +19,7 @@ export function HomeHeader({ loggedIn, isAdmin = false }: { loggedIn: boolean; i
           <Link className={NAV_LINK} href="/license">기출문제</Link>
           {loggedIn && <Link className={NAV_LINK} href="/review">오답노트</Link>}
           {loggedIn && <Link className={NAV_LINK} href="/mypage">학습 분석</Link>}
+          <Link className={NAV_LINK} href="/notices">공지</Link>
           <Link className={NAV_LINK} href="/qna">개선요청</Link>
           {isAdmin && <Link className={NAV_LINK} href="/admin">관리자</Link>}
         </nav>
@@ -110,10 +111,26 @@ export function HomeFooter() {
         <nav className="flex gap-4">
           <Link className="hover:text-ink" href="/terms">이용약관</Link>
           <Link className="font-semibold text-ink-soft hover:text-ink" href="/privacy">개인정보처리방침</Link>
+          <Link className="hover:text-ink" href="/notices">공지사항</Link>
           <Link className="hover:text-ink" href="/qna">개선요청</Link>
         </nav>
         <p className="w-full text-xs">본 서비스는 각 시험의 공식 사이트가 아닌 학습용 서비스입니다. 기출문제의 저작권은 각 시험 시행기관에 있습니다. © 2026 기출뱅크</p>
       </div>
     </footer>
+  );
+}
+
+/** 메인 화면 상단 띠. 최근 30일 안에 올라온 최신 공지 하나를 보여 준다(기간 거르기는 getLatestNotice). */
+export function NoticeBanner({ notice }: { notice: { id: string; title: string; publishedAt: string } | null }) {
+  if (!notice) return null;
+  return (
+    <div className="border-b border-rule bg-accent-soft">
+      <Link href={`/notices/${notice.id}`} className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-2.5 text-sm text-ink hover:underline">
+        <span className="shrink-0 rounded-md bg-accent px-1.5 py-0.5 text-[11px] font-bold text-white">공지</span>
+        <span className="min-w-0 truncate font-medium">{notice.title}</span>
+        <span className="ml-auto hidden shrink-0 text-xs text-mute sm:inline">{new Date(notice.publishedAt).toLocaleDateString("ko-KR")}</span>
+        <ChevronRight className="size-4 shrink-0 text-mute" aria-hidden />
+      </Link>
+    </div>
   );
 }

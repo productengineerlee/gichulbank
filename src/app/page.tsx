@@ -7,7 +7,8 @@ import { loadLearningInsights, loadStudyStreak } from "@/lib/insights";
 import { GuestHome } from "@/components/home/guest-home";
 import { MemberHome, type MemberSummary } from "@/components/home/member-home";
 import { ExamHeader } from "@/components/exams/exam-header";
-import { HomeFooter } from "@/components/home/home-parts";
+import { HomeFooter, NoticeBanner } from "@/components/home/home-parts";
+import { getLatestNotice } from "@/lib/notices";
 
 export const dynamic = "force-dynamic";
 
@@ -37,12 +38,13 @@ async function loadMemberSummary(supabase: Awaited<ReturnType<typeof createClien
 
 export default async function Home() {
   const supabase = await createClient();
-  const [{ data: { user } }, certifications] = await Promise.all([supabase.auth.getUser(), listCertifications()]);
+  const [{ data: { user } }, certifications, latestNotice] = await Promise.all([supabase.auth.getUser(), listCertifications(), getLatestNotice()]);
   const proofs = await getCertificationProofs(certifications.map((cert) => cert.id));
 
   return (
     <div className="min-h-screen bg-white text-ink-soft">
       <ExamHeader />
+      <NoticeBanner notice={latestNotice} />
       <main>
         {user
           ? <MemberHome summary={await loadMemberSummary(supabase, user.id, user.email)} certifications={certifications} proofs={proofs} />

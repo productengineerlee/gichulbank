@@ -321,3 +321,61 @@ export async function setReviewHiddenAction(formData: FormData) {
   revalidatePath("/admin/reviews");
   redirectMessage(returnTo, "saved", hidden ? "후기를 숨겼습니다." : "후기를 다시 공개했습니다.");
 }
+
+/** 관리자 화면의 datetime-local(한국 시간)을 UTC ISO 문자열로. 비우면 지금. */
+function kstInputToIso(value: string) {
+  if (!value) return new Date().toISOString();
+  const date = new Date(`${value}:00+09:00`);
+  if (Number.isNaN(date.getTime())) throw new Error("게시일이 올바르지 않습니다.");
+  return date.toISOString();
+}
+
+function noticeInput(formData: FormData) {
+  const title = text(formData, "title");
+  const content = text(formData, "content");
+  if (!title) throw new Error("제목을 입력해 주세요.");
+  if (!content) throw new Error("본문을 입력해 주세요.");
+  return {
+    title,
+    content,
+    certification_id: nullable(formData, "certificationId"),
+    is_published: formData.get("isPublished") === "on",
+    is_pinned: formData.get("isPinned") === "on",
+    published_at: kstInputToIso(text(formData, "publishedAt")),
+  };
+}
+
+function revalidateNotices() {
+  revalidatePath("/admin/notices");
+  revalidatePath("/notices", "layout");
+  revalidatePath("/");
+}
+
+export async function createNoticeAction(formData: FormData) {
+  const user = await assertAdminAction();
+  const returnTo = "/admin/notices";
+  const input = parseOrRedirect(returnTo, () => noticeInput(formData));
+  const { error } = await createAdminClient().from("notices").insert({ ...input, created_by: user.id });
+  if (error) redirectMessage(returnTo, "error", `공지 등록 실패: ${error.message}`);
+  revalidateNotices();
+  redirectMessage(returnTo, "saved", input.is_published ? "공지를 게시했습니다." : "공지를 비공개로 저장했습니다.");
+}
+
+export async function updateNoticeAction(formData: FormData) {
+  await assertAdminAction();
+  const id = text(formData, "id");
+  const returnTo = `/admin/notices?edit=${encodeURIComponent(id)}`;
+  const input = parseOrRedirect(returnTo, () => noticeInput(formData));
+  const { error } = await createAdminClient().from("notices").update(input).eq("id", id);
+  if (error) redirectMessage(returnTo, "error", `공지 저장 실패: ${error.message}`);
+  revalidateNotices();
+  redirectMessage("/admin/notices", "saved", "공지를 저장했습니다.");
+}
+
+export async function deleteNoticeAction(formData: FormData) {
+  await assertAdminAction();
+  const { error } = await createAdminClient().from("notices").delete().eq("id", text(formData, "id"));
+  if (error) redirectMessage("/admin/notices", "error", `공지 삭제 실패: ${error.message}`);
+  revalidateNotices();
+  redirectMessage("/admin/notices", "saved", "공지를 삭제했습니다.");
+}

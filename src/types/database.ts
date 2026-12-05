@@ -27,6 +27,7 @@ export interface Database {
       certification_schedules: Table<{ id: string; certification_id: string; round_name: string; exam_date: string | null; apply_start: string | null; apply_end: string | null; notes: string | null; memo: string | null; sort_order: number; created_at: string }>;
       question_stat_seed: Table<{ question_id: string; attempt_count: number; correct_count: number }>;
       qna_posts: Table<{ id: string; user_id: string; certification_id: string | null; question_id: string | null; request_type: string | null; title: string; content: string; is_active: boolean; created_at: string; updated_at: string }>;
+      notices: Table<{ id: string; title: string; content: string; certification_id: string | null; is_published: boolean; is_pinned: boolean; published_at: string; created_by: string | null; created_at: string; updated_at: string }>;
       qna_comments: Table<{ id: string; post_id: string; user_id: string; content: string; is_active: boolean; created_at: string; updated_at: string }>;
       exam_reviews: Table<{ id: string; user_id: string; certification_id: string; exam_id: string; attempt_id: string | null; rating: number; comment: string | null; is_hidden: boolean; created_at: string; updated_at: string }>;
       review_items: Table<{ user_id: string; question_id: string; wrong_count: number; correct_streak: number; last_wrong_at: string; next_review_at: string; graduated_at: string | null; created_at: string; updated_at: string }>;
