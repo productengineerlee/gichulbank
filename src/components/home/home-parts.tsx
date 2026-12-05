@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, Star, Users } from "lucide-react";
 import { signOut } from "@/app/auth/actions";
 import type { CertificationSummary } from "@/lib/certifications";
 import type { CertificationProof } from "@/lib/reviews";
-import { categoriesIn, categoryOf } from "@/lib/cert-categories";
+import { certMenuGroups } from "@/lib/cert-categories";
 import { CertCategoryFilter } from "./cert-category-filter";
 
 const NAV_LINK = "rounded-md px-3 py-2 text-ink-soft hover:bg-black/[0.04] hover:text-ink";
@@ -53,18 +53,19 @@ export function ProofBadges({ proof, className = "" }: { proof?: CertificationPr
 }
 
 export function CertGrid({ certifications, loggedIn, proofs }: { certifications: CertificationSummary[]; loggedIn: boolean; proofs?: Record<string, CertificationProof> }) {
-  const categories = categoriesIn(certifications.map((cert) => cert.code));
-  const order = new Map(categories.map((category, index) => [category.key, index]));
-  // 분야 순서대로 묶고, 같은 분야 안에서는 원래(가나다) 순서를 유지한다.
-  const sorted = [...certifications].sort((a, b) => (order.get(categoryOf(a.code).key) ?? 0) - (order.get(categoryOf(b.code).key) ?? 0));
+  // 칩은 과정 단위(자격증 목록 메뉴와 같은 묶음). 급수가 나뉜 과정만 여러 카드를 묶는다.
+  const courses = certMenuGroups(certifications.map(({ code, name }) => ({ code, name })));
+  const courseOf = new Map(courses.flatMap((course) => course.certs.map((item) => [item.code, course.key] as const)));
+  const position = new Map(courses.flatMap((course) => course.certs.map((item) => item.code)).map((code, index) => [code, index]));
+  const sorted = [...certifications].sort((a, b) => (position.get(a.code) ?? 0) - (position.get(b.code) ?? 0));
+  const categories = courses.map((course) => ({ key: course.key, label: course.label, count: course.certs.length }));
   return (
     <CertCategoryFilter
       categories={categories}
-      items={sorted.map((cert) => ({ key: cert.code, category: categoryOf(cert.code).key, node: (
+      items={sorted.map((cert) => ({ key: cert.code, category: courseOf.get(cert.code) ?? cert.code, node: (
         <article className="flex w-full flex-col rounded-xl border border-rule bg-white p-6 transition-colors hover:border-ink/25">
-          <p className="text-xs font-medium text-mute">{categoryOf(cert.code).label}</p>
           {/* 이름이 길면 배지가 다음 줄로 내려가 이름이 글자 중간에서 끊기지 않게 한다 */}
-          <div className="mt-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
             <h3 className="text-lg font-bold tracking-tight text-ink [word-break:keep-all]">{cert.name}</h3>
             <ProofBadges proof={proofs?.[cert.id]} className="mt-0.5" />
           </div>

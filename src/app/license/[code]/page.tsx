@@ -5,7 +5,7 @@ import { ExamHeader } from "@/components/exams/exam-header";
 import { CertSwitcher } from "@/components/license/cert-switcher";
 import { LicenseTabs, type LicenseTab } from "@/components/license/license-tabs";
 import { RoundQuestionStats } from "@/components/license/round-question-stats";
-import { categoryOf, certMenuGroups } from "@/lib/cert-categories";
+import { certMenuGroups } from "@/lib/cert-categories";
 import { getCertification, listCertifications, type CertificationSchedule } from "@/lib/certifications";
 import { shortExamTitle } from "@/lib/exam-label";
 import { getCertificationStats, getWrongAnswerNotebook, type RoundStat } from "@/lib/license-stats";
@@ -315,9 +315,8 @@ export default async function LicenseDetailPage({ params }: { params: Promise<{ 
         </nav>
 
         <main className="min-w-0 px-5 pt-5 pb-28 lg:px-0 lg:pt-8 lg:pb-16">
-          <p className="text-xs font-medium text-mute">{categoryOf(cert.code).label}</p>
-          <div className="mt-0.5 lg:hidden"><CertSwitcher current={{ code: cert.code, name: cert.name }} groups={groups} /></div>
-          <h1 className="mt-0.5 hidden text-[26px] font-bold tracking-tight text-ink lg:block">{cert.name}</h1>
+          <div className="lg:hidden"><CertSwitcher current={{ code: cert.code, name: cert.name }} groups={groups} /></div>
+          <h1 className="hidden text-[26px] font-bold tracking-tight text-ink lg:block">{cert.name}</h1>
           {cert.description && <p className="mt-1 line-clamp-2 text-sm text-mute [word-break:keep-all]">{cert.description}</p>}
 
           <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-medium">
