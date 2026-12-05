@@ -1,0 +1,2477 @@
+{
+  "1": {
+    "gyosi": 2,
+    "gyosiNumber": 1,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 1,
+    "stem": "학습의 정의에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "학습은 직접적으로 관찰 가능해야 한다."
+      },
+      {
+        "label": 2,
+        "content": "성숙에 의한 변화는 학습이 아니다."
+      },
+      {
+        "label": 3,
+        "content": "수행(performance)이 없어도 학습은 일어날 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "행동 변화는 학습 경험 후에 즉시 일어나지 않아도 된다."
+      },
+      {
+        "label": 5,
+        "content": "약물에 의한 일시적 신체 변화는 학습의 범주에 포함되지 않는다."
+      }
+    ],
+    "answer": 1
+  },
+  "2": {
+    "gyosi": 2,
+    "gyosiNumber": 2,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 1,
+    "stem": "손다이크(E. Thorndike)의 이론적 관점에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "학습은 통찰적이라기보다 점진적이다."
+      },
+      {
+        "label": 2,
+        "content": "학습된 반응은 이미 형성된 방향으로 일어나기 쉽다."
+      },
+      {
+        "label": 3,
+        "content": "자극과 반응 간 연합은 연습만으로도 강화된다."
+      },
+      {
+        "label": 4,
+        "content": "문제해결을 하는데 걸리는 시간은 시행 횟수가 증가함에 따라 체계적으로 증가한다."
+      },
+      {
+        "label": 5,
+        "content": "반응 다음에 만족스러운 사상태(satisfying state of affairs)가 따라오면 자극과의 연결 강도가 높아진다."
+      }
+    ],
+    "answer": 4
+  },
+  "3": {
+    "gyosi": 2,
+    "gyosiNumber": 3,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 1,
+    "stem": "처벌에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "타임아웃(time-out)은 정적 처벌의 하나이다."
+      },
+      {
+        "label": 2,
+        "content": "처벌 전 사전 경고를 하는 것이 효과적이다."
+      },
+      {
+        "label": 3,
+        "content": "행동과 처벌 간 시간 간격이 길수록 처벌의 효과는 떨어진다."
+      },
+      {
+        "label": 4,
+        "content": "처벌 받는 행동은 분명하고 구체적인 용어로 제시되어야 한다."
+      },
+      {
+        "label": 5,
+        "content": "처벌 받는 행동이 받아들여질 수 없는 이유에 대해 설명해 주어야 한다."
+      }
+    ],
+    "answer": 1
+  },
+  "4": {
+    "gyosi": 2,
+    "gyosiNumber": 4,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 1,
+    "stem": "학습된 무기력(learned helplessness)에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 인간을 포함한 많은 종의 동물들에서 발견할 수 있다.\nㄴ. 학습된 무기력이 높은 사람은 실패의 원인을 노력 부족으로 생각한다.\nㄷ. 통제 불가능한 상황에서 혐오자극에 반복적으로 노출되면 발생할 수 있다.\nㄹ. 인간의 경우 삶의 다양한 시도들이 좌절되어 무기력하고, 움츠러들며, 마지막에는 포기해 버리는 특징이 있다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄹ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "5": {
+    "gyosi": 2,
+    "gyosiNumber": 5,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 2,
+    "stem": "고전적 조건형성의 적용 사례로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "범죄 뉴스에서 특정 국가의 사람을 보면 그 국가 국민에 대한 편견이 형성된다."
+      },
+      {
+        "label": 2,
+        "content": "노란색 옷을 입고 등교한 날 시험을 잘 보면, 시험 보는 날은 노란색 옷을 입는다."
+      },
+      {
+        "label": 3,
+        "content": "아이가 토끼 옆에 있을 때 갑자기 큰 소리에 노출되면, 토끼에 대한 공포가 형성된다."
+      },
+      {
+        "label": 4,
+        "content": "멋진 아이돌 가수가 특정 제품을 광고하면, 그 제품에 대한 긍정적 이미지가 형성된다."
+      },
+      {
+        "label": 5,
+        "content": "A는 열 살 때 오이를 먹고 몇 시간 뒤 독감에 걸렸다. 그 후 A는 오이를 싫어하게 되었다."
+      }
+    ],
+    "answer": 2
+  },
+  "6": {
+    "gyosi": 2,
+    "gyosiNumber": 6,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 2,
+    "stem": "다음 실험에서 밑줄 친 부분과 고전적 조건형성의 개념을 옳게 짝지은 것은?\n:::box\n파블로프(I. Pavlov)는 배고픈 개에게 고기를 주기 바로 전에 똑딱거리는 메트로놈을 반복적으로 들려주었다. 실험 초반에는 메트로놈의 똑딱거리는 소리가 개에게 침을 흘리게 하지 않았으나, ㉠고기를 줄 때는 개가 ㉡침을 흘렸다. 그러나 결국 개는 고기를 받기 전에 똑딱거리는 ㉢메트로놈 소리만 들려도 ㉣침을 흘리게 되었다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "㉠ - 조건 자극, ㉡ - 무조건 반응"
+      },
+      {
+        "label": 2,
+        "content": "㉠ - 무조건 자극, ㉣ - 무조건 반응"
+      },
+      {
+        "label": 3,
+        "content": "㉡ - 무조건 반응, ㉢ - 조건 자극"
+      },
+      {
+        "label": 4,
+        "content": "㉡ - 조건 반응, ㉣ - 무조건 반응"
+      },
+      {
+        "label": 5,
+        "content": "㉢ - 무조건 자극, ㉣ - 무조건 반응"
+      }
+    ],
+    "answer": 3
+  },
+  "7": {
+    "gyosi": 2,
+    "gyosiNumber": 7,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 2,
+    "stem": "고전적 조건형성에서 다음 설명에 해당하는 개념은?\n:::box\n메트로놈 소리와 고기를 짝 짓는다. 고기는 배고픈 개에게 침을 흘리게 할 것이고, 메트로놈 소리와 고기가 몇 차례 짝 지어지면 메트로놈 소리만 제시하여도 개는 침을 흘린\n다. 이후 새로운 조건 자극인 반짝이는 불빛과 이전의 조건 자극(메트로놈 소리)을 짝짓는다. 이 시행을 몇 차례 반복하면 개는 반짝이는 불빛만 제시하여도 침을 흘린다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "변별"
+      },
+      {
+        "label": 2,
+        "content": "일반화"
+      },
+      {
+        "label": 3,
+        "content": "제지 조건화"
+      },
+      {
+        "label": 4,
+        "content": "차별적 강화"
+      },
+      {
+        "label": 5,
+        "content": "고차적 조건화"
+      }
+    ],
+    "answer": 5
+  },
+  "8": {
+    "gyosi": 2,
+    "gyosiNumber": 8,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 2,
+    "stem": "다음 과정에 관한 이요인 이론(two-factor theory; O. Mowrer)의 설명으로 옳지 않은 것은?\n:::box\nA방에 개가 있다. 그 방의 불빛이 꺼지고 잠시 후 개는 전기충격을 받는다. 곧 개는 장벽을 뛰어넘어 전기충격이 없는 B방으로 간다. 이 과정을 도식화하면 다음과 같다. 신호 자극 반응 강화 → → → (불빛이 꺼짐) (전기충격) (고통) (고통으로부터의 도피)\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "고통은 전기충격에 대한 조건 반응이 된다."
+      },
+      {
+        "label": 2,
+        "content": "개가 장벽을 뛰어넘는 것은 부적 강화력을 가진다."
+      },
+      {
+        "label": 3,
+        "content": "불빛이 꺼지는 것은 고통에 대한 조건 자극이 된다."
+      },
+      {
+        "label": 4,
+        "content": "고전적 조건화와 조작적 조건화라는 두 종류의 학습 경험이 관여한다."
+      },
+      {
+        "label": 5,
+        "content": "개가 장벽을 뛰어넘는 것은 공포를 종결시키는 활동을 학습한 것으로 해결학습(solution learning)에 해당된다."
+      }
+    ],
+    "answer": 1
+  },
+  "9": {
+    "gyosi": 2,
+    "gyosiNumber": 9,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 3,
+    "stem": "다음 사례에 해당하는 강화계획은?\n:::box\nA학급에서 B교사는 칭찬스티커 10개를 모은 모둠에게 떡볶이 쿠폰을 준다. 또한 10권의 책을 읽은 학생에게 독서상을 준다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "연속강화"
+      },
+      {
+        "label": 2,
+        "content": "고정간격강화"
+      },
+      {
+        "label": 3,
+        "content": "변동간격강화"
+      },
+      {
+        "label": 4,
+        "content": "고정비율강화"
+      },
+      {
+        "label": 5,
+        "content": "변동비율강화"
+      }
+    ],
+    "answer": 4
+  },
+  "10": {
+    "gyosi": 2,
+    "gyosiNumber": 10,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 3,
+    "stem": "프리맥 원리(Premack principle)에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 높은 빈도로 나타나는 행동이 낮은 빈도로 나타나는 행동을 강화할 수 있다.\nㄴ. 일차 강화물과 이차 강화물을 구분한다.\nㄷ. 행동의 강화적 속성을 결정하는 것은 상대적 가치이다.\nㄹ. 좋아하는 활동을 덜 좋아하는 활동의 강화인으로 활용한다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "11": {
+    "gyosi": 2,
+    "gyosiNumber": 11,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 3,
+    "stem": "관찰학습에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "모델의 행동을 관찰함으로써 학습하는 것이다."
+      },
+      {
+        "label": 2,
+        "content": "인간 외의 동물들도 관찰을 통해 학습할 수 있다."
+      },
+      {
+        "label": 3,
+        "content": "인간은 모델이 매력적이고 유명한 사람일 때 더 잘 배우는 경향이 있다."
+      },
+      {
+        "label": 4,
+        "content": "연령도 관찰학습에 영향을 미치는데, 생활 연령이 정신 연령보다 더 중요하다."
+      },
+      {
+        "label": 5,
+        "content": "비숙련 모델(unskilled model)은 관찰자에게 모델의 성공뿐만 아니라 실패로부터도 배우게 한다."
+      }
+    ],
+    "answer": 4
+  },
+  "12": {
+    "gyosi": 2,
+    "gyosiNumber": 12,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 3,
+    "stem": "관찰학습의 과정을 순서대로 옳게 나열한 것은?\n:::box\nㄱ. 학습한 것에 대한 인지적 시연\nㄴ. 모델에 대한 주의\nㄷ. 학습한 것에 대한 동기화\nㄹ. 관찰한 것의 파지\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄴ - ㄱ - ㄹ - ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ - ㄷ - ㄹ - ㄱ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ - ㄹ - ㄱ - ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄷ - ㄴ - ㄱ - ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄷ - ㄴ - ㄹ - ㄱ"
+      }
+    ],
+    "answer": 3
+  },
+  "13": {
+    "gyosi": 2,
+    "gyosiNumber": 13,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 3,
+    "stem": "통찰학습에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "문제해결에서 정신적 숙고의 과정을 거친다."
+      },
+      {
+        "label": 2,
+        "content": "미해결에서 해결로의 전환은 서서히 단계적으로 나타난다."
+      },
+      {
+        "label": 3,
+        "content": "통찰로 얻은 원리는 구조적으로 유사한 문제에 쉽게 적용할 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "통찰로 얻은 해결책은 상당한 시간 동안 유지된다."
+      },
+      {
+        "label": 5,
+        "content": "통찰로 얻은 해결책에 기초한 수행은 대개 부드럽고 오류가 없다."
+      }
+    ],
+    "answer": 2
+  },
+  "14": {
+    "gyosi": 2,
+    "gyosiNumber": 14,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 4,
+    "stem": "학습과 인지구조에 관한 비고츠키(L. Vygotsky)의 주장으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "언어나 상징과 같은 문화적 도구의 중요성을 강조한다."
+      },
+      {
+        "label": 2,
+        "content": "근접발달영역(ZPD)에서 학습이 이루어진다."
+      },
+      {
+        "label": 3,
+        "content": "지식은 혼자 발견하기보다 타인과의 상호작용을 통해 전수된다."
+      },
+      {
+        "label": 4,
+        "content": "사회와 문화적 맥락에서의 학습에 초점을 둔다."
+      },
+      {
+        "label": 5,
+        "content": "동화와 조절을 통해 인지구조의 성장이 일어난다."
+      }
+    ],
+    "answer": 5
+  },
+  "15": {
+    "gyosi": 2,
+    "gyosiNumber": 15,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 4,
+    "stem": "앳킨슨과 쉬프린(R. Atkinson & R. Shiffrin)의 기억에 관한 설명으로 옳은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "감각등록기(sensory register)는 주의를 기울이는 동안만 유지된다."
+      },
+      {
+        "label": 2,
+        "content": "단기기억은 매우 짧은 시간동안 매우 많은 정보를 저장한다."
+      },
+      {
+        "label": 3,
+        "content": "일화기억(episodic memory)은 개인적 경험을 담은 단기기억이다."
+      },
+      {
+        "label": 4,
+        "content": "장기기억의 저장용량은 기존에 저장된 정보가 많을수록 줄어든다."
+      },
+      {
+        "label": 5,
+        "content": "새로운 정보는 단기기억을 거친 다음에 장기기억으로 이동한다."
+      }
+    ],
+    "answer": 5
+  },
+  "16": {
+    "gyosi": 2,
+    "gyosiNumber": 16,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 4,
+    "stem": "다음 학습 전략은?\n:::box\n○ 정보를 단기기억에서 장기기억으로 저장하는 방법\n○ 어떤 정보를 반복적으로 되새기는 과정\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "암송(rehearsal)"
+      },
+      {
+        "label": 2,
+        "content": "정교화(elaboration)"
+      },
+      {
+        "label": 3,
+        "content": "청킹(chunking)"
+      },
+      {
+        "label": 4,
+        "content": "재조직화(reorganization)"
+      },
+      {
+        "label": 5,
+        "content": "군집화(clustering)"
+      }
+    ],
+    "answer": 1
+  },
+  "17": {
+    "gyosi": 2,
+    "gyosiNumber": 17,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 4,
+    "stem": "기억의 역행간섭(retroactive interference)에 해당하는 사례는?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "단어목록을 외웠는데 제일 앞 단어만 기억난다."
+      },
+      {
+        "label": 2,
+        "content": "교통사고를 겪은 순간이 잘 기억나지 않는다."
+      },
+      {
+        "label": 3,
+        "content": "A의 첫인상은 뚜렷한데 가장 마지막 인상은 희미하다."
+      },
+      {
+        "label": 4,
+        "content": "술에 취한 이후에 있었던 일이 기억나지 않는다."
+      },
+      {
+        "label": 5,
+        "content": "전화번호를 바꾼 후 예전 전화번호가 기억나지 않는다."
+      }
+    ],
+    "answer": 5
+  },
+  "18": {
+    "gyosi": 2,
+    "gyosiNumber": 18,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 4,
+    "stem": "파이비오(A. Paivio)의 이중부호이론(dual-coding theory)에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "정보가 장기기억에 저장되는 방식에 대한 이론이다."
+      },
+      {
+        "label": 2,
+        "content": "단어보다 그림을 더 잘 기억한다."
+      },
+      {
+        "label": 3,
+        "content": "정보는 시각적 부호와 언어적 부호로 입력된다."
+      },
+      {
+        "label": 4,
+        "content": "시청각 교재가 학습효과를 촉진한다."
+      },
+      {
+        "label": 5,
+        "content": "추상적인 단어를 구체적인 단어보다 더 잘 기억한다."
+      }
+    ],
+    "answer": 5
+  },
+  "19": {
+    "gyosi": 2,
+    "gyosiNumber": 19,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 5,
+    "stem": "다음 사례에 해당하는 이론은?\n:::box\n철학에 대해 잘 몰랐는데, 철학과 친구와 논쟁적인 철학적 질문들을 찾아 토론하다 보니 철학에 대해 더 많이 알게 되었다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "정보처리수준 이론"
+      },
+      {
+        "label": 2,
+        "content": "S-R 이론"
+      },
+      {
+        "label": 3,
+        "content": "계열위치효과 이론"
+      },
+      {
+        "label": 4,
+        "content": "기대-가치 이론"
+      },
+      {
+        "label": 5,
+        "content": "절차적 학습 이론"
+      }
+    ],
+    "answer": 1
+  },
+  "20": {
+    "gyosi": 2,
+    "gyosiNumber": 20,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 5,
+    "stem": "학습에 관한 뇌과학적 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "도파민은 정적 강화를 받을 때 분비되는 신경전달 물질이다."
+      },
+      {
+        "label": 2,
+        "content": "신경생성(neurogenesis)은 청소년기 이후에 중단된다."
+      },
+      {
+        "label": 3,
+        "content": "편도체는 어떤 사건이나 정보를 기억할 때 그 기억에 감정을 결합시키는 역할을 한다."
+      },
+      {
+        "label": 4,
+        "content": "베르니케 영역은 언어의 의미를 이해하는 데 중요한 기능을 한다."
+      },
+      {
+        "label": 5,
+        "content": "신경가소성(neuroplasticity)은 뇌가 신경연결을 재조직하거나 수정하는 능력이다."
+      }
+    ],
+    "answer": 2
+  },
+  "21": {
+    "gyosi": 2,
+    "gyosiNumber": 21,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 5,
+    "stem": "다음 사례를 설명하는 이론은?\n:::box\n혼자 공부할 때는 책의 내용이 머리에 잘 들어오지 않고 졸리기만 한데 사람이 적당히 많은 스터디카페에서는 정신도 맑아지고 공부가 훨씬 잘된다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "켈러(J. Keller)의 ARCS이론"
+      },
+      {
+        "label": 2,
+        "content": "드웩(C. Dweck)의 마인드셋"
+      },
+      {
+        "label": 3,
+        "content": "헐(C. Hull)의 추동감소이론"
+      },
+      {
+        "label": 4,
+        "content": "헵(D. Hebb)의 최적각성수준"
+      },
+      {
+        "label": 5,
+        "content": "솔로몬(R. Solomon)의 반대과정이론"
+      }
+    ],
+    "answer": 4
+  },
+  "22": {
+    "gyosi": 2,
+    "gyosiNumber": 22,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 5,
+    "stem": "몰입(flow)에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "활동에 완벽하게 몰두하는 상태를 말한다."
+      },
+      {
+        "label": 2,
+        "content": "내적 동기보다는 외적 동기에 의해 유도된다."
+      },
+      {
+        "label": 3,
+        "content": "과제 도전정도와 학습자 기술수준의 균형이 맞을 때 나타난다."
+      },
+      {
+        "label": 4,
+        "content": "도전정도가 기술수준보다 너무 높으면 불안해진다."
+      },
+      {
+        "label": 5,
+        "content": "기술수준이 도전정도보다 너무 높으면 지루해진다."
+      }
+    ],
+    "answer": 2
+  },
+  "23": {
+    "gyosi": 2,
+    "gyosiNumber": 23,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 5,
+    "stem": "매슬로우(A. Maslow)의 욕구위계이론에 관한 설명으로 옳지 않은 것은?",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "결핍 욕구는 만족되면 다음 단계로 넘어갈 수 있다."
+      },
+      {
+        "label": 2,
+        "content": "성장 욕구가 완전히 만족되었을 때 성장이 시작된다."
+      },
+      {
+        "label": 3,
+        "content": "소속감과 애정에 대한 욕구는 결핍 욕구에 해당한다."
+      },
+      {
+        "label": 4,
+        "content": "자아실현에 대한 욕구는 성장 욕구에 해당한다."
+      },
+      {
+        "label": 5,
+        "content": "하위 단계의 욕구가 충족된 다음에 상위 단계 욕구가 나타난다."
+      }
+    ],
+    "answer": 2
+  },
+  "24": {
+    "gyosi": 2,
+    "gyosiNumber": 24,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 6,
+    "stem": "다음 사례를 통해 증진시킬 수 있는 학습의 내재적 동기는?\n:::box\n고려시대 역사를 공부하는 학생들에게 그 시대 청소년들의 평범한 하루가 어떠했을지 생각해보게 한다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "근접(proximity)"
+      },
+      {
+        "label": 2,
+        "content": "도전(challenge)"
+      },
+      {
+        "label": 3,
+        "content": "통제(control)"
+      },
+      {
+        "label": 4,
+        "content": "상상(fantasy)"
+      },
+      {
+        "label": 5,
+        "content": "주의(attention)"
+      }
+    ],
+    "answer": 4
+  },
+  "25": {
+    "gyosi": 2,
+    "gyosiNumber": 25,
+    "subject": "학습이론",
+    "elective": false,
+    "page": 6,
+    "stem": "‘수행목표(performance goal)’ 지향 학습자의 특성을 모두 고른 것은?\n:::box\nㄱ. 남들 앞에서 실패를 해도 수행에 만족할 수 있다.\nㄴ. 시험과 같은 평가 상황에서 특히 더 불안감을 느낀다.\nㄷ. 도전적인 과제보다는 실패가능성이 낮은 과제를 선호한다.\nㄹ. 남들과 비교하기보다는 자신이 전보다 더 유능해졌는지가 중요하다.\nㅁ. 자기불능화(self-handicapping) 전략을 사용하는 경우가 상대적으로 더 많다.\n:::",
+    "tag": "학습이론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄴ, ㄷ, ㅁ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 3
+  },
+  "26": {
+    "gyosi": 2,
+    "gyosiNumber": 26,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 7,
+    "stem": "청소년기의 다양한 관점에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 스탠리 홀(G. Stanley Hall)은 청소년기를 질풍노도의 시기로 규정하였다.\nㄴ. 청소년기는 아동에서 성인으로 발달해 나가는 과도기적 발달 시기이다.\nㄷ. 청소년기를 생물학적 측면에서 정의한다면 성적 성숙이 시작되는 시점부터 성적 성숙이 완성될 때까지의 기간을 의미한다.\nㄹ. 플라톤은 청소년기의 특징으로 이성의 발달을 주장하였다.\nㅁ. 우리나라의 청소년관련법에서는 청소년의 연령범위가 하나로 통일되어 있다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄷ, ㅁ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 3
+  },
+  "27": {
+    "gyosi": 2,
+    "gyosiNumber": 27,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 7,
+    "stem": "<보기 1>의 학자와 <보기 2>의 내용이 바르게 연결된 것은?\n:::box\n<보기 1>\nㄱ. 에릭슨 (E. Erikson)\nㄴ. 프로이트 (S. Freud)\nㄷ. 셀먼 (R. Selman)\n<보기 2> a. 조망수용 이론 b. 심리성적 발달단계 c. 심리사회적 발달단계\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ - a, ㄴ - c"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ - c, ㄴ - b"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ - c, ㄷ - b"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ - b, ㄷ - c"
+      },
+      {
+        "label": 5,
+        "content": "ㄴ - c, ㄷ - a"
+      }
+    ],
+    "answer": 2
+  },
+  "28": {
+    "gyosi": 2,
+    "gyosiNumber": 28,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 7,
+    "stem": "엘킨드(D. Elkind)의 청소년기 자아중심성 개념 중 다음 설명에 해당하는 것은?\n:::box\n○ 어른들은 청소년의 독특함과 특별함을 절대로 이해하지 못한다고 생각한다.\n○ 엄마는 내 첫사랑을 절대로 이해하지 못한다고 생각한다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "거짓 어리석음"
+      },
+      {
+        "label": 2,
+        "content": "상상 청중"
+      },
+      {
+        "label": 3,
+        "content": "위선"
+      },
+      {
+        "label": 4,
+        "content": "개인적 우화"
+      },
+      {
+        "label": 5,
+        "content": "가설연역적 사고"
+      }
+    ],
+    "answer": 4
+  },
+  "29": {
+    "gyosi": 2,
+    "gyosiNumber": 29,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 7,
+    "stem": "마샤(J. Marcia)의 정체감 지위이론에서 자기탐색을 위한 정체감 위기를 경험하지 않고 자신에 대해 쉽게 의사결정을 한 경우에 해당하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "정체감 혼미"
+      },
+      {
+        "label": 2,
+        "content": "정체감 유실"
+      },
+      {
+        "label": 3,
+        "content": "정체감 성취"
+      },
+      {
+        "label": 4,
+        "content": "정체감 유예"
+      },
+      {
+        "label": 5,
+        "content": "정체감 확산"
+      }
+    ],
+    "answer": 2
+  },
+  "30": {
+    "gyosi": 2,
+    "gyosiNumber": 30,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 7,
+    "stem": "콜버그(L. Kohlberg)의 도덕발달 단계에서 타인의 눈을 의식하여 친구들에게 좋은 사람으로 인정받기 위해 행동을 결정하는 경우에 해당하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "착한 소년ㆍ소녀 지향 단계"
+      },
+      {
+        "label": 2,
+        "content": "도구적 쾌락주의 지향 단계"
+      },
+      {
+        "label": 3,
+        "content": "법과 질서 지향 단계"
+      },
+      {
+        "label": 4,
+        "content": "사회계약 지향 단계"
+      },
+      {
+        "label": 5,
+        "content": "보편적 원리 지향 단계"
+      }
+    ],
+    "answer": 1
+  },
+  "31": {
+    "gyosi": 2,
+    "gyosiNumber": 31,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 8,
+    "stem": "청소년기 신체적 발달의 특징에 관한 설명으로 옳지 않은 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년기는 신체적 성장급등이 이루어지는 시기이다."
+      },
+      {
+        "label": 2,
+        "content": "여자 청소년들이 임신 가능한 신체로 형성되어 가는 것은 성호르몬인 테스토스테론의 영향에 의한 것이다."
+      },
+      {
+        "label": 3,
+        "content": "이차 성징이 뚜렷해지는 것과 관련 깊은 내분비선으로는 뇌하수체와 생식선을 들 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "급격한 신체변화로 인해 자신의 체형에 대한 불만족을 느끼는 경우 청소년의 정신건강에 부정적인 영향을 미칠 수 있다."
+      },
+      {
+        "label": 5,
+        "content": "또래에 비해 신체적 발달이 빨리 이루어지는 경우는 신체적 조숙에 해당한다."
+      }
+    ],
+    "answer": 2
+  },
+  "32": {
+    "gyosi": 2,
+    "gyosiNumber": 32,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 8,
+    "stem": "청소년기 성역할 고정관념의 증가현상을 의미하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "성역할 집중화"
+      },
+      {
+        "label": 2,
+        "content": "성역할 분리화"
+      },
+      {
+        "label": 3,
+        "content": "성역할 정체감"
+      },
+      {
+        "label": 4,
+        "content": "성역할 동일시"
+      },
+      {
+        "label": 5,
+        "content": "성역할 유형화"
+      }
+    ],
+    "answer": 1
+  },
+  "33": {
+    "gyosi": 2,
+    "gyosiNumber": 33,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 8,
+    "stem": "청소년기 또래집단의 기능에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 자아정체감 형성에 도움\nㄴ. 준거집단으로의 기능\nㄷ. 심리적 지원과 안정감 제공\nㄹ. 동성애 발달의 기초 제공\nㅁ. 또래문화에 대한 정보제공의 기능\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ, ㅁ"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ, ㄷ, ㄹ, ㅁ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ, ㅁ"
+      }
+    ],
+    "answer": 3
+  },
+  "34": {
+    "gyosi": 2,
+    "gyosiNumber": 34,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 8,
+    "stem": "진로 및 직업발달 이론에 관한 설명으로 옳은 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "수퍼(D. Super)의 이론은 개인의 성격에 적합한 직업을 선택하는 것이 바람직하다는 ‘성격유형이론’이다."
+      },
+      {
+        "label": 2,
+        "content": "홀랜드(J. Holland)의 직업발달이론에서 청소년상담사는 탐구적 유형에 해당한다."
+      },
+      {
+        "label": 3,
+        "content": "긴즈버그(E. Ginzberg)는 진로발달이론에서 욕구와 현실 간의 절충으로 직업발달을 완성해 나간다고 주장하였다."
+      },
+      {
+        "label": 4,
+        "content": "수퍼(D. Super)의 이론에서 청소년기 자아정체감이 생겨나기 시작하면서 직업에 관해 막연하고 일반적인 생각을 가지게 되는 단계를 ‘실행’ 단계라 하였다."
+      },
+      {
+        "label": 5,
+        "content": "긴즈버그(E. Ginzberg)의 진로발달이론에서 현실적 시기는 환상적 시기 다음에 경험하는 과정이다."
+      }
+    ],
+    "answer": 3
+  },
+  "35": {
+    "gyosi": 2,
+    "gyosiNumber": 35,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 8,
+    "stem": "브론펜브레너(U. Bronfenbrenner)의 생태학적 체계 중 ( )에 들어갈 내용으로 옳은 것은?\n:::box\n대중매체는 청소년이 직접적으로 상호작용하지는 않지만 청소년에게 영향을 미치는 지역사회 수준에서 기능하고 있는 사회적 환경이라는 점에서 ( )에 해당한다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "중간체계"
+      },
+      {
+        "label": 2,
+        "content": "미시체계"
+      },
+      {
+        "label": 3,
+        "content": "거시체계"
+      },
+      {
+        "label": 4,
+        "content": "시간체계"
+      },
+      {
+        "label": 5,
+        "content": "외체계"
+      }
+    ],
+    "answer": 5
+  },
+  "36": {
+    "gyosi": 2,
+    "gyosiNumber": 36,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "청소년 문화를 사회 전체 문화 중 한 부분을 이루는 문화로 보는 입장에 해당하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "미숙한 문화로 보는 입장"
+      },
+      {
+        "label": 2,
+        "content": "비행문화로 보는 입장"
+      },
+      {
+        "label": 3,
+        "content": "대항문화로 보는 입장"
+      },
+      {
+        "label": 4,
+        "content": "하위문화로 보는 입장"
+      },
+      {
+        "label": 5,
+        "content": "주류문화로 보는 입장"
+      }
+    ],
+    "answer": 4
+  },
+  "37": {
+    "gyosi": 2,
+    "gyosiNumber": 37,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "미디어의 다양한 기능 중 미디어가 상세히 보도하는 이슈를 대중들도 중요한 이슈로 인식하게 되는 현상을 의미하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "문화전승 기능"
+      },
+      {
+        "label": 2,
+        "content": "오락 기능"
+      },
+      {
+        "label": 3,
+        "content": "환경감시 기능"
+      },
+      {
+        "label": 4,
+        "content": "사회화 기능"
+      },
+      {
+        "label": 5,
+        "content": "의제설정 기능"
+      }
+    ],
+    "answer": 5
+  },
+  "38": {
+    "gyosi": 2,
+    "gyosiNumber": 38,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "명품으로 대변되는 상류사회의 규범과 위선에 반격을 가하는 도전적인 젊은이들이 추구하는 청소년 패션 문화를 의미하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "코스프레 패션"
+      },
+      {
+        "label": 2,
+        "content": "테크노 패션"
+      },
+      {
+        "label": 3,
+        "content": "피어싱 패션"
+      },
+      {
+        "label": 4,
+        "content": "차브 패션"
+      },
+      {
+        "label": 5,
+        "content": "복고 패션"
+      }
+    ],
+    "answer": 4
+  },
+  "39": {
+    "gyosi": 2,
+    "gyosiNumber": 39,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "청소년기 비행이론 중 허쉬(T. Hirschi)가 제안한 사회유대의 하위차원에 해당하지 않는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "애착(attachment)"
+      },
+      {
+        "label": 2,
+        "content": "관여(commitment)"
+      },
+      {
+        "label": 3,
+        "content": "열정(passion)"
+      },
+      {
+        "label": 4,
+        "content": "참여(involvement)"
+      },
+      {
+        "label": 5,
+        "content": "신념(belief)"
+      }
+    ],
+    "answer": 3
+  },
+  "40": {
+    "gyosi": 2,
+    "gyosiNumber": 40,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "학교폭력예방 및 대책에 관한 법률상 학교폭력대책심의위원회의 기능에 해당하지 않는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "피해학생의 전학"
+      },
+      {
+        "label": 2,
+        "content": "피해학생의 보호"
+      },
+      {
+        "label": 3,
+        "content": "학교폭력의 예방 및 대책"
+      },
+      {
+        "label": 4,
+        "content": "피해학생과 가해학생 간의 분쟁조정"
+      },
+      {
+        "label": 5,
+        "content": "가해학생에 대한 교육, 선도 및 징계"
+      }
+    ],
+    "answer": 1
+  },
+  "41": {
+    "gyosi": 2,
+    "gyosiNumber": 41,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 9,
+    "stem": "청소년기 자살에 관한 설명으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 부모와의 유대는 자살을 예방하는 보호요인이 될 수 없다.\nㄴ. 모방자살을 하는 경향이 있다.\nㄷ. 또래와 동반자살을 시도하는 경향이 있다.\nㄹ. 우울증이나 약물남용은 청소년 자살의 원인 중 하나이다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 4
+  },
+  "42": {
+    "gyosi": 2,
+    "gyosiNumber": 42,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 10,
+    "stem": "청소년 보호법상 청소년 유해약물 분류에 해당하지 않는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "「주세법」에 따른 주류"
+      },
+      {
+        "label": 2,
+        "content": "「담배사업법」에 따른 담배"
+      },
+      {
+        "label": 3,
+        "content": "「마약류 관리에 관한 법률」에 따른 마약류"
+      },
+      {
+        "label": 4,
+        "content": "「화학물질관리법」에 따른 환각물질"
+      },
+      {
+        "label": 5,
+        "content": "「약물남용법」에 따른 유해물질"
+      }
+    ],
+    "answer": 5
+  },
+  "43": {
+    "gyosi": 2,
+    "gyosiNumber": 43,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 10,
+    "stem": "다음 중 학교부적응 요인으로 옳은 것을 모두 고른 것은?\n:::box\nㄱ. 낮은 학업성취도\nㄴ. 입시위주의 교육\nㄷ. 또래관계에서의 소외감\nㄹ. 부모와의 친밀한 유대감\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 2,
+        "content": "ㄷ, ㄹ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 3
+  },
+  "44": {
+    "gyosi": 2,
+    "gyosiNumber": 44,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 10,
+    "stem": "청소년 보호법령상 인터넷게임 중독ㆍ과몰입 등의 예방 및 피해 청소년 지원에 해당하지 않는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년과 그 가족의 인터넷게임 중독ㆍ과몰입 여부 진단"
+      },
+      {
+        "label": 2,
+        "content": "인터넷게임 중독ㆍ과몰입 예방을 위한 교육ㆍ상담 및 프로그램 개발ㆍ운영"
+      },
+      {
+        "label": 3,
+        "content": "인터넷게임 중독ㆍ과몰입 청소년과 그 가족의 치료ㆍ재활을 위한 프로그램의 개발ㆍ운영"
+      },
+      {
+        "label": 4,
+        "content": "인터넷게임 중독ㆍ과몰입 청소년과 그 가족의 치료ㆍ재활을 위하여 협력하는 병원의 지정"
+      },
+      {
+        "label": 5,
+        "content": "청소년상담사 등에 대한 인터넷게임 중독ㆍ과몰입 전문상담 교육"
+      }
+    ],
+    "answer": 1
+  },
+  "45": {
+    "gyosi": 2,
+    "gyosiNumber": 45,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 10,
+    "stem": "청소년 기본법상 ( )에 들어갈 내용으로 옳은 것은?\n:::box\n청소년복지란 청소년이 정상적인 삶을 누릴 수 있는 기본적인 여건을 조성하고 조화롭게 성장․발달할 수 있도록 제공되는 ( ), ( ) 자원을 말한다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "심리적, 사회적"
+      },
+      {
+        "label": 2,
+        "content": "사회적, 경제적"
+      },
+      {
+        "label": 3,
+        "content": "심리적, 경제적"
+      },
+      {
+        "label": 4,
+        "content": "경제적, 문화적"
+      },
+      {
+        "label": 5,
+        "content": "사회적, 문화적"
+      }
+    ],
+    "answer": 2
+  },
+  "46": {
+    "gyosi": 2,
+    "gyosiNumber": 46,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 10,
+    "stem": "청소년복지 지원법상 다음이 설명하는 청소년복지시설은?\n:::box\nㄱ. 학습ㆍ정서ㆍ행동상의 장애를 가진 청소년을 대상으로 한다.\nㄴ. 정상적인 성장과 생활을 할 수 있도록 지원한다.\nㄷ. 청소년에게 적합한 치료, 교육 및 재활을 종합적으로 지원하는 거주형 시설이다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년쉼터"
+      },
+      {
+        "label": 2,
+        "content": "청소년회복지원시설"
+      },
+      {
+        "label": 3,
+        "content": "청소년자립지원관"
+      },
+      {
+        "label": 4,
+        "content": "청소년치료재활센터"
+      },
+      {
+        "label": 5,
+        "content": "청소년상담복지센터"
+      }
+    ],
+    "answer": 4
+  },
+  "47": {
+    "gyosi": 2,
+    "gyosiNumber": 47,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 11,
+    "stem": "다음이 설명하는 청소년 기본법의 조항은?\n:::box\n청소년의 기본적 인권은 청소년활동ㆍ청소년복지ㆍ청소년보호 등 청소년육성의 모든 영역에서 존중되어야 한다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년의 자치권 확대"
+      },
+      {
+        "label": 2,
+        "content": "청소년육성의 기본 계획"
+      },
+      {
+        "label": 3,
+        "content": "청소년상담사의 의무"
+      },
+      {
+        "label": 4,
+        "content": "국가 및 지방자치단체의 책임"
+      },
+      {
+        "label": 5,
+        "content": "청소년의 권리와 책임"
+      }
+    ],
+    "answer": 5
+  },
+  "48": {
+    "gyosi": 2,
+    "gyosiNumber": 48,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 11,
+    "stem": "청소년복지 지원법상 청소년증에 관한 설명으로 옳지 않은 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "9세 이상 18세 이하의 청소년에게 발급한다."
+      },
+      {
+        "label": 2,
+        "content": "다른 사람에게 양도하거나 빌려주어서는 아니된다."
+      },
+      {
+        "label": 3,
+        "content": "누구든지 청소년증 외에 청소년증과 동일한 명칭의 증표를 사용할 수 있다."
+      },
+      {
+        "label": 4,
+        "content": "여성가족부가 청소년증의 발급에 필요한 사항을 정한다."
+      },
+      {
+        "label": 5,
+        "content": "특별자치시장ㆍ특별자치도지사 또는 시장ㆍ군수ㆍ구청장이 발급할 수 있다."
+      }
+    ],
+    "answer": 3
+  },
+  "49": {
+    "gyosi": 2,
+    "gyosiNumber": 49,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 11,
+    "stem": "학교 밖 청소년 지원에 관한 법률상 다음이 설명하는 지원에 해당하는 것은?\n:::box\n국가와 지방자치단체는 학교 밖 청소년에게 생활지원, 문화공간지원, 의료지원, 정서 지원 등을 제공할 수 있다.\n:::",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "교육지원"
+      },
+      {
+        "label": 2,
+        "content": "자립지원"
+      },
+      {
+        "label": 3,
+        "content": "취업지원"
+      },
+      {
+        "label": 4,
+        "content": "상담지원"
+      },
+      {
+        "label": 5,
+        "content": "직업체험지원"
+      }
+    ],
+    "answer": 2
+  },
+  "50": {
+    "gyosi": 2,
+    "gyosiNumber": 50,
+    "subject": "청소년이해론",
+    "elective": true,
+    "page": 11,
+    "stem": "청소년복지 지원법상 지역사회 내 청소년 필수연계기관과 연계하여 위기청소년의 상담, 보호, 교육, 자립 등 맞춤형 서비스를 제공하는 것은?",
+    "tag": "청소년이해론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년우대정책"
+      },
+      {
+        "label": 2,
+        "content": "청소년복지바우처"
+      },
+      {
+        "label": 3,
+        "content": "청소년어울림마당"
+      },
+      {
+        "label": 4,
+        "content": "지역사회 청소년통합지원체계"
+      },
+      {
+        "label": 5,
+        "content": "청소년유해환경감시정책"
+      }
+    ],
+    "answer": 4
+  },
+  "51": {
+    "gyosi": 2,
+    "gyosiNumber": 51,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 12,
+    "stem": "다음에서 설명하는 청소년활동은?\n:::box\n○ 영국의 베이든 포우엘(Baden-Powell)이 주도하였다.\n○ 군정찰 활동을 청소년 활동에 적용하였다.\n○ 국가와 사회가 필요로 하는 청소년육성을 목적으로 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "반더포겔(Wandervogel) 운동"
+      },
+      {
+        "label": 2,
+        "content": "4-H 운동"
+      },
+      {
+        "label": 3,
+        "content": "국제청소년성취포상제"
+      },
+      {
+        "label": 4,
+        "content": "스카우트 활동"
+      },
+      {
+        "label": 5,
+        "content": "YMCA"
+      }
+    ],
+    "answer": 4
+  },
+  "52": {
+    "gyosi": 2,
+    "gyosiNumber": 52,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 12,
+    "stem": "칙센트미하이(M. Csikszentmihalyi)의 몰입이론에서 활동과제 수준이 자신의 수행능력을 완전히 초월할 때 경험하는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "몰입(flow)"
+      },
+      {
+        "label": 2,
+        "content": "이완(relaxation)"
+      },
+      {
+        "label": 3,
+        "content": "무관심(apathy)"
+      },
+      {
+        "label": 4,
+        "content": "지루함(boredom)"
+      },
+      {
+        "label": 5,
+        "content": "불안(anxiety)"
+      }
+    ],
+    "answer": 5
+  },
+  "53": {
+    "gyosi": 2,
+    "gyosiNumber": 53,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 12,
+    "stem": "프로그램 개발 과정에서 다음이 설명하는 요구분석 기법은?\n:::box\n○ 미래에 대한 예측과 정보를 얻는 방법이다.\n○ 예측하려는 문제에 관해 전문가의 견해를 유도하고 종합하여 집단적으로 정리한다.\n○ 미국 랜드연구소(Rand Corporation)에서 개발하였다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "능력분석법"
+      },
+      {
+        "label": 2,
+        "content": "델파이법"
+      },
+      {
+        "label": 3,
+        "content": "개별이력분석법"
+      },
+      {
+        "label": 4,
+        "content": "관찰법"
+      },
+      {
+        "label": 5,
+        "content": "데이컴법"
+      }
+    ],
+    "answer": 2
+  },
+  "54": {
+    "gyosi": 2,
+    "gyosiNumber": 54,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 12,
+    "stem": "청소년활동 진흥법령상 위험도가 높은 청소년 수련활동에 해당하지 않는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "3시간 야간등산"
+      },
+      {
+        "label": 2,
+        "content": "수상스키"
+      },
+      {
+        "label": 3,
+        "content": "스킨스쿠버"
+      },
+      {
+        "label": 4,
+        "content": "10Km 도보이동"
+      },
+      {
+        "label": 5,
+        "content": "고무보트"
+      }
+    ],
+    "answer": 1
+  },
+  "55": {
+    "gyosi": 2,
+    "gyosiNumber": 55,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 12,
+    "stem": "스터플빔(D. Stufflebeam)의 CIPP 평가모형에서 다음에 해당하는 것은?\n:::box\n○ 프로그램 종료 후 참여자에게 즉각적으로 나타난 변화 또는 일정기간 후 지속된 변화를 평가한다.\n○ 프로그램의 공헌도를 측정하고 해석하여 판단하는 것을 목적으로 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "상황평가"
+      },
+      {
+        "label": 2,
+        "content": "투입평가"
+      },
+      {
+        "label": 3,
+        "content": "산출평가"
+      },
+      {
+        "label": 4,
+        "content": "과정평가"
+      },
+      {
+        "label": 5,
+        "content": "형성평가"
+      }
+    ],
+    "answer": 3
+  },
+  "56": {
+    "gyosi": 2,
+    "gyosiNumber": 56,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "콜브(D. Kolb)의 경험학습모델에서 추상적 개념화 과정을 통해 도출된 일반원리들을 새로운 상황에 적용하여 검증하는 과정에 해당하는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "조작적 개념화(operational conceptualization)"
+      },
+      {
+        "label": 2,
+        "content": "구체적 경험(concrete experience)"
+      },
+      {
+        "label": 3,
+        "content": "반성적 관찰(reflective observation)"
+      },
+      {
+        "label": 4,
+        "content": "적극적 실험(active experimentation)"
+      },
+      {
+        "label": 5,
+        "content": "긍정적 판단(positive judgement)"
+      }
+    ],
+    "answer": 4
+  },
+  "57": {
+    "gyosi": 2,
+    "gyosiNumber": 57,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "한국청소년활동진흥원에서 운영하는 국립청소년수련시설에 해당하지 않는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "국립중앙청소년수련원"
+      },
+      {
+        "label": 2,
+        "content": "국립중앙청소년디딤센터"
+      },
+      {
+        "label": 3,
+        "content": "국립청소년우주센터"
+      },
+      {
+        "label": 4,
+        "content": "국립청소년미래환경센터"
+      },
+      {
+        "label": 5,
+        "content": "국립청소년해양센터"
+      }
+    ],
+    "answer": 2
+  },
+  "58": {
+    "gyosi": 2,
+    "gyosiNumber": 58,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "제7차 청소년정책 기본계획에서 제시한 ‘플랫폼기반 청소년활동 활성화’에 포함된 정책 과제가 아닌 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년 디지털역량 활동 강화"
+      },
+      {
+        "label": 2,
+        "content": "청소년 미래역량 제고"
+      },
+      {
+        "label": 3,
+        "content": "위기청소년 복지지원체계 강화"
+      },
+      {
+        "label": 4,
+        "content": "학교안팎 청소년활동 지원강화"
+      },
+      {
+        "label": 5,
+        "content": "다양한 체험활동 확대"
+      }
+    ],
+    "answer": 3
+  },
+  "59": {
+    "gyosi": 2,
+    "gyosiNumber": 59,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "청소년활동 진흥법상 청소년의 직업체험, 문화예술, 과학정보, 환경 등 특정 목적의 청소년활동을 전문적으로 실시할 수 있는 시설과 설비를 갖춘 수련시설은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년수련관"
+      },
+      {
+        "label": 2,
+        "content": "청소년문화의 집"
+      },
+      {
+        "label": 3,
+        "content": "청소년유스호스텔"
+      },
+      {
+        "label": 4,
+        "content": "청소년야영장"
+      },
+      {
+        "label": 5,
+        "content": "청소년특화시설"
+      }
+    ],
+    "answer": 5
+  },
+  "60": {
+    "gyosi": 2,
+    "gyosiNumber": 60,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "프로그램 개발 통합모형에서 프로그램의 목표 진술과 프로그램 내용을 선정하는 단계는?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "프로그램 설계"
+      },
+      {
+        "label": 2,
+        "content": "프로그램 기획"
+      },
+      {
+        "label": 3,
+        "content": "프로그램 마케팅"
+      },
+      {
+        "label": 4,
+        "content": "프로그램 실행"
+      },
+      {
+        "label": 5,
+        "content": "프로그램 평가"
+      }
+    ],
+    "answer": 1
+  },
+  "61": {
+    "gyosi": 2,
+    "gyosiNumber": 61,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 13,
+    "stem": "청소년활동 진흥법령상 청소년수련시설의 운영대표자의 자격을 갖춘 사람에 해당하는 것을 모두 고른 것은?\n:::box\nㄱ. 1급 청소년지도사 자격증 소지자\nㄴ. 2급 청소년지도사 자격증 취득 후 청소년육성업무에 5년 종사한 사람\nㄷ. 3급 청소년지도사 자격증 취득 후 청소년육성업무에 5년 종사한 사람\nㄹ. ｢초ㆍ중등교육법｣ 제21조에 따른 정교사 자격증 소지자 중 청소년육성업무에 5년 종사한 사람\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ, ㄹ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ, ㄷ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄴ, ㄹ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ, ㄹ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ, ㄹ"
+      }
+    ],
+    "answer": 5
+  },
+  "62": {
+    "gyosi": 2,
+    "gyosiNumber": 62,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 14,
+    "stem": "청소년활동 진흥법령상 청소년수련시설 건립심의위원회에 관한 내용이다. ( )에 들어갈 내용으로 옳은 것은?\n:::box\n심의위원회의 위원은 5명 이상 10명 이하로 구성하며, 위원 중 청소년 및 청소년 전문가의 참여 비율은 각각 ( ) 이상으로 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "5분의 1"
+      },
+      {
+        "label": 2,
+        "content": "6분의 1"
+      },
+      {
+        "label": 3,
+        "content": "7분의 1"
+      },
+      {
+        "label": 4,
+        "content": "8분의 1"
+      },
+      {
+        "label": 5,
+        "content": "10분의 1"
+      }
+    ],
+    "answer": 1
+  },
+  "63": {
+    "gyosi": 2,
+    "gyosiNumber": 63,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 14,
+    "stem": "청소년수련활동인증제의 인증기준 중에서 공통기준 영역에 포함되지 않는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "프로그램 구성"
+      },
+      {
+        "label": 2,
+        "content": "지도자 전문성 확보 계획"
+      },
+      {
+        "label": 3,
+        "content": "안전관리 계획"
+      },
+      {
+        "label": 4,
+        "content": "학교단체 숙박형 활동 관리"
+      },
+      {
+        "label": 5,
+        "content": "공간과 설비의 확보 및 관리"
+      }
+    ],
+    "answer": 4
+  },
+  "64": {
+    "gyosi": 2,
+    "gyosiNumber": 64,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 14,
+    "stem": "청소년수련활동인증제에서 구분하고 있는 활동유형 중 다음이 설명하고 있는 것을 옳게 나열한 것은?\n:::box\nㄱ. 활동내용에 따라 선정된 활동장소로 이동하여 숙박하며 이루어지는 활동\nㄴ. 전체 프로그램의 운영시간이 2시간 이상으로서, 시행한 날에 끝나거나 또는 2일 이상의 각 회기로 구성되어 있으며, 숙박 없이 수일에 걸쳐 이루어지는 활동\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ: 이동형, ㄴ: 기본형"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ: 숙박형, ㄴ: 기본형"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ: 이동형, ㄴ: 학교단체 숙박형"
+      },
+      {
+        "label": 4,
+        "content": "ㄱ: 숙박형, ㄴ: 학교단체 숙박형"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ: 이동형, ㄴ: 청소년단체 숙박형"
+      }
+    ],
+    "answer": 1
+  },
+  "65": {
+    "gyosi": 2,
+    "gyosiNumber": 65,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 14,
+    "stem": "청소년활동 진흥법상 ( )에 들어갈 내용으로 옳은 것은?\n:::box\n특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장은 청소년활동 진흥법 제9조의2 제1항에 따른 숙박형등 청소년수련활동의 계획을 신고 받은 날부터 ( )일 이내에 신고수리 여부를 신고인에게 통지하여야 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "14"
+      },
+      {
+        "label": 2,
+        "content": "15"
+      },
+      {
+        "label": 3,
+        "content": "18"
+      },
+      {
+        "label": 4,
+        "content": "20"
+      },
+      {
+        "label": 5,
+        "content": "25"
+      }
+    ],
+    "answer": 1
+  },
+  "66": {
+    "gyosi": 2,
+    "gyosiNumber": 66,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 14,
+    "stem": "청소년활동 진흥법상 청소년 문화활동의 지원에 해당하지 않는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "전통문화의 계승"
+      },
+      {
+        "label": 2,
+        "content": "청소년축제의 발굴지원"
+      },
+      {
+        "label": 3,
+        "content": "청소년동아리활동의 활성화"
+      },
+      {
+        "label": 4,
+        "content": "청소년의 자원봉사활동의 활성화"
+      },
+      {
+        "label": 5,
+        "content": "교포청소년 교류활동 지원"
+      }
+    ],
+    "answer": 5
+  },
+  "67": {
+    "gyosi": 2,
+    "gyosiNumber": 67,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 15,
+    "stem": "청소년활동 진흥법령상 청소년운영위원회에 관한 내용으로 옳지 않은 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "위원의 임기는 1년으로 한다."
+      },
+      {
+        "label": 2,
+        "content": "위원장은 필요시 회의를 소집하며, 그 의장이 된다."
+      },
+      {
+        "label": 3,
+        "content": "청소년운영위원회의 구성ㆍ운영 등에 필요한 사항은 대통령령으로 정한다."
+      },
+      {
+        "label": 4,
+        "content": "청소년운영위원회는 10명 이상 25명 이하의 청소년으로 구성하여야 한다."
+      },
+      {
+        "label": 5,
+        "content": "위원장은 운영위원회를 대표하고, 운영위원회의 직무를 총괄한다."
+      }
+    ],
+    "answer": 4
+  },
+  "68": {
+    "gyosi": 2,
+    "gyosiNumber": 68,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 15,
+    "stem": "청소년 방과 후 활동 지원의 근거가 되는 법은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "청소년활동 진흥법"
+      },
+      {
+        "label": 2,
+        "content": "청소년 기본법"
+      },
+      {
+        "label": 3,
+        "content": "청소년복지 지원법"
+      },
+      {
+        "label": 4,
+        "content": "청소년 보호법"
+      },
+      {
+        "label": 5,
+        "content": "소년법"
+      }
+    ],
+    "answer": 2
+  },
+  "69": {
+    "gyosi": 2,
+    "gyosiNumber": 69,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 15,
+    "stem": "청소년활동 진흥법령상 청소년수련시설 설치ㆍ운영자가 수련시설 이용자에게 실시하여야 하는 안전교육을 모두 고른 것은?\n:::box\nㄱ. 수련시설 이용 시 유의사항 및 비상시 행동요령에 관한 사항\nㄴ. 청소년수련활동 유형별 안전사고 예방에 관한 사항\nㄷ. 성폭력ㆍ성희롱 예방 및 대처요령에 관한 사항\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "ㄱ"
+      },
+      {
+        "label": 2,
+        "content": "ㄱ, ㄴ"
+      },
+      {
+        "label": 3,
+        "content": "ㄱ, ㄷ"
+      },
+      {
+        "label": 4,
+        "content": "ㄴ, ㄷ"
+      },
+      {
+        "label": 5,
+        "content": "ㄱ, ㄴ, ㄷ"
+      }
+    ],
+    "answer": 5
+  },
+  "70": {
+    "gyosi": 2,
+    "gyosiNumber": 70,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 15,
+    "stem": "청소년활동 진흥법상 인증심사원의 자격 및 선발에 관한 내용이다. ( )에 들어갈 내용으로 옳은 것은?\n:::box\n인증심사원이 되려는 사람은 인증기준, 인증절차 등 인증심사와 관련된 내용을 중심으로 인증위원회가 실시하는 직무연수를 ( )시간 이상 받아야 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "10"
+      },
+      {
+        "label": 2,
+        "content": "20"
+      },
+      {
+        "label": 3,
+        "content": "25"
+      },
+      {
+        "label": 4,
+        "content": "30"
+      },
+      {
+        "label": 5,
+        "content": "40"
+      }
+    ],
+    "answer": 5
+  },
+  "71": {
+    "gyosi": 2,
+    "gyosiNumber": 71,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 15,
+    "stem": "청소년활동 진흥법령상 수련시설의 종합평가에 관한 내용으로 옳지 않은 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "여성가족부장관은 수련시설에 대한 종합평가를 3년마다 1회 이상 실시하여야 한다."
+      },
+      {
+        "label": 2,
+        "content": "국가 및 지방자치단체는 종합평가의 결과 우수한 수련시설에 대하여 포상을 실시할 수 있다."
+      },
+      {
+        "label": 3,
+        "content": "여성가족부장관은 종합평가 결과를 여성가족부 홈페이지 또는 여성가족부 장관이 지정하는 인터넷 홈페이지에 공개하여야 한다."
+      },
+      {
+        "label": 4,
+        "content": "여성가족부장관은 종합평가 결과에 따라 수련시설 운영대표자에게 미흡사항에 대한 개선이나 그 밖의 필요한 조치를 하도록 요구할 수 있다."
+      },
+      {
+        "label": 5,
+        "content": "종합평가는 필요한 경우 현장평가를 할 수 있다."
+      }
+    ],
+    "answer": 1
+  },
+  "72": {
+    "gyosi": 2,
+    "gyosiNumber": 72,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 16,
+    "stem": "국제청소년성취포상제에서 합숙활동의 최소 활동기준에 관한 설명이다. ( )에 들어갈 내용으로 옳은 것은?\n:::box\n국제청소년성취포상제에서 금장의 경우 합숙활동에서는 최소 ( )의 합숙활동을 충족시켜야 한다.\n:::",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "1박 2일"
+      },
+      {
+        "label": 2,
+        "content": "2박 3일"
+      },
+      {
+        "label": 3,
+        "content": "3박 4일"
+      },
+      {
+        "label": 4,
+        "content": "4박 5일"
+      },
+      {
+        "label": 5,
+        "content": "5박 6일"
+      }
+    ],
+    "answer": 4
+  },
+  "73": {
+    "gyosi": 2,
+    "gyosiNumber": 73,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 16,
+    "stem": "청소년자기도전포상제의 운영기준에 관한 설명으로 옳지 않은 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "초등학교 1학년 ∼ 중학교 3학년이면 누구나 참여할 수 있다."
+      },
+      {
+        "label": 2,
+        "content": "자기개발활동은 주 1회 최소 50분 이상의 활동을 원칙으로 한다."
+      },
+      {
+        "label": 3,
+        "content": "참여 청소년은 5가지 활동영역 중 4가지 활동을 선택하여 각 영역에서 요구되는 포상단계별 최소 활동 기간을 충족해야 한다."
+      },
+      {
+        "label": 4,
+        "content": "탐험활동은 사전 기본교육이 필수로 진행되어야 한다."
+      },
+      {
+        "label": 5,
+        "content": "포상활동은 봉사, 자기개발, 신체단련, 탐험, 진로개발 등 5가지 활동영역으로 구성되어 있다."
+      }
+    ],
+    "answer": 2
+  },
+  "74": {
+    "gyosi": 2,
+    "gyosiNumber": 74,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 16,
+    "stem": "청소년방과후아카데미의 운영유형 중에서 일반형에 해당하지 않는 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "기본형"
+      },
+      {
+        "label": 2,
+        "content": "장애형"
+      },
+      {
+        "label": 3,
+        "content": "주말형"
+      },
+      {
+        "label": 4,
+        "content": "다문화형"
+      },
+      {
+        "label": 5,
+        "content": "농산어촌형"
+      }
+    ],
+    "answer": 3
+  },
+  "75": {
+    "gyosi": 2,
+    "gyosiNumber": 75,
+    "subject": "청소년수련활동론",
+    "elective": true,
+    "page": 16,
+    "stem": "청소년활동 진흥법상 지방청소년활동진흥센터에서 수행하는 사업이 아닌 것은?",
+    "tag": "청소년수련활동론",
+    "type": "single_choice",
+    "choices": [
+      {
+        "label": 1,
+        "content": "지역 청소년활동의 요구에 관한 조사"
+      },
+      {
+        "label": 2,
+        "content": "지역 청소년 자원봉사활동의 활성화"
+      },
+      {
+        "label": 3,
+        "content": "청소년수련활동 인증위원회의 설치 및 운영"
+      },
+      {
+        "label": 4,
+        "content": "청소년활동 프로그램의 개발과 보급"
+      },
+      {
+        "label": 5,
+        "content": "청소년활동에 대한 교육과 홍보"
+      }
+    ],
+    "answer": 3
+  }
+}
