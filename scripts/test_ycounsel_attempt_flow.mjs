@@ -1,5 +1,6 @@
 // 청소년상담사 1·2·3급 응시→선택과목 고르기→제출→채점 흐름 점검. 개발 서버(127.0.0.1:3000)가 떠 있어야 한다.
-// 임시 사용자는 끝나면 지운다. 숨김 자격증이어도 시험(exams.status=published)은 응시할 수 있다.
+// 사용: node scripts/test_ycounsel_attempt_flow.mjs [--round 23]   (기본 24회)
+// 임시 사용자는 끝나면 지운다. 숨김(status=draft) 회차는 검사하는 동안만 published 로 바꿨다가 되돌린다.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -151,8 +152,15 @@ const correct = (q) => q.correct;
 const wrong = (q) => q.wrong;
 const isElective = (q, info) => info.electives.some((e) => e.code === q.section);
 
-for (const level of [1, 2, 3]) {
-  const slug = `ycounsel${level}-24`;
+const round = process.argv.includes("--round") ? Number(process.argv[process.argv.indexOf("--round") + 1]) : 24;
+const slugs = [1, 2, 3].map((level) => `ycounsel${level}-${round}`);
+const { data: drafts } = await admin.from("exams").select("id,slug").in("slug", slugs).eq("status", "draft");
+if (drafts?.length) {
+  await admin.from("exams").update({ status: "published" }).in("id", drafts.map((d) => d.id));
+  console.log("검사 동안 임시 공개:", drafts.map((d) => d.slug).join(", "));
+}
+try {
+for (const slug of slugs) {
   const info = await loadExam(slug);
   const codes = info.electives.map((e) => e.code);
   const chosen = codes.slice(0, info.pick);
@@ -174,7 +182,13 @@ for (const level of [1, 2, 3]) {
   await run(slug, "ELECTIVE ZERO (과락)", chosen, (q) => (q.section === chosen[0] ? wrong(q) : correct(q)), { score: total - 100, passed: false });
 }
 
-// 3급 21번은 최종정답 ③·④ 복수정답: ④를 골라도 정답
-await run("ycounsel3-24", "Q21 복수정답 ④", ["youth-understanding"], (q) => (q.number === 21 ? "4" : q.correct), { score: 600, passed: true });
+// 24회 3급 21번은 최종정답 ③·④ 복수정답: ④를 골라도 정답
+if (round === 24) await run("ycounsel3-24", "Q21 복수정답 ④", ["youth-understanding"], (q) => (q.number === 21 ? "4" : q.correct), { score: 600, passed: true });
+} finally {
+  if (drafts?.length) {
+    await admin.from("exams").update({ status: "draft" }).in("id", drafts.map((d) => d.id));
+    console.log("다시 숨김:", drafts.map((d) => d.slug).join(", "));
+  }
+}
 
 console.log("DONE");

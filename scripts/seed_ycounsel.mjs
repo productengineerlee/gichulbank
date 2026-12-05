@@ -1,7 +1,10 @@
 // 청소년상담사 1·2·3급 1차 기출(객관식)을 등록한다. 원본: data/ycounsel/{급}-{회차}-{교시}.json
-// 사용: node scripts/seed_ycounsel.mjs             → 회차 하나로 합쳐 등록(ycounsel1-24: 1·2교시 175문항)
-//       node scripts/seed_ycounsel.mjs --dry-run   → DB에 쓰지 않고 데이터만 검사
-//       node scripts/seed_ycounsel.mjs --activate  → 해설까지 채운 뒤 자격증 공개(그 전에는 숨김 is_active=false)
+// 사용: node scripts/seed_ycounsel.mjs [--round 23]            → 회차 하나로 합쳐 등록(ycounsel1-24: 1·2교시 175문항)
+//       node scripts/seed_ycounsel.mjs --round 23 --dry-run   → DB에 쓰지 않고 데이터만 검사
+//       node scripts/seed_ycounsel.mjs --round 23 --activate  → 해설까지 채운 뒤 공개
+// --round 를 빼면 ROUNDS 중 data 파일이 있는 회차 전부. 새 회차는 숨김(exams.status=draft)으로 들어가고,
+// --activate 때 status=published 로 바뀐다(자격증 is_active 도 켬). 이미 등록된 회차는 문항을 다시 넣지 않는다.
+// published_at 은 시행연도 12월 1일로 둬서 회차 목록(최신순)이 회차 순서대로 정렬된다.
 // 선택과목: 1·2급은 2교시 4과목 중 2과목, 3급은 2교시 청소년이해론·청소년수련활동론 중 1과목을 골라 응시한다.
 // exam_sections.elective_group/elective_pick 으로 표시하고(마이그레이션 202612050016), 채점은 필수 + 고른 과목만 한다.
 // 총점·합격점은 "응시하는 과목 수 × 100점" 기준(고르는 과목 수가 정해져 있으므로 시험마다 고정).
@@ -25,6 +28,7 @@ function loadEnv(filePath) {
 const root = process.cwd();
 const dryRun = process.argv.includes("--dry-run");
 const activate = process.argv.includes("--activate");
+const roundArg = process.argv.includes("--round") ? Number(process.argv[process.argv.indexOf("--round") + 1]) : null;
 
 // 과목 코드(급이 달라도 같은 과목은 같은 코드)
 const SUBJECT_CODES = {
@@ -59,7 +63,9 @@ const LEVELS = [
   { level: 2, cert: { code: "ycounsel2", name: "청소년상담사 2급", description: "청소년상담사 2급 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 14 }, gyosi: { 1: 100, 2: 50 }, pick: 2 },
   { level: 3, cert: { code: "ycounsel3", name: "청소년상담사 3급", description: "청소년상담사 3급 국가자격시험 1차 기출문제 기반 문제풀이", sort_order: 15 }, gyosi: { 1: 100, 2: 50 }, pick: 1 },
 ];
-const ROUNDS = { 24: 2025 };
+const ROUNDS = { 19: 2020, 20: 2021, 21: 2022, 22: 2023, 23: 2024, 24: 2025, 25: 2026 };
+const publishedAt = (round) => `${ROUNDS[round]}-12-01T00:00:00+09:00`;
+const hasData = (round) => LEVELS.every(({ level }) => Object.keys(LEVELS[0].gyosi).every((g) => fs.existsSync(path.join(root, "data", "ycounsel", `${level}-${round}-${g}.json`))));
 // 과목당 25문항·100점(문항당 4점). 과목 40점 미만 과락, 응시 과목 평균 60점 이상 합격
 const QUESTION_SCORE = 4;
 const PER_SUBJECT = 25;
@@ -104,21 +110,29 @@ function plannedExam({ level, cert, gyosi, pick }, round) {
     description: `${year}년 제${round}회 청소년상담사 ${level}급 1차 기출문제(필수 ${required}과목 + 선택 ${electives}과목 중 ${pick}과목, 응시 ${taken * PER_SUBJECT}문항)입니다.`,
     duration: parts.reduce((sum, p) => sum + p.minutes, 0),
     subjects, questions, pick,
+    publishedAt: publishedAt(round),
     total: taken * SUBJECT_SCORE,
   };
 }
 
 async function seedExam(admin, certId, plan) {
-  const existing = await admin.from("exams").select("id").eq("slug", plan.slug).maybeSingle();
+  const existing = await admin.from("exams").select("id,status,published_at").eq("slug", plan.slug).maybeSingle();
   if (existing.data) {
-    console.log(`skip ${plan.slug}: already exists`);
+    const patch = {};
+    if (activate && existing.data.status !== "published") patch.status = "published";
+    if (new Date(existing.data.published_at).getTime() !== new Date(plan.publishedAt).getTime()) patch.published_at = plan.publishedAt;
+    if (Object.keys(patch).length) {
+      const { error } = await admin.from("exams").update(patch).eq("id", existing.data.id);
+      if (error) throw new Error(`${plan.slug} update failed: ` + error.message);
+    }
+    console.log(`${plan.slug}: already exists, status ${patch.status ?? existing.data.status}${patch.published_at ? ", published_at " + plan.publishedAt : ""}`);
     return;
   }
   const { data: exam, error: examErr } = await admin.from("exams").insert({
     slug: plan.slug, title: plan.title, description: plan.description,
-    kind: "quiz", status: "published", duration_minutes: plan.duration,
+    kind: "quiz", status: activate ? "published" : "draft", duration_minutes: plan.duration,
     passing_score: plan.total * 0.6, total_score: plan.total, fixed_order: true,
-    certification_id: certId, published_at: new Date().toISOString(),
+    certification_id: certId, published_at: plan.publishedAt,
   }).select("id").single();
   if (examErr) throw new Error(`${plan.slug} exam insert failed: ` + examErr.message);
 
@@ -163,7 +177,12 @@ async function seedExam(admin, certId, plan) {
 }
 
 async function main() {
-  const plans = LEVELS.map((lv) => ({ lv, exams: Object.keys(ROUNDS).map((round) => plannedExam(lv, Number(round))) }));
+    const rounds = roundArg ? [roundArg] : Object.keys(ROUNDS).map(Number).filter(hasData);
+  for (const r of rounds) {
+    if (!ROUNDS[r]) throw new Error(`${r}회: ROUNDS 에 시행연도가 없습니다`);
+    if (!hasData(r)) throw new Error(`${r}회: data/ycounsel/{급}-${r}-{교시}.json 이 모두 있어야 합니다`);
+  }
+  const plans = LEVELS.map((lv) => ({ lv, exams: rounds.map((round) => plannedExam(lv, round)) }));
   for (const { lv, exams } of plans) {
     for (const e of exams) {
       const subjects = e.subjects.map((s) => (s.elective ? `${s.title}(선택)` : s.title)).join(", ");
