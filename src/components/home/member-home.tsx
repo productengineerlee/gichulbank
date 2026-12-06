@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, PlayCircle, Sparkles, Target } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { CertificationSummary } from "@/lib/certifications";
 import type { AccuracyStat } from "@/lib/insights";
 import { CertGrid, SectionTitle } from "./home-parts";
@@ -54,35 +54,24 @@ function StreakSummary({ streak }: { streak: MemberSummary["streak"] }) {
   );
 }
 
-/** 정답률 원형 게이지 */
-function Ring({ value }: { value: number }) {
-  const r = 26;
-  const c = 2 * Math.PI * r;
-  const pct = Math.max(0, Math.min(100, value));
-  return (
-    <svg viewBox="0 0 64 64" className="size-12 shrink-0 -rotate-90" aria-hidden>
-      <circle cx="32" cy="32" r={r} fill="none" strokeWidth="8" className="stroke-paper" />
-      <circle cx="32" cy="32" r={r} fill="none" strokeWidth="8" strokeLinecap="round" className={pct < 60 ? "stroke-clay" : "stroke-accent"} strokeDasharray={`${(pct / 100) * c} ${c}`} />
-    </svg>
-  );
-}
-
-/** 오늘 할 일 한 칸. 아이콘 라벨 · 큰 한 줄 · 짧은 설명 · 링크. 칸 전체가 링크. */
-function Panel({ icon, label, value, aside, note, href, linkLabel }: {
-  icon: React.ReactNode; label: string; value: React.ReactNode; aside?: React.ReactNode; note: string; href: string; linkLabel: string;
+/** 오늘 할 일 한 줄. 박스 없이 가는 선으로만 나눈다. 줄 전체가 링크. */
+function TaskRow({ label, title, note, href, action, primary = false }: {
+  label: string; title: React.ReactNode; note: React.ReactNode; href: string; action: string; primary?: boolean;
 }) {
   return (
-    <Link href={href} className="group flex flex-col p-6 transition-colors hover:bg-paper/60">
-      <p className="flex items-center gap-1.5 text-sm text-mute">{icon}{label}</p>
-      <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-2xl font-bold tracking-tight text-ink">{value}</p>
-        {aside}
-      </div>
-      <p className="mt-1.5 text-sm text-ink-soft [word-break:keep-all]">{note}</p>
-      <span className="mt-auto flex items-center gap-1 pt-5 text-sm font-medium text-accent">
-        {linkLabel}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-      </span>
-    </Link>
+    <li>
+      <Link href={href} className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[8.5rem_1fr_auto] sm:gap-x-8 sm:py-6">
+        <p className={`text-[13px] font-medium sm:text-sm ${primary ? "text-accent" : "text-mute"}`}>{label}</p>
+        <div className="min-w-0 max-sm:col-start-1">
+          <p className={`font-bold tracking-tight text-ink [word-break:keep-all] ${primary ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"}`}>{title}</p>
+          <p className="mt-1 text-sm text-ink-soft [word-break:keep-all]">{note}</p>
+        </div>
+        <span className={`flex items-center gap-1 text-sm font-semibold max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1 ${primary ? "text-accent" : "text-ink-soft group-hover:text-ink"}`}>
+          <span className="max-sm:sr-only">{action}</span>
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </Link>
+    </li>
   );
 }
 
@@ -91,67 +80,60 @@ export function MemberHome({ summary, certifications, proofs }: { summary: Membe
   const dailyHref = mainCert ? `/practice?mode=daily&cert=${mainCert.code}` : "/practice?mode=daily";
   const weakest = mainCert?.weakest ?? null;
   const todayCount = streak?.recent.at(-1)?.count ?? 0;
-  const todayPct = Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100));
+  const won = (n: number) => n.toLocaleString("ko-KR");
 
   return (
     <>
       <section className="border-b border-rule bg-paper">
-        <div className="mx-auto max-w-6xl px-5 pt-12 pb-12">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-5 pt-10 pb-6 sm:pt-14 sm:pb-8">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
             <div>
               <p className="text-sm text-mute">{todayLabel()}</p>
-              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink [word-break:keep-all] sm:text-3xl">{summary.name}님, 오늘도 한 회차씩 쌓아 가요</h1>
+              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink text-balance [word-break:keep-all] sm:text-3xl">{summary.name}님, 오늘도 한 회차씩 쌓아 가요</h1>
             </div>
             <StreakSummary streak={streak} />
           </div>
 
-          {inProgress && (
-            <Link href={`/exams/${inProgress.slug}/take`} className="mt-8 flex items-center justify-between gap-3 rounded-lg border border-accent/20 bg-accent-soft px-5 py-3.5 text-sm hover:border-accent/40">
-              <span className="flex items-center gap-2 text-ink-soft"><PlayCircle className="size-4 shrink-0 text-accent" /><span><span className="font-semibold text-ink">풀던 회차가 있어요</span> · {inProgress.title}</span></span>
-              <span className="flex shrink-0 items-center gap-1 font-medium text-accent">이어 풀기<ArrowRight className="size-3.5" /></span>
-            </Link>
-          )}
-
-          <div className="mt-8 grid overflow-hidden rounded-xl border border-rule bg-white shadow-[0_1px_2px_rgba(31,35,40,0.04)] md:grid-cols-[1.2fr_1fr_1fr] md:divide-x md:divide-rule max-md:divide-y max-md:divide-rule">
-            <div className="relative flex flex-col overflow-hidden bg-ink p-6 text-white">
-              <div aria-hidden className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-accent/50 blur-3xl" />
-              <p className="relative flex items-center gap-1.5 text-sm text-white/60"><Sparkles className="size-3.5" />{mainCert ? mainCert.name : "자격증을 고르면 시작돼요"}</p>
-              <p className="relative mt-2 text-2xl font-bold tracking-tight">오늘의 추천 {DAILY_GOAL}문제</p>
-              <p className="relative mt-1.5 text-sm text-white/70 [word-break:keep-all]">복습할 오답, 약한 과목, 아직 안 푼 문제를 섞어 골랐어요.</p>
-              <div className="relative mt-auto flex items-center gap-4 pt-5">
-                <Link href={dailyHref} className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-paper">
-                  {todayCount >= DAILY_GOAL ? "더 풀기" : todayCount > 0 ? "이어 풀기" : "시작하기"}<ArrowRight className="size-3.5" />
-                </Link>
-                <div className="min-w-0 flex-1" aria-label={`오늘 ${todayCount}문항 풂, 목표 ${DAILY_GOAL}문항`}>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/15">
-                    <div className="h-full rounded-full bg-white" style={{ width: `${todayPct}%` }} />
-                  </div>
-                  <p className="mt-1.5 text-xs text-white/55">오늘 <b className="font-semibold text-white">{Math.min(todayCount, 999)}</b> / {DAILY_GOAL}문항</p>
-                </div>
-              </div>
-            </div>
-            <Panel
-              icon={<BookOpenCheck className="size-4 text-clay" />}
-              label="오답노트"
-              value={review.due > 0 ? <>오늘 복습 <span className="text-clay">{review.due.toLocaleString("ko-KR")}</span>문제</> : review.active > 0 ? "오늘 복습 완료" : "오답 없음"}
-              note={review.active > 0 ? `남은 오답 ${review.active.toLocaleString("ko-KR")}문제 · 3번 연속 맞히면 졸업` : "기출을 풀면 틀린 문제가 자동으로 모여요"}
-              href={review.due > 0 ? "/practice" : "/review"}
-              linkLabel={review.due > 0 ? "복습하기" : "오답노트 보기"}
+          <ol className="mt-8 divide-y divide-rule border-y border-ink/80 sm:mt-10">
+            {inProgress && (
+              <TaskRow
+                label="풀던 회차"
+                title={inProgress.title}
+                note="멈춘 문항부터 바로 이어서 풀 수 있어요"
+                href={`/exams/${inProgress.slug}/take`}
+                action="이어 풀기"
+                primary
+              />
+            )}
+            <TaskRow
+              label="오늘의 추천"
+              title={<>추천 {DAILY_GOAL}문제 <span className="text-mute font-semibold">· {Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</span></>}
+              note={<>{mainCert ? `${mainCert.name} · ` : ""}복습할 오답, 약한 과목, 아직 안 푼 문제를 섞어 골랐어요</>}
+              href={dailyHref}
+              action={todayCount >= DAILY_GOAL ? "더 풀기" : todayCount > 0 ? "이어 풀기" : "시작하기"}
+              primary={!inProgress}
             />
-            <Panel
-              icon={<Target className="size-4 text-accent" />}
-              label={weakest ? "가장 약한 영역" : mainCert ? "내 정답률" : "약점 분석"}
-              value={weakest ? <>{weakest.title} <span className="text-clay">{weakest.accuracy}%</span></> : mainCert ? <>정답률 <span className={mainCert.accuracy < 60 ? "text-clay" : ""}>{mainCert.accuracy}%</span></> : "분석 준비 중"}
-              aside={mainCert ? <Ring value={weakest ? weakest.accuracy : mainCert.accuracy} /> : undefined}
+            <TaskRow
+              label="오답노트"
+              title={review.due > 0 ? <>오늘 복습 <span className="text-clay">{won(review.due)}</span>문제</> : review.active > 0 ? "오늘 복습 완료" : "아직 오답이 없어요"}
+              note={review.active > 0 ? `남은 오답 ${won(review.active)}문제 · 3번 연속 맞히면 졸업` : "기출을 풀면 틀린 문제가 자동으로 모여요"}
+              href={review.due > 0 ? "/practice" : "/review"}
+              action={review.due > 0 ? "복습하기" : "오답노트"}
+            />
+            <TaskRow
+              label={weakest ? "가장 약한 영역" : "내 정답률"}
+              title={weakest
+                ? <>{weakest.title} <span className="text-clay">{weakest.accuracy}%</span></>
+                : mainCert ? <>정답률 <span className={mainCert.accuracy < 60 ? "text-clay" : ""}>{mainCert.accuracy}%</span></> : "분석 준비 중"}
               note={mainCert
                 ? weakest
                   ? `${mainCert.name} · 전체 정답률 ${mainCert.accuracy}%`
-                  : `지금까지 ${mainCert.answered.toLocaleString("ko-KR")}문항 · 과목별 ${MIN_SECTION_ANSWERS}문항부터 약점 분석`
+                  : `지금까지 ${won(mainCert.answered)}문항 · 과목별 ${MIN_SECTION_ANSWERS}문항부터 약점 분석`
                 : "회차를 풀면 과목별 정답률을 분석해 드려요"}
               href={mainCert ? `/mypage?cert=${mainCert.code}#insights` : "/mypage"}
-              linkLabel="학습 분석 보기"
+              action="학습 분석"
             />
-          </div>
+          </ol>
         </div>
       </section>
 
