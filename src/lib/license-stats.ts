@@ -2,12 +2,11 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { fetchAll, fetchByIds } from "@/lib/supabase/paging";
-import { listAdminAttemptIds } from "@/lib/stats-exclusion";
+import { fetchAll, fetchByIds, withRetry } from "@/lib/supabase/paging";
 
-// PostgREST는 요청당 최대 1,000행만 돌려주고, .in() 목록은 URL 길이 제한이 있다. 한국사처럼
-// 응시가 많은 자격증은 문항 150개 묶음 하나의 답안만 1,000행을 넘으므로, 대량 조회는 모두
-// fetchAll/fetchByIds로 id 정렬을 걸고 끝까지 나눠 읽는다.
+// PostgREST는 요청당 최대 1,000행만 돌려주고, .in() 목록은 URL 길이 제한이 있다. 대량 조회는
+// fetchAll/fetchByIds로 id 정렬을 걸고 끝까지 나눠 읽는다. 다만 자격증 통계는 답안을 내려받아
+// 세면 요청이 수백 건씩 나가므로 DB 함수(certification_question_stats)로 집계해서 받는다.
 
 export type QuestionStat = {
   questionId: string;
@@ -41,6 +40,9 @@ function accuracyOf(attemptCount: number, correctCount: number) {
 const HARDEST_MIN_ATTEMPTS = 5;
 const HARDEST_LIMIT = 10;
 
+/** certification_question_stats가 돌려주는 문항 한 줄: [question_id, exam_id, section_id, number, attempt_count, correct_count] */
+type QuestionCountRow = [string, string, string, number, number, number];
+
 async function computeCertificationStats(certificationId: string): Promise<CertificationStats> {
   const admin = createAdminClient();
   const { data: exams, error: examError } = await admin.from("exams").select("id,slug,title").eq("certification_id", certificationId);
@@ -49,44 +51,27 @@ async function computeCertificationStats(certificationId: string): Promise<Certi
   if (!examIds.length) return { questionCount: 0, attemptCount: 0, respondentCount: 0, sectionStats: [], roundStats: [], hardestQuestions: [] };
   const examById = new Map((exams ?? []).map((exam) => [exam.id, exam]));
 
-  const [sections, questions] = await Promise.all([
+  // 문항별 응시·정답 수는 DB 함수가 한 번에 집계한다(시드 + 채점된 답안, 관리자 응시 제외).
+  const [sections, counts] = await Promise.all([
     fetchByIds(examIds, (ids, from, to) => admin.from("exam_sections").select("id,exam_id,code,title,sort_order").in("exam_id", ids).order("sort_order").order("id").range(from, to), "자격증 문항 구성을 불러오지 못했습니다."),
-    fetchByIds(examIds, (ids, from, to) => admin.from("questions").select("id,exam_id,section_id,number,prompt").in("exam_id", ids).eq("is_active", true).order("id").range(from, to), "자격증 문항 구성을 불러오지 못했습니다."),
+    withRetry("certification_question_stats", () => admin.rpc("certification_question_stats", { p_certification_id: certificationId }), "자격증 통계를 불러오지 못했습니다."),
   ]);
   const sectionById = new Map(sections.map((section) => [section.id, section]));
+  const questions = ((counts ?? []) as QuestionCountRow[]).map(([id, examId, sectionId, number, attempt, correct]) => ({ id, examId, sectionId, number, attempt, correct }));
 
-  const questionIds = questions.map((question) => question.id);
-  const [seedRows, allLiveAnswers, adminAttemptIds] = await Promise.all([
-    fetchByIds(questionIds, (ids, from, to) => admin.from("question_stat_seed").select("question_id,attempt_count,correct_count").in("question_id", ids).order("question_id").range(from, to), "자격증 통계를 불러오지 못했습니다."),
-    fetchByIds(questionIds, (ids, from, to) => admin.from("attempt_answers").select("id,attempt_id,question_id,is_correct").in("question_id", ids).not("is_correct", "is", null).order("id").range(from, to), "자격증 통계를 불러오지 못했습니다."),
-    listAdminAttemptIds(),
-  ]);
-  // 관리자 계정의 테스트 응시는 통계에서 뺀다.
-  const excluded = new Set(adminAttemptIds);
-  const liveAnswers = allLiveAnswers.filter((answer) => !excluded.has(answer.attempt_id));
-
-  const countsByQuestion = new Map<string, { attempt: number; correct: number }>();
-  for (const row of seedRows) countsByQuestion.set(row.question_id, { attempt: row.attempt_count, correct: row.correct_count });
-  for (const answer of liveAnswers) {
-    const current = countsByQuestion.get(answer.question_id) ?? { attempt: 0, correct: 0 };
-    current.attempt += 1;
-    if (answer.is_correct) current.correct += 1;
-    countsByQuestion.set(answer.question_id, current);
-  }
-
+  // 지문(prompt)은 길어서 전부 받지 않고, 아래에서 "가장 어려운 문항"에 들어간 것만 따로 읽는다.
   const questionStats: QuestionStat[] = questions.map((question) => {
-    const counts = countsByQuestion.get(question.id) ?? { attempt: 0, correct: 0 };
-    const exam = examById.get(question.exam_id);
+    const exam = examById.get(question.examId);
     return {
       questionId: question.id,
       examSlug: exam?.slug ?? "",
       examTitle: exam?.title ?? "",
       number: question.number,
-      prompt: question.prompt,
-      sectionCode: sectionById.get(question.section_id)?.code ?? "",
-      attemptCount: counts.attempt,
-      correctCount: counts.correct,
-      accuracy: accuracyOf(counts.attempt, counts.correct),
+      prompt: "",
+      sectionCode: sectionById.get(question.sectionId)?.code ?? "",
+      attemptCount: question.attempt,
+      correctCount: question.correct,
+      accuracy: accuracyOf(question.attempt, question.correct),
     };
   });
 
@@ -114,8 +99,14 @@ async function computeCertificationStats(certificationId: string): Promise<Certi
 
   const hardestQuestions = questionStats
     .filter((stat) => stat.attemptCount >= HARDEST_MIN_ATTEMPTS)
-    .sort((a, b) => a.accuracy - b.accuracy || b.attemptCount - a.attemptCount)
+    .sort((a, b) => a.accuracy - b.accuracy || b.attemptCount - a.attemptCount || a.examSlug.localeCompare(b.examSlug) || a.number - b.number)
     .slice(0, HARDEST_LIMIT);
+  if (hardestQuestions.length) {
+    const { data: prompts, error: promptError } = await admin.from("questions").select("id,prompt").in("id", hardestQuestions.map((stat) => stat.questionId));
+    if (promptError) throw new Error("자격증 통계를 불러오지 못했습니다.");
+    const promptById = new Map((prompts ?? []).map((row) => [row.id, row.prompt]));
+    for (const stat of hardestQuestions) stat.prompt = promptById.get(stat.questionId) ?? "";
+  }
 
   const attemptCount = questionStats.reduce((sum, stat) => sum + stat.attemptCount, 0);
 

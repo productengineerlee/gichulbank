@@ -28,6 +28,9 @@ type RemoteAttempt = {
   selectedSections?: string[];
 };
 type SaveState = "preparing" | "saving" | "saved" | "local";
+
+/** 다시 보내도 결과가 같은 실패(4xx). 시간 초과(408)·요청 과다(429)는 잠시 뒤 다시 시도할 수 있다. */
+const isPermanentFailure = (status: number) => status >= 400 && status < 500 && status !== 408 && status !== 429;
 type Layout = "sheet" | "single";
 
 const LAYOUT_KEY = "exam-layout";
@@ -60,6 +63,8 @@ export function ExamRunner({ exam }: { exam: PublicExam }) {
   const [remaining, setRemaining] = useState(exam.durationMinutes * 60);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("preparing");
+  // 서버가 저장을 거절하면(이미 제출·만료된 응시, 로그인 만료 등 4xx) 다시 보내도 같은 답이 오므로 재시도를 멈춘다.
+  const [serverRejected, setServerRejected] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [layoutPref, setLayoutPref] = useState<Layout>("sheet");
   const wide = useSyncExternalStore(subscribeWide, isWide, () => false);
@@ -185,6 +190,7 @@ export function ExamRunner({ exam }: { exam: PublicExam }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ answers, flagged }),
         });
+        if (isPermanentFailure(response.status)) setServerRejected(true);
         const saved = await response.json() as { savedAt?: string; error?: string };
         if (!response.ok) throw new Error(saved.error ?? "서버 저장에 실패했습니다.");
         setSavedAt(new Date(saved.savedAt ?? Date.now()));
@@ -201,7 +207,7 @@ export function ExamRunner({ exam }: { exam: PublicExam }) {
 }, [answers, attemptId, current, deadline, exam.slug, flagged, key, ready]);
 
   useEffect(() => {
-    if (!ready || !attemptId || saveState !== "local" || Date.now() >= deadline) return;
+    if (!ready || !attemptId || saveState !== "local" || serverRejected || Date.now() >= deadline) return;
     async function retry() {
       if (Date.now() >= deadline) return;
       try {
@@ -210,6 +216,7 @@ export function ExamRunner({ exam }: { exam: PublicExam }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ answers, flagged }),
         });
+        if (isPermanentFailure(response.status)) { setServerRejected(true); return; }
         const saved = await response.json() as { savedAt?: string };
         if (!response.ok) return;
         setSavedAt(new Date(saved.savedAt ?? Date.now()));
@@ -219,7 +226,7 @@ export function ExamRunner({ exam }: { exam: PublicExam }) {
     const timer = setInterval(retry, 5_000);
     window.addEventListener("online", retry);
     return () => { clearInterval(timer); window.removeEventListener("online", retry); };
-  }, [answers, attemptId, deadline, exam.slug, flagged, ready, saveState]);
+  }, [answers, attemptId, deadline, exam.slug, flagged, ready, saveState, serverRejected]);
 
   const progress = useMemo(() => Math.round(answered / Math.max(questionCount, 1) * 100), [answered, questionCount]);
 

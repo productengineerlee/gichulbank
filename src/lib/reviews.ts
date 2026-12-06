@@ -1,9 +1,8 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
-import { getCertificationStats } from "@/lib/license-stats";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { fetchAll } from "@/lib/supabase/paging";
+import { fetchAll, withRetry } from "@/lib/supabase/paging";
 import { listAdminUserIds } from "@/lib/stats-exclusion";
 
 // 회차 후기(별점 + 한 줄 평)와 자격증 카드에 붙이는 응시자 수·평균 별점.
@@ -36,20 +35,27 @@ async function loadVisibleReviews(): Promise<ReviewRow[]> {
   }
 }
 
+/** 자격증별 응시자 수. 배지에는 숫자 하나만 필요하므로 상세 통계 전체를 계산하지 않고 DB 함수로 한 번에 센다.
+ * 실패하면 빈 값(배지만 안 보이고 화면은 뜬다). */
+async function loadRespondentCounts(certificationIds: string[]): Promise<Map<string, number>> {
+  if (!certificationIds.length) return new Map();
+  try {
+    const rows = await withRetry("certification_respondent_counts", () => createAdminClient().rpc("certification_respondent_counts", { p_certification_ids: certificationIds }), "응시자 수를 불러오지 못했습니다.");
+    return new Map((rows ?? []).map((row) => [row.certification_id, row.respondent_count]));
+  } catch {
+    return new Map();
+  }
+}
+
 const roundRating = (value: number) => Math.round(value * 10) / 10;
 
 /** 자격증별 응시자 수(기준 미만이면 null)와 평균 별점(후기 기준 미만이면 null). 10분 캐시. */
 export const getCertificationProofs = unstable_cache(
   async (certificationIds: string[]): Promise<Record<string, CertificationProof>> => {
-    const [reviews, respondents] = await Promise.all([
-      loadVisibleReviews(),
-      Promise.all(certificationIds.map(async (id) => {
-        try { return [id, (await getCertificationStats(id)).respondentCount] as const; }
-        catch { return [id, 0] as const; }
-      })),
-    ]);
+    const [reviews, respondents] = await Promise.all([loadVisibleReviews(), loadRespondentCounts(certificationIds)]);
     const proofs: Record<string, CertificationProof> = {};
-    for (const [id, respondentCount] of respondents) {
+    for (const id of certificationIds) {
+      const respondentCount = respondents.get(id) ?? 0;
       const ratings = reviews.filter((review) => review.certification_id === id).map((review) => review.rating);
       proofs[id] = {
         respondentCount: respondentCount >= RESPONDENT_MIN ? respondentCount : null,
