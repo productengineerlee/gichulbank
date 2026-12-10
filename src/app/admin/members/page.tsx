@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, UserPlus, Users } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { kstDateTime, kstDay, listAllUsers } from "@/lib/admin-users";
-import { fetchAll, withRetry } from "@/lib/supabase/paging";
+import { withRetry } from "@/lib/supabase/paging";
 
 const PAGE_SIZE = 10;
 const NO_ATTEMPT = "미응시";
@@ -10,29 +10,20 @@ const providerLabel: Record<string, string> = { email: "이메일", google: "Goo
 
 async function loadMembers() {
   const admin = createAdminClient();
-  // Supabase 는 한 번에 최대 1,000행만 돌려주므로 응시 기록은 나눠 읽는다(일시 오류는 다시 시도).
-  const [users, attempts, exams, certs] = await Promise.all([
+  // 회원별 첫 응시 자격증과 응시 수는 DB 함수가 집계한다(응시 기록을 내려받아 세지 않는다).
+  const [users, summary, certs] = await Promise.all([
     listAllUsers(admin),
-    fetchAll<{ user_id: string; exam_id: string; started_at: string }>((from, to) => admin.from("attempts").select("user_id,exam_id,started_at")
-      .order("started_at", { ascending: true }).order("id", { ascending: true }).range(from, to), "응시 기록을 불러오지 못했습니다."),
-    withRetry("exams", () => admin.from("exams").select("id,certification_id"), "시험 정보를 불러오지 못했습니다."),
+    withRetry("admin_member_attempt_summary", () => admin.rpc("admin_member_attempt_summary"), "응시 기록을 불러오지 못했습니다."),
     withRetry("certifications", () => admin.from("certifications").select("id,name,sort_order"), "시험 정보를 불러오지 못했습니다."),
   ]);
-  if (!exams || !certs) throw new Error("시험 정보를 불러오지 못했습니다.");
+  if (!summary || !certs) throw new Error("시험 정보를 불러오지 못했습니다.");
 
-  const certIdByExamId = new Map(exams.map((exam) => [exam.id, exam.certification_id]));
   const certNameById = new Map(certs.map((cert) => [cert.id, cert.name]));
-  const courseOfExam = (examId: string) => {
-    const certId = certIdByExamId.get(examId);
-    return certId ? (certNameById.get(certId) ?? "알 수 없음") : "알 수 없음";
-  };
-
-  // 응시 기록이 시작 순으로 정렬돼 있으므로 회원별 첫 기록이 첫 응시 과정이다
   const attemptCountByUserId = new Map<string, number>();
   const firstCourseByUserId = new Map<string, string>();
-  for (const attempt of attempts) {
-    attemptCountByUserId.set(attempt.user_id, (attemptCountByUserId.get(attempt.user_id) ?? 0) + 1);
-    if (!firstCourseByUserId.has(attempt.user_id)) firstCourseByUserId.set(attempt.user_id, courseOfExam(attempt.exam_id));
+  for (const [userId, certId, attemptCount] of summary) {
+    attemptCountByUserId.set(userId, attemptCount);
+    firstCourseByUserId.set(userId, certId ? (certNameById.get(certId) ?? "알 수 없음") : "알 수 없음");
   }
   const members = users
     .map((user) => ({ ...user, attemptCount: attemptCountByUserId.get(user.id) ?? 0, course: firstCourseByUserId.get(user.id) ?? NO_ATTEMPT }))

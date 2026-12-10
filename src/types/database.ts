@@ -38,6 +38,7 @@ export interface Database {
       record_wrong_answers: { Args: { p_user_id: string; p_question_ids: string[]; p_wrong_at?: string }; Returns: undefined };
       certification_question_stats: { Args: { p_certification_id: string }; Returns: [string, string, string, number, number, number][] };
       certification_respondent_counts: { Args: { p_certification_ids: string[] }; Returns: { certification_id: string; respondent_count: number }[] };
+      admin_member_attempt_summary: { Args: Record<string, never>; Returns: [string, string | null, number][] };
     };
     Enums: { user_role: UserRole; exam_status: ExamStatus; exam_kind: ExamKind; question_type: QuestionType; grading_type: GradingType; attempt_status: AttemptStatus };
     CompositeTypes: Record<string, never>;
