@@ -37,7 +37,7 @@ const SUBJECT_CODES = {
   공동주택관리실무: "housing-management-practice",
 };
 const CERT = { code: "housing-manager", name: "주택관리사보", description: "주택관리사보 자격시험 1·2차 기출문제 기반 문제풀이", sort_order: 18 };
-const ROUNDS = { 29: 2026 };
+const ROUNDS = { 28: 2025, 29: 2026 };
 const PARTS = {
   1: { label: "1차", minutes: 150, note: "1교시 회계원리·공동주택시설개론, 2교시 민법(81~120번)" },
   2: { label: "2차", minutes: 100, note: "객관식 1~48번, 주관식 49~80번" },
