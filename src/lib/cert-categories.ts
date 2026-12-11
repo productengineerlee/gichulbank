@@ -8,7 +8,7 @@ export const CERT_CATEGORIES = [
   { key: "yleader", label: "청소년지도사", codes: ["yleader1", "yleader2", "yleader3"] },
   { key: "ycounsel", label: "청소년상담사", codes: ["ycounsel1", "ycounsel2", "ycounsel3"] },
   { key: "it", label: "IT·데이터", codes: ["jeongbo", "mgmt-viz", "sazor2"] },
-  { key: "realty", label: "부동산", codes: ["gongin"] },
+  { key: "realty", label: "부동산", codes: ["gongin", "housing-manager"] },
   { key: "logistics", label: "물류", codes: ["logistics"] },
   { key: "insurance", label: "보험·농업", codes: ["loss-assessor"] },
 ] as const;
