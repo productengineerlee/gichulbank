@@ -39,7 +39,7 @@ export function ExplanationView({ text, correctLabel, choices, heading = true, s
         const isCorrect = row.key === correct;
         const isWrongPick = !isCorrect && row.key === selected;
         return <li key={row.key} className={isCorrect ? "correct" : isWrongPick ? "picked" : ""}>
-          <span className="explanation-choice-num">{circled(row.label)}</span>
+          <span className="explanation-choice-num" aria-label={`${circled(row.label)}번`}>{row.key}</span>
           <div>
             {row.content && <p className="explanation-choice-content">{row.content}</p>}
             {row.note && <p className="explanation-choice-note">{row.note}</p>}

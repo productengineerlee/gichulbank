@@ -2,6 +2,10 @@
 .practice-container .review-full-prompt{font-size:18px;line-height:1.75}
 .practice-container .practice-choices button{font-size:17px;padding:14px 16px}
 .practice-container .practice-choices button>span{width:30px;height:30px;font-size:15px}
+/* 채점 결과 안 해설: 문제·보기와 비슷한 크기로 */
+.practice-feedback .explanation-view{font-size:16px;margin-top:10px}
+.practice-feedback .explanation-choices li{padding:12px 14px}
+.practice-feedback .explanation-choice-num{width:28px;height:28px;font-size:14px}
 .practice-text-link{display:inline!important;background:none!important;color:#2f5577!important;padding:0!important;font-size:13px!important}
 .practice-head{margin-bottom:16px}
 .practice-head>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
@@ -29,19 +33,19 @@
 .practice-choices button.wrong>svg{color:#a2522e}
 
 .practice-error{color:#a2522e;font-size:13px;margin:0 0 12px}
-.practice-feedback{border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.6}
-.practice-feedback.correct{background:#edf3ee;border:1px solid #c8d8cc}
-.practice-feedback.wrong{background:#f7ece6;border:1px solid #e6cbbd}
-.practice-feedback.selfcheck{background:#eef2f6;border:1px solid #cfdae5}
+.practice-feedback{border-radius:12px;padding:18px 20px;margin-bottom:16px;font-size:16px;line-height:1.7;background:#fff;border:1px solid #e5e2dc;border-left-width:4px}
+.practice-feedback.correct{border-left-color:#3f6b4f}
+.practice-feedback.wrong{border-left-color:#a2522e}
+.practice-feedback.selfcheck{border-left-color:#2f5577}
 .practice-feedback.selfcheck .practice-feedback-title>svg{color:#2f5577}
 .practice-feedback p{margin:6px 0}
-.practice-feedback-title{display:flex;align-items:center;gap:8px;font-size:16px}
+.practice-feedback-title{display:flex;align-items:center;gap:8px;font-size:18px}
 .practice-feedback-title>svg{width:22px}
 .practice-feedback.correct .practice-feedback-title>svg{color:#3f6b4f}
 .practice-feedback.wrong .practice-feedback-title>svg{color:#a2522e}
 .practice-feedback-title .review-badge{display:inline-flex;align-items:center;gap:4px}
 .practice-feedback-title .review-badge svg{width:13px}
-.practice-review-note{color:#4b5058;font-size:13px}
+.practice-review-note{color:#6b7078;font-size:14px}
 .practice-feedback .review-explanation{margin:8px 0 0}
 
 .practice-actions{display:flex;justify-content:flex-end;gap:8px}

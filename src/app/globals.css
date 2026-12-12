@@ -259,9 +259,9 @@ footer { border-top: 1px solid var(--line); }
 .explanation-choices li>svg{width:20px;height:20px;flex-shrink:0;color:#3f6b4f}
 .explanation-choices li.correct{border-color:#a9c7b2;background:#edf3ee}
 .explanation-choices li.picked{border-color:#e6cbbd;background:#f7ece6}
-.explanation-choice-num{flex-shrink:0;width:26px;font-size:22px;line-height:1;text-align:center;font-weight:700;color:#4b5058}
-.explanation-choices li.correct .explanation-choice-num{color:#3f6b4f}
-.explanation-choices li.picked .explanation-choice-num{color:#a2522e}
+.explanation-choice-num{flex-shrink:0;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#efede8;font-size:13px;font-weight:700;color:#4b5058}
+.explanation-choices li.correct .explanation-choice-num{background:#3f6b4f;color:#fff}
+.explanation-choices li.picked .explanation-choice-num{background:#a2522e;color:#fff}
 .explanation-choice-content{margin:0;color:#1f2328;font-weight:600;white-space:pre-wrap}
 .explanation-choice-note{margin:2px 0 0;white-space:pre-wrap}
 .explanation-choice-content+.explanation-choice-note{font-size:14px}
