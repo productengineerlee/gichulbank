@@ -1,4 +1,7 @@
-.practice-container{max-width:820px}
+/* 다른 화면(.exam-container 1120px)과 같은 너비. 문제·보기 글자는 연습 화면에서만 키운다 */
+.practice-container .review-full-prompt{font-size:18px;line-height:1.75}
+.practice-container .practice-choices button{font-size:17px;padding:14px 16px}
+.practice-container .practice-choices button>span{width:30px;height:30px;font-size:15px}
 .practice-text-link{display:inline!important;background:none!important;color:#2f5577!important;padding:0!important;font-size:13px!important}
 .practice-head{margin-bottom:16px}
 .practice-head>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
